@@ -32,6 +32,7 @@ foreach ($plugin in $plugins) {
         if ($LASTEXITCODE) { throw "编译失败：$($plugin.package)" }
         Copy-Item (Join-Path $obj 'plugin.dll') -Destination $package -Force
         Copy-Item (Join-Path $src 'manifest.json') -Destination $package -Force
+        Copy-Item (Join-Path $PSScriptRoot 'LICENSE') -Destination $package -Force
         & $validator validate $package
         if ($LASTEXITCODE) { throw "清单不通过：$($plugin.package)" }
         & $validator pack $package --output $packed

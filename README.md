@@ -29,4 +29,6 @@
 
 ## 致谢
 
-特别感谢 **`@b1ank`** 提供CityPaver（铺满全城助手）源码，帮助我们把策略接到实机，尤其是对指定建筑施加客流。 [第三方来源与许可](THIRD_PARTY.md)
+特别感谢 **`@b1ank`** 提供CityPaver（铺满全城助手）源码，帮助我们把策略接到实机，尤其是对指定建筑施加客流。 [CityPaver来源](THIRD_PARTY.md#citypaver)
+
+项目自有代码采用AGPL-3.0，桌宠素材适用单独声明。 [项目许可](LICENSE) · [第三方来源与素材声明](THIRD_PARTY.md)

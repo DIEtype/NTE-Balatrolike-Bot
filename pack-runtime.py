@@ -39,7 +39,7 @@ def pack(output):
     output.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(output, 'w', ZIP_DEFLATED, compresslevel=5) as archive:
         for name in ('一键安装.cmd', 'one-click.ps1', 'install.ps1',
-                     'THIRD_PARTY.md', 'requirements.txt'):
+                     'LICENSE', 'THIRD_PARTY.md', 'requirements.txt'):
             archive.write(ROOT / name, f'{PRODUCT}/{name}')
         archive.write(ROOT / 'execution/runtime-readme.md', f'{PRODUCT}/README.md')
         for name in plugins:
@@ -68,7 +68,7 @@ def pack(output):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output', type=Path, default=ROOT / 'dist' / 'NTE-Balatrolike-Bot-v108-Windows-x64.zip')
+    parser.add_argument('--output', type=Path, default=ROOT / 'dist' / 'NTE-Balatrolike-Bot-Windows-x64.zip')
     args = parser.parse_args()
     pack(args.output)
     print(args.output.resolve())
