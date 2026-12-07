@@ -1,4 +1,4 @@
-param([string]$AnomalyRoot = 'D:\Anomaly')
+﻿param([string]$AnomalyRoot = 'D:\Anomaly')
 $ErrorActionPreference = 'Stop'
 $AnomalyRoot = [IO.Path]::GetFullPath($AnomalyRoot)
 $sdk = Join-Path $AnomalyRoot 'SDK\include'

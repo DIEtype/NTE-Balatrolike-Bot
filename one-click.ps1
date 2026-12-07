@@ -1,4 +1,4 @@
-param([string]$AnomalyRoot = $env:ANOMALY_ROOT)
+﻿param([string]$AnomalyRoot = $env:ANOMALY_ROOT)
 $ErrorActionPreference = 'Stop'
 
 function Test-AnomalyRoot([string]$Path) {

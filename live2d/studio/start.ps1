@@ -1,4 +1,4 @@
-param([string]$CubismRoot = $env:CUBISM_STUDIO, [int]$Port = 18863, [switch]$NoBrowser)
+﻿param([string]$CubismRoot = $env:CUBISM_STUDIO, [int]$Port = 18863, [switch]$NoBrowser)
 $ErrorActionPreference = 'Stop'
 if (!$CubismRoot) { $CubismRoot = 'D:\Live2D Cubism 5.3' }
 $java = Join-Path $CubismRoot 'app\jre\bin\java.exe'
