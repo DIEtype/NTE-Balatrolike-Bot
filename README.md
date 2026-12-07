@@ -3,9 +3,9 @@
 <p align="center">《异环》「铺满全城」黑羽难度10助手。曳尔沐会告诉你她准备怎么打。</p>
 
 <p align="center">
-  <a href="https://github.com/DIEtype/NTE-Balatrolike-Bot/releases/latest"><strong>获取Windows运行包</strong></a>
+  <a href="#开始使用"><strong>在Anomaly里安装</strong></a>
   &nbsp;·&nbsp;
-  <a href="#开始使用">开始使用</a>
+  <a href="https://github.com/DIEtype/NTE-Balatrolike-Bot/releases/latest">下载Windows运行包</a>
 </p>
 
 <p align="center">
@@ -14,9 +14,17 @@
 
 ## 开始使用
 
-1. 安装Anomaly。 [Anomaly平台与下载](https://github.com/AnomalyNTE/Anomaly/releases)
-2. 退出游戏，解压Windows运行包并双击`一键安装.cmd`。如有提示，选择Anomaly安装目录。
-3. 进游戏后，在Anomaly启用**黑羽策略训练**和**Balatro手牌采集**，点击**打开训练器**。
+在Anomaly的**插件 → 第三方插件**中开启第三方插件，点击**添加插件源**，粘贴下面的地址并应用。 [Anomaly平台与下载](https://github.com/AnomalyNTE/Anomaly/releases)
+
+```text
+https://raw.githubusercontent.com/DIEtype/NTE-Balatrolike-Bot/main/pluginmaster.json
+```
+
+1. 回到**可用**，刷新列表，安装**Balatro 手牌采集**和**黑羽策略训练**。
+2. 进入**已安装**，先启用手牌采集，再启用策略训练。
+3. 在**黑羽策略训练**面板点击**打开训练器**。第一次打开时，程序会准备桌面组件。
+
+也可以退出游戏后解压Windows运行包，双击`一键安装.cmd`。两种安装方式都从Anomaly面板打开训练器。 [Windows运行包](https://github.com/DIEtype/NTE-Balatrolike-Bot/releases/latest)
 
 在训练器里可以只看建议、执行一步，或让助手连续打。桌宠会用气泡显示策略建议和执行结果。
 

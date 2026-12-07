@@ -1,7 +1,11 @@
-param([string]$SdkRoot='D:\Anomaly\SDK')
+param([string]$SdkRoot)
 # Builds and runs the offline reflection-walk test against a synthetic UE image.
 # It never loads the game or any plugin.
 $ErrorActionPreference='Stop'
+if (!$SdkRoot -and $env:ANOMALY_ROOT) { $SdkRoot = Join-Path $env:ANOMALY_ROOT 'SDK' }
+if (!$SdkRoot) { $SdkRoot = Read-Host 'Anomaly SDK directory' }
+if (!$SdkRoot) { throw 'Specify the Anomaly SDK directory' }
+$SdkRoot = [IO.Path]::GetFullPath($SdkRoot)
 $vswhere=Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
 $vs=& $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
 if (!$vs) { throw 'MSVC x64 build tools missing' }

@@ -9,9 +9,11 @@
 
 using anomaly::sdk::StringView;
 namespace {
+constexpr char kVersion[]="1.2.9";
 struct Panel {
     Activity activity;
     fs::path home;
+    fs::path bundled_desktop;
     const AnomalyWindowServiceV1* windows{};
     AnomalyGenerationHandleV1 window{};
     std::string message;
@@ -30,6 +32,9 @@ AnomalyStatusV1 ANOMALY_CALL load(const AnomalyHostApiV1* api,void** ctx) {
 #endif
         p->home=training::training_home();
         p->activity.dir=training::host_channel(p->home/L"sessions/hosts");
+        const auto desktop=training::module_directory()/L"assets/desktop";
+        if (fs::is_regular_file(desktop/L"bootstrap.exe") && fs::is_regular_file(desktop/L"desktop.zip"))
+            p->bundled_desktop=desktop;
         *ctx=p.release();
         return anomaly::sdk::Ok();
     } catch (...) {return {ANOMALY_STATUS_V1_FAILED};}
@@ -57,13 +62,20 @@ void ANOMALY_CALL update(void* ctx,double) {
     }
 }
 void launch(Panel& p) {
-    auto exe=p.home/L"python/pythonw.exe";
-    if (!fs::is_regular_file(exe)) exe=p.home/L".venv/Scripts/pythonw.exe";
+    const bool bundled=!p.bundled_desktop.empty();
+    auto exe=bundled ? p.bundled_desktop/L"bootstrap.exe" : p.home/L"python/pythonw.exe";
+    if (!bundled && !fs::is_regular_file(exe)) exe=p.home/L".venv/Scripts/pythonw.exe";
     const auto script=p.home/L"app/execution/trainer/trainer_gui.py";
-    if (!fs::is_regular_file(exe) || !fs::is_regular_file(script)) {p.message="训练器文件缺失，请重新部署";return;}
+    if (!fs::is_regular_file(exe) || (!bundled && !fs::is_regular_file(script))) {
+        p.message="训练器文件缺失，请重新部署";return;
+    }
     fs::create_directories(p.activity.dir);
-    std::wstring cmd=L"\""+exe.wstring()+L"\" -B -X utf8 \""+script.wstring()+L"\" --execution-only --host "+
-                     p.activity.dir.filename().wstring();
+    const auto host=p.activity.dir.filename().wstring();
+    std::wstring cmd=L"\""+exe.wstring()+L"\"";
+    if (bundled)
+        cmd+=L" \""+p.home.wstring()+L"\" "+std::wstring(kVersion,kVersion+sizeof(kVersion)-1)+L" "+host;
+    else
+        cmd+=L" -B -X utf8 \""+script.wstring()+L"\" --execution-only --host "+host;
     STARTUPINFOW si{sizeof(si)}; PROCESS_INFORMATION pi{};
     if (!CreateProcessW(exe.c_str(),cmd.data(),nullptr,nullptr,FALSE,CREATE_NO_WINDOW,nullptr,p.home.c_str(),&si,&pi)) {
         p.message="无法启动训练器，Windows 错误 "+std::to_string(GetLastError());return;
@@ -98,6 +110,6 @@ ANOMALY_SDK_EXPORT AnomalyStatusV1 ANOMALY_CALL AnomalyPluginEntryV1(AnomalyPlug
     if (!d || d->struct_size<sizeof(*d)) return {ANOMALY_STATUS_V1_INVALID_ARGUMENT};
     *d={sizeof(*d),ANOMALY_PLUGIN_API_V1_MAJOR,ANOMALY_PLUGIN_API_V1_MINOR,
         StringView("research.nte-balatrolike-trainer"),StringView("黑羽策略训练"),StringView("Research"),
-        StringView("1.2.8"),load,start,stop,unload,update,draw};
+        StringView(kVersion),load,start,stop,unload,update,draw};
     return anomaly::sdk::Ok();
 }

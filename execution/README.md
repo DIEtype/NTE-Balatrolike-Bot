@@ -13,11 +13,23 @@ Anomaly负责加载插件、提供宿主服务和管理生命周期。本项目�
 
 ## 构建
 
-在仓库根目录运行。原生部分需要Anomaly SDK和Windows x64 MSVC Build Tools。
+在仓库根目录运行。原生插件需要Anomaly SDK和Windows x64 MSVC Build Tools。输入包含`Anomaly`、`SDK`和`Tools`的Anomaly安装根目录。
 
 ```powershell
-.\build.ps1 -AnomalyRoot 'D:\Anomaly'
-.\install.ps1 -AnomalyRoot 'D:\Anomaly'
+$AnomalyRoot = Read-Host 'Anomaly 安装根目录'
+.\build.ps1 -AnomalyRoot $AnomalyRoot
+.\install.ps1 -AnomalyRoot $AnomalyRoot
 ```
 
-安装到`Anomaly/plugins`。本项目的运行时和记录位于Anomaly根目录的`Research/NTE-Balatrolike-Bot`。从源码制作用于分发的Windows包时，在装好`requirements.txt`的Windows x64 Python 3.13环境中执行`python pack-runtime.py`。
+插件安装到`Anomaly/plugins`。桌面运行时和训练记录位于Anomaly安装根目录下的`Research/NTE-Balatrolike-Bot`。
+
+## 分发
+
+编译插件后，在装好`requirements.txt`的Windows x64 Python 3.13环境中运行以下命令。
+
+```powershell
+python pack-runtime.py
+python execution/pack-catalog.py
+```
+
+`pack-runtime.py`生成Windows整合包。`pack-catalog.py`从同一整合包生成两个Anomaly目录ZIP和索引。训练插件的ZIP随附便携Python、策略和桌宠。发布时先上传并验证ZIP下载地址，再更新仓库根目录的`pluginmaster.json`。 [Anomaly第三方插件发布规则](https://github.com/AnomalyNTE/Anomaly/blob/main/docs/developer-guide/plugin-distribution.md)

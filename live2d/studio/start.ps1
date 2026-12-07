@@ -1,6 +1,6 @@
 ﻿param([string]$CubismRoot = $env:CUBISM_STUDIO, [int]$Port = 18863, [switch]$NoBrowser)
 $ErrorActionPreference = 'Stop'
-if (!$CubismRoot) { $CubismRoot = 'D:\Live2D Cubism 5.3' }
+if (!$CubismRoot) { throw '请通过 -CubismRoot 或 CUBISM_STUDIO 指定 Cubism Editor 的安装目录。' }
 $java = Join-Path $CubismRoot 'app\jre\bin\java.exe'
 $core = Join-Path $CubismRoot 'app\lib\Live2DCubismCore.jar'
 $lib = Join-Path $CubismRoot 'app\dll64'

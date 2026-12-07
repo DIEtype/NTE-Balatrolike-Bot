@@ -11,6 +11,6 @@ python -B -X utf8 simulation/arena.py run --seeds validation --output validation
 python -B -X utf8 simulation/results/test_simulator_alignment.py -v
 ```
 
-训练策略可以读取接下来的发牌顺序。灵感牌及购地动作做出了禁止，打开纯灵感卡包后会放弃领取。`run`可用`--trace`导出逐动作轨迹。`accept --frames <本机文件.jsonl.gz>`接受自备的观测帧，用于转译验证。
+训练策略可以读取接下来的发牌顺序。训练中禁用灵感牌动作和购地，打开纯灵感卡包后会放弃领取。给`run`加上`--trace`可导出逐动作轨迹。用`accept --frames .\observations.jsonl.gz`可检查动作转译，文件路径换成要验证的gzip JSONL观测记录。
 
 [规则回归](results/test_simulator_alignment.py)

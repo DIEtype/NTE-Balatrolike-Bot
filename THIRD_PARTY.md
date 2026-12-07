@@ -15,7 +15,7 @@ Anomaly提供《异环》的插件平台、SDK和管理工具。本项目制作�
 ## 模型和运行时
 
 - 模拟器基于本项目整理的游戏规则字段和结算观察编写。原始游戏素材及角色权利归相应权利方。
-- Live2D预览器使用本机Cubism Core。 [Live2D Cubism](https://www.live2d.com/en/cubism/)
+- Live2D预览器使用Cubism Editor安装目录中的Cubism Core。 [Live2D Cubism](https://www.live2d.com/en/cubism/)
 - Windows包附带CPython、Tcl/Tk、NumPy和Pillow，各组件许可随运行时目录分发。视觉实验另用SciPy。
 
 ## 项目代码

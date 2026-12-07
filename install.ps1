@@ -1,9 +1,11 @@
 ﻿param(
-    [string]$AnomalyRoot = 'D:\Anomaly',
+    [string]$AnomalyRoot = $env:ANOMALY_ROOT,
     [string]$Python = 'python',
     [string]$PythonWheelDirectory
 )
 $ErrorActionPreference = 'Stop'
+if (!$AnomalyRoot) { $AnomalyRoot = Read-Host 'Anomaly 安装根目录' }
+if (!$AnomalyRoot) { throw '请提供 Anomaly 安装根目录' }
 $AnomalyRoot = [IO.Path]::GetFullPath($AnomalyRoot)
 $validator = Join-Path $AnomalyRoot 'Tools\anomaly-plugin.exe'
 $plugins = Join-Path $AnomalyRoot 'Anomaly\plugins'

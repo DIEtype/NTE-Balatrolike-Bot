@@ -1,5 +1,7 @@
-﻿param([string]$AnomalyRoot = 'D:\Anomaly')
+﻿param([string]$AnomalyRoot = $env:ANOMALY_ROOT)
 $ErrorActionPreference = 'Stop'
+if (!$AnomalyRoot) { $AnomalyRoot = Read-Host 'Anomaly 安装根目录' }
+if (!$AnomalyRoot) { throw '请提供 Anomaly 安装根目录' }
 $AnomalyRoot = [IO.Path]::GetFullPath($AnomalyRoot)
 $sdk = Join-Path $AnomalyRoot 'SDK\include'
 $validator = Join-Path $AnomalyRoot 'Tools\anomaly-plugin.exe'
@@ -40,4 +42,13 @@ foreach ($plugin in $plugins) {
     } finally {
         Pop-Location
     }
+}
+
+$bootstrap = Join-Path $PSScriptRoot 'execution\trainer\desktop_bootstrap.cpp'
+Push-Location (Join-Path $dist 'obj\trainer')
+try {
+    & cl.exe /nologo /EHsc /O2 /MT /std:c++20 /utf-8 $bootstrap /link user32.lib "/OUT:$dist\desktop-bootstrap.exe"
+    if ($LASTEXITCODE) { throw '桌面启动器编译失败' }
+} finally {
+    Pop-Location
 }

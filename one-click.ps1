@@ -6,7 +6,6 @@ function Test-AnomalyRoot([string]$Path) {
         (Test-Path (Join-Path $Path 'Anomaly\plugins') -PathType Container)
 }
 
-if (!$AnomalyRoot -and (Test-AnomalyRoot 'D:\Anomaly')) { $AnomalyRoot = 'D:\Anomaly' }
 if (!(Test-AnomalyRoot $AnomalyRoot)) {
     Add-Type -AssemblyName System.Windows.Forms
     $picker = New-Object System.Windows.Forms.FolderBrowserDialog
