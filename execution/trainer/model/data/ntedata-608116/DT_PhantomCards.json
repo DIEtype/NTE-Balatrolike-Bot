@@ -1,0 +1,258 @@
+[
+  {
+    "Rows": {
+      "Upgrade": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": false,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "CultureInvariantString": null
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "废墟重构",
+            "LocalizedString": "废墟重构"
+          },
+          "Rarity": "EHTCardRarity::Common",
+          "ShopPrice": 0,
+          "Effects": []
+        },
+        "PhantomType": "EHTBalatroPhantomType::Upgrade"
+      },
+      "Transform": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": false,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "CultureInvariantString": null
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "随机变换",
+            "LocalizedString": "随机变换"
+          },
+          "Rarity": "EHTCardRarity::Common",
+          "ShopPrice": 0,
+          "Effects": []
+        },
+        "PhantomType": "EHTBalatroPhantomType::Transform"
+      },
+      "Mirror": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": false,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "CultureInvariantString": null
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "构造蓝图",
+            "LocalizedString": "构造蓝图"
+          },
+          "Rarity": "EHTCardRarity::Common",
+          "ShopPrice": 0,
+          "Effects": []
+        },
+        "PhantomType": "EHTBalatroPhantomType::Mirror"
+      },
+      "Sacrifice": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": false,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "CultureInvariantString": null
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "工程拷贝",
+            "LocalizedString": "工程拷贝"
+          },
+          "Rarity": "EHTCardRarity::Common",
+          "ShopPrice": 0,
+          "Effects": []
+        },
+        "PhantomType": "EHTBalatroPhantomType::Sacrifice"
+      },
+      "Trade": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": false,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "CultureInvariantString": null
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "牌堆购入",
+            "LocalizedString": "牌堆购入"
+          },
+          "Rarity": "EHTCardRarity::Common",
+          "ShopPrice": 0,
+          "Effects": []
+        },
+        "PhantomType": "EHTBalatroPhantomType::Trade"
+      },
+      "Scheme": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": false,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "CultureInvariantString": null
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "街道封锁",
+            "LocalizedString": "街道封锁"
+          },
+          "Rarity": "EHTCardRarity::Common",
+          "ShopPrice": 0,
+          "Effects": []
+        },
+        "PhantomType": "EHTBalatroPhantomType::Scheme"
+      },
+      "Finance": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": false,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "CultureInvariantString": null
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "强力拆迁",
+            "LocalizedString": "强力拆迁"
+          },
+          "Rarity": "EHTCardRarity::Common",
+          "ShopPrice": 0,
+          "Effects": []
+        },
+        "PhantomType": "EHTBalatroPhantomType::Finance"
+      },
+      "Mirage": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": false,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "CultureInvariantString": null
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "海市蜃楼",
+            "LocalizedString": "海市蜃楼"
+          },
+          "Rarity": "EHTCardRarity::Common",
+          "ShopPrice": 0,
+          "Effects": []
+        },
+        "PhantomType": "EHTBalatroPhantomType::Mirage"
+      },
+      "Rainbow": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": false,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "CultureInvariantString": null
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "人造彩虹",
+            "LocalizedString": "人造彩虹"
+          },
+          "Rarity": "EHTCardRarity::Common",
+          "ShopPrice": 0,
+          "Effects": []
+        },
+        "PhantomType": "EHTBalatroPhantomType::Rainbow"
+      },
+      "Inherit": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": false,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "CultureInvariantString": null
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "房产继承",
+            "LocalizedString": "房产继承"
+          },
+          "Rarity": "EHTCardRarity::Common",
+          "ShopPrice": 0,
+          "Effects": []
+        },
+        "PhantomType": "EHTBalatroPhantomType::Inherit"
+      },
+      "Recruit": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": false,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "CultureInvariantString": null
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "公开招商",
+            "LocalizedString": "公开招商"
+          },
+          "Rarity": "EHTCardRarity::Common",
+          "ShopPrice": 0,
+          "Effects": []
+        },
+        "PhantomType": "EHTBalatroPhantomType::Recruit"
+      },
+      "Expand": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": false,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "CultureInvariantString": null
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "开疆拓土",
+            "LocalizedString": "开疆拓土"
+          },
+          "Rarity": "EHTCardRarity::Common",
+          "ShopPrice": 0,
+          "Effects": []
+        },
+        "PhantomType": "EHTBalatroPhantomType::Expand"
+      }
+    }
+  }
+]

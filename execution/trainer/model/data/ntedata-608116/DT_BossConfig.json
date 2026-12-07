@@ -1,0 +1,518 @@
+[
+  {
+    "Rows": {
+      "MunicipalRepairs": {
+        "DisplayName": {
+          "SourceString": "市政大修",
+          "LocalizedString": "市政大修"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Type": "EHTBalatroBossDebuff::BanTiles",
+        "MinAnte": 6,
+        "Weight": 1.0,
+        "bEnabled": true,
+        "TargetScoreFactor": 2.0,
+        "bHighRiseScoringRuleConfirmed": false
+      },
+      "LicenseInspection": {
+        "DisplayName": {
+          "SourceString": "资质抽查",
+          "LocalizedString": "资质抽查"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Type": "EHTBalatroBossDebuff::DisableJoker",
+        "MinAnte": 6,
+        "Weight": 1.0,
+        "bEnabled": true,
+        "TargetScoreFactor": 2.0,
+        "bHighRiseScoringRuleConfirmed": false
+      },
+      "OuterDecay": {
+        "DisplayName": {
+          "SourceString": "外环衰退",
+          "LocalizedString": "外环衰退"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Type": "EHTBalatroBossDebuff::EdgeDecay",
+        "MinAnte": 3,
+        "Weight": 1.0,
+        "bEnabled": true,
+        "TargetScoreFactor": 2.0,
+        "bHighRiseScoringRuleConfirmed": false
+      },
+      "AnomalySurge": {
+        "DisplayName": {
+          "SourceString": "异象侵扰",
+          "LocalizedString": "异象侵扰"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Type": "EHTBalatroBossDebuff::Anomaly",
+        "MinAnte": 3,
+        "Weight": 1.0,
+        "bEnabled": true,
+        "TargetScoreFactor": 2.0,
+        "bHighRiseScoringRuleConfirmed": false
+      },
+      "FixedSupply": {
+        "DisplayName": {
+          "SourceString": "定额补给",
+          "LocalizedString": "定额补给"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Type": "EHTBalatroBossDebuff::Serpent",
+        "MinAnte": 1,
+        "Weight": 1.0,
+        "bEnabled": true,
+        "TargetScoreFactor": 2.0,
+        "bHighRiseScoringRuleConfirmed": false
+      },
+      "SectorRivalry": {
+        "DisplayName": {
+          "SourceString": "同业内卷",
+          "LocalizedString": "同业内卷"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Type": "EHTBalatroBossDebuff::ThemeDecay",
+        "MinAnte": 3,
+        "Weight": 1.0,
+        "bEnabled": true,
+        "TargetScoreFactor": 2.0,
+        "bHighRiseScoringRuleConfirmed": false
+      },
+      "TargetHike": {
+        "DisplayName": {
+          "SourceString": "指标加码",
+          "LocalizedString": "指标加码"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Type": "EHTBalatroBossDebuff::Wall",
+        "MinAnte": 6,
+        "Weight": 1.0,
+        "bEnabled": true,
+        "TargetScoreFactor": 1.5,
+        "bHighRiseScoringRuleConfirmed": false
+      },
+      "BusinessSuspension": {
+        "DisplayName": {
+          "SourceString": "停业整顿",
+          "LocalizedString": "停业整顿"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Type": "EHTBalatroBossDebuff::SettlementBlock",
+        "MinAnte": 3,
+        "Weight": 1.0,
+        "bEnabled": true,
+        "TargetScoreFactor": 2.0,
+        "bHighRiseScoringRuleConfirmed": false
+      },
+      "TightDeadline": {
+        "DisplayName": {
+          "SourceString": "工期压缩",
+          "LocalizedString": "工期压缩"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Type": "EHTBalatroBossDebuff::Needle",
+        "MinAnte": 6,
+        "Weight": 1.0,
+        "bEnabled": true,
+        "TargetScoreFactor": 2.0,
+        "bHighRiseScoringRuleConfirmed": false
+      },
+      "HeightLimit": {
+        "DisplayName": {
+          "SourceString": "限高令",
+          "LocalizedString": "限高令"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Type": "EHTBalatroBossDebuff::HighRiseLimit",
+        "MinAnte": 3,
+        "Weight": 1.0,
+        "bEnabled": true,
+        "TargetScoreFactor": 2.0,
+        "bHighRiseScoringRuleConfirmed": true
+      },
+      "BusinessTax": {
+        "DisplayName": {
+          "SourceString": "经营税",
+          "LocalizedString": "经营税"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Type": "EHTBalatroBossDebuff::TrafficTax",
+        "MinAnte": 1,
+        "Weight": 1.0,
+        "bEnabled": true,
+        "TargetScoreFactor": 2.0,
+        "bHighRiseScoringRuleConfirmed": false
+      },
+      "DisposalFee": {
+        "DisplayName": {
+          "SourceString": "清运收费",
+          "LocalizedString": "清运收费"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Type": "EHTBalatroBossDebuff::DiscardAudit",
+        "MinAnte": 1,
+        "Weight": 1.0,
+        "bEnabled": true,
+        "TargetScoreFactor": 2.0,
+        "bHighRiseScoringRuleConfirmed": false
+      },
+      "CongestionPenalty": {
+        "DisplayName": {
+          "SourceString": "拥堵问责",
+          "LocalizedString": "拥堵问责"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Type": "EHTBalatroBossDebuff::CongestionPenalty",
+        "MinAnte": 1,
+        "Weight": 1.0,
+        "bEnabled": true,
+        "TargetScoreFactor": 2.0,
+        "bHighRiseScoringRuleConfirmed": false
+      },
+      "RelocationBan": {
+        "DisplayName": {
+          "SourceString": "迁改禁令",
+          "LocalizedString": "迁改禁令"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Type": "EHTBalatroBossDebuff::NailAll",
+        "MinAnte": 1,
+        "Weight": 1.0,
+        "bEnabled": true,
+        "TargetScoreFactor": 2.0,
+        "bHighRiseScoringRuleConfirmed": false
+      },
+      "PollutionIncident": {
+        "DisplayName": {
+          "SourceString": "污染事件",
+          "LocalizedString": "污染事件"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Type": "EHTBalatroBossDebuff::PollutionAll",
+        "MinAnte": 1,
+        "Weight": 1.0,
+        "bEnabled": true,
+        "TargetScoreFactor": 2.0,
+        "bHighRiseScoringRuleConfirmed": false
+      },
+      "SectorDebt": {
+        "DisplayName": {
+          "SourceString": "行业欠款",
+          "LocalizedString": "行业欠款"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Type": "EHTBalatroBossDebuff::DebtDominant",
+        "MinAnte": 1,
+        "Weight": 1.0,
+        "bEnabled": true,
+        "TargetScoreFactor": 2.0,
+        "bHighRiseScoringRuleConfirmed": false
+      },
+      "NpcChallenge01BossAct1": {
+        "DisplayName": {
+          "SourceString": "行业欠款",
+          "LocalizedString": "行业欠款"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Type": "EHTBalatroBossDebuff::DebtDominant",
+        "MinAnte": 1,
+        "Weight": 0.0,
+        "bEnabled": true,
+        "TargetScoreFactor": 2.0,
+        "bHighRiseScoringRuleConfirmed": false
+      },
+      "NpcChallenge01BossAct2": {
+        "DisplayName": {
+          "SourceString": "清运收费",
+          "LocalizedString": "清运收费"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Type": "EHTBalatroBossDebuff::DiscardAudit",
+        "MinAnte": 2,
+        "Weight": 0.0,
+        "bEnabled": true,
+        "TargetScoreFactor": 2.0,
+        "bHighRiseScoringRuleConfirmed": false
+      },
+      "NpcChallenge03BossAct1": {
+        "DisplayName": {
+          "SourceString": "行业欠款",
+          "LocalizedString": "行业欠款"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Type": "EHTBalatroBossDebuff::DebtDominant",
+        "MinAnte": 1,
+        "Weight": 0.0,
+        "bEnabled": true,
+        "TargetScoreFactor": 2.0,
+        "bHighRiseScoringRuleConfirmed": false
+      },
+      "NpcChallenge03BossAct2": {
+        "DisplayName": {
+          "SourceString": "污染事件",
+          "LocalizedString": "污染事件"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Type": "EHTBalatroBossDebuff::PollutionAll",
+        "MinAnte": 2,
+        "Weight": 0.0,
+        "bEnabled": true,
+        "TargetScoreFactor": 2.0,
+        "bHighRiseScoringRuleConfirmed": false
+      },
+      "NpcChallenge04BossAct1": {
+        "DisplayName": {
+          "SourceString": "限高令",
+          "LocalizedString": "限高令"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Type": "EHTBalatroBossDebuff::HighRiseLimit",
+        "MinAnte": 1,
+        "Weight": 0.0,
+        "bEnabled": true,
+        "TargetScoreFactor": 2.0,
+        "bHighRiseScoringRuleConfirmed": true
+      },
+      "NpcChallenge04BossAct2": {
+        "DisplayName": {
+          "SourceString": "污染事件",
+          "LocalizedString": "污染事件"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Type": "EHTBalatroBossDebuff::PollutionAll",
+        "MinAnte": 2,
+        "Weight": 0.0,
+        "bEnabled": true,
+        "TargetScoreFactor": 2.0,
+        "bHighRiseScoringRuleConfirmed": false
+      },
+      "NpcChallenge05BossAct1": {
+        "DisplayName": {
+          "SourceString": "迁改禁令",
+          "LocalizedString": "迁改禁令"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Type": "EHTBalatroBossDebuff::NailAll",
+        "MinAnte": 1,
+        "Weight": 0.0,
+        "bEnabled": true,
+        "TargetScoreFactor": 2.0,
+        "bHighRiseScoringRuleConfirmed": false
+      },
+      "NpcChallenge05BossAct2": {
+        "DisplayName": {
+          "SourceString": "清运收费",
+          "LocalizedString": "清运收费"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Type": "EHTBalatroBossDebuff::DiscardAudit",
+        "MinAnte": 2,
+        "Weight": 0.0,
+        "bEnabled": true,
+        "TargetScoreFactor": 2.0,
+        "bHighRiseScoringRuleConfirmed": false
+      },
+      "NpcChallenge02BossAct1": {
+        "DisplayName": {
+          "SourceString": "限高令",
+          "LocalizedString": "限高令"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Type": "EHTBalatroBossDebuff::HighRiseLimit",
+        "MinAnte": 1,
+        "Weight": 0.0,
+        "bEnabled": true,
+        "TargetScoreFactor": 2.0,
+        "bHighRiseScoringRuleConfirmed": true
+      },
+      "NpcChallenge02BossAct2": {
+        "DisplayName": {
+          "SourceString": "迁改禁令",
+          "LocalizedString": "迁改禁令"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Type": "EHTBalatroBossDebuff::NailAll",
+        "MinAnte": 2,
+        "Weight": 0.0,
+        "bEnabled": true,
+        "TargetScoreFactor": 2.0,
+        "bHighRiseScoringRuleConfirmed": false
+      },
+      "NpcChallenge06BossAct1": {
+        "DisplayName": {
+          "SourceString": "污染事件",
+          "LocalizedString": "污染事件"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Type": "EHTBalatroBossDebuff::PollutionAll",
+        "MinAnte": 1,
+        "Weight": 0.0,
+        "bEnabled": true,
+        "TargetScoreFactor": 2.0,
+        "bHighRiseScoringRuleConfirmed": false
+      },
+      "NpcChallenge06BossAct2": {
+        "DisplayName": {
+          "SourceString": "拥堵问责",
+          "LocalizedString": "拥堵问责"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Type": "EHTBalatroBossDebuff::CongestionPenalty",
+        "MinAnte": 2,
+        "Weight": 0.0,
+        "bEnabled": true,
+        "TargetScoreFactor": 2.0,
+        "bHighRiseScoringRuleConfirmed": false
+      },
+      "NpcChallenge07BossAct1": {
+        "DisplayName": {
+          "SourceString": "经营税",
+          "LocalizedString": "经营税"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Type": "EHTBalatroBossDebuff::TrafficTax",
+        "MinAnte": 1,
+        "Weight": 0.0,
+        "bEnabled": true,
+        "TargetScoreFactor": 2.0,
+        "bHighRiseScoringRuleConfirmed": false
+      },
+      "NpcChallenge07BossAct2": {
+        "DisplayName": {
+          "SourceString": "行业欠款",
+          "LocalizedString": "行业欠款"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Type": "EHTBalatroBossDebuff::DebtDominant",
+        "MinAnte": 2,
+        "Weight": 0.0,
+        "bEnabled": true,
+        "TargetScoreFactor": 2.0,
+        "bHighRiseScoringRuleConfirmed": false
+      },
+      "NpcChallenge08BossAct1": {
+        "DisplayName": {
+          "SourceString": "经营税",
+          "LocalizedString": "经营税"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Type": "EHTBalatroBossDebuff::TrafficTax",
+        "MinAnte": 1,
+        "Weight": 0.0,
+        "bEnabled": true,
+        "TargetScoreFactor": 2.0,
+        "bHighRiseScoringRuleConfirmed": false
+      },
+      "NpcChallenge08BossAct2": {
+        "DisplayName": {
+          "SourceString": "拥堵问责",
+          "LocalizedString": "拥堵问责"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Type": "EHTBalatroBossDebuff::CongestionPenalty",
+        "MinAnte": 2,
+        "Weight": 0.0,
+        "bEnabled": true,
+        "TargetScoreFactor": 2.0,
+        "bHighRiseScoringRuleConfirmed": false
+      }
+    }
+  }
+]

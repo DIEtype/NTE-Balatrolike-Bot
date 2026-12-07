@@ -1,0 +1,116 @@
+[
+  {
+    "Rows": {
+      "FlowMid": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": false,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "CultureInvariantString": null
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "小批客流",
+            "LocalizedString": "小批客流"
+          },
+          "Rarity": "EHTCardRarity::Common",
+          "ShopPrice": 2,
+          "Effects": []
+        },
+        "EmpowerType": "EHTBalatroEmpowerType::TrafficMedium",
+        "EmpowerAmount": 40
+      },
+      "FlowLarge": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": false,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "CultureInvariantString": null
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "大批客流",
+            "LocalizedString": "大批客流"
+          },
+          "Rarity": "EHTCardRarity::Rare",
+          "ShopPrice": 4,
+          "Effects": []
+        },
+        "EmpowerType": "EHTBalatroEmpowerType::TrafficLarge",
+        "EmpowerAmount": 80
+      },
+      "EmpowerUpgrade": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": false,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "CultureInvariantString": null
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "修缮",
+            "LocalizedString": "修缮"
+          },
+          "Rarity": "EHTCardRarity::Rare",
+          "ShopPrice": 6,
+          "Effects": []
+        },
+        "EmpowerType": "EHTBalatroEmpowerType::Renovate",
+        "EmpowerAmount": 0
+      },
+      "EmpowerRemove": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": false,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "CultureInvariantString": null
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "拆除",
+            "LocalizedString": "拆除"
+          },
+          "Rarity": "EHTCardRarity::Common",
+          "ShopPrice": 4,
+          "Effects": []
+        },
+        "EmpowerType": "EHTBalatroEmpowerType::Demolish",
+        "EmpowerAmount": 0
+      },
+      "FlowRandom": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": false,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "CultureInvariantString": null
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "天降客流",
+            "LocalizedString": "天降客流"
+          },
+          "Rarity": "EHTCardRarity::Epic",
+          "ShopPrice": 8,
+          "Effects": []
+        },
+        "EmpowerType": "EHTBalatroEmpowerType::RandomTraffic",
+        "EmpowerAmount": 150
+      }
+    }
+  }
+]

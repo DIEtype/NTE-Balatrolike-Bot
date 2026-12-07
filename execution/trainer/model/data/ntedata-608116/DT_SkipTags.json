@@ -1,0 +1,1033 @@
+[
+  {
+    "Rows": {
+      "tag_investment": {
+        "DisplayName": {
+          "SourceString": "年终奖",
+          "LocalizedString": "年终奖"
+        },
+        "EnglishName": "InvestmentTag",
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "MinAct": 1,
+        "Weight": 1.0,
+        "bEnabled": true,
+        "DoubleMode": "EHTBalatroTagDoubleMode::ScaleValue",
+        "Effects": [
+          {
+            "Trigger": "EHTBalatroEffectTrigger::OnBlindCleared",
+            "Condition": "EHTBalatroEffectCondition::None",
+            "ConditionParam": "None",
+            "ConditionThreshold": 1,
+            "Op": "EHTBalatroEffectOp::AddMoney",
+            "Value": 25.0,
+            "PerUnit": 1,
+            "bScaleValueWithUnitCount": false,
+            "bAddBaseOneForXMult": false,
+            "MaxValue": 0.0,
+            "Probability": 1.0,
+            "bRollProbabilityPerUnit": false,
+            "ConditionValue": 0.0,
+            "bDestroyOnTrigger": false,
+            "bCannotRecallAfterTrigger": false,
+            "FlowTargetRange": 0,
+            "FlowShape": "EHTBalatroFlowShape::Manhattan",
+            "bOnlyScoringFlowTargets": false,
+            "GeneratedCardID": "None",
+            "bOnlyOnFirstSettlement": false,
+            "AdditionalConditions": [
+              {
+                "Condition": "EHTBalatroEffectCondition::BlindTypeMatch",
+                "ConditionParam": "Boss",
+                "PerUnit": 1,
+                "Threshold": 1,
+                "ConditionValue": 0.0,
+                "bInvert": false
+              }
+            ],
+            "TagParams": {
+              "TargetCategories": [],
+              "TargetRarity": "EHTCardRarity::Common",
+              "AttachEffects": [],
+              "PriceMultiplier": -1.0,
+              "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+              "bAllTargets": false,
+              "PackID": "None"
+            }
+          }
+        ],
+        "DesignerNote": "来源：最新版设计表 标签表 B2:J2。"
+      },
+      "tag_economy": {
+        "DisplayName": {
+          "SourceString": "杠杆玩家",
+          "LocalizedString": "杠杆玩家"
+        },
+        "EnglishName": "EconomyTag",
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "MinAct": 1,
+        "Weight": 1.0,
+        "bEnabled": true,
+        "DoubleMode": "EHTBalatroTagDoubleMode::ScaleValue",
+        "Effects": [
+          {
+            "Trigger": "EHTBalatroEffectTrigger::OnTagAcquired",
+            "Condition": "EHTBalatroEffectCondition::Money",
+            "ConditionParam": "None",
+            "ConditionThreshold": 1,
+            "Op": "EHTBalatroEffectOp::AddMoney",
+            "Value": 1.0,
+            "PerUnit": 1,
+            "bScaleValueWithUnitCount": true,
+            "bAddBaseOneForXMult": false,
+            "MaxValue": 30.0,
+            "Probability": 1.0,
+            "bRollProbabilityPerUnit": false,
+            "ConditionValue": 0.0,
+            "bDestroyOnTrigger": false,
+            "bCannotRecallAfterTrigger": false,
+            "FlowTargetRange": 0,
+            "FlowShape": "EHTBalatroFlowShape::Manhattan",
+            "bOnlyScoringFlowTargets": false,
+            "GeneratedCardID": "None",
+            "bOnlyOnFirstSettlement": false,
+            "AdditionalConditions": [],
+            "TagParams": {
+              "TargetCategories": [],
+              "TargetRarity": "EHTCardRarity::Common",
+              "AttachEffects": [],
+              "PriceMultiplier": -1.0,
+              "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+              "bAllTargets": false,
+              "PackID": "None"
+            }
+          }
+        ],
+        "DesignerNote": "来源：最新版设计表 标签表 B3:J3。"
+      },
+      "tag_foil": {
+        "DisplayName": {
+          "SourceString": "闪箔流光",
+          "LocalizedString": "闪箔流光"
+        },
+        "EnglishName": "FoilTag",
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "MinAct": 1,
+        "Weight": 1.0,
+        "bEnabled": true,
+        "DoubleMode": "EHTBalatroTagDoubleMode::ScaleCount",
+        "Effects": [
+          {
+            "Trigger": "EHTBalatroEffectTrigger::OnShopCreated",
+            "Condition": "EHTBalatroEffectCondition::None",
+            "ConditionParam": "None",
+            "ConditionThreshold": 1,
+            "Op": "EHTBalatroEffectOp::ModifyShopOffers",
+            "Value": 1.0,
+            "PerUnit": 1,
+            "bScaleValueWithUnitCount": false,
+            "bAddBaseOneForXMult": false,
+            "MaxValue": 0.0,
+            "Probability": 1.0,
+            "bRollProbabilityPerUnit": false,
+            "ConditionValue": 0.0,
+            "bDestroyOnTrigger": false,
+            "bCannotRecallAfterTrigger": false,
+            "FlowTargetRange": 0,
+            "FlowShape": "EHTBalatroFlowShape::Manhattan",
+            "bOnlyScoringFlowTargets": false,
+            "GeneratedCardID": "None",
+            "bOnlyOnFirstSettlement": false,
+            "AdditionalConditions": [],
+            "TagParams": {
+              "TargetCategories": [
+                "EHTBalatroCardCategory::Building",
+                "EHTBalatroCardCategory::Joker"
+              ],
+              "TargetRarity": "EHTCardRarity::Common",
+              "AttachEffects": [
+                "EHTBalatroAttachEffect::Silver"
+              ],
+              "PriceMultiplier": 0.0,
+              "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+              "bAllTargets": false,
+              "PackID": "None"
+            }
+          }
+        ],
+        "DesignerNote": "来源：最新版设计表 标签表 B4:J4。随机两张"
+      },
+      "tag_holographic": {
+        "DisplayName": {
+          "SourceString": "全息幻影",
+          "LocalizedString": "全息幻影"
+        },
+        "EnglishName": "HolographicTag",
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "MinAct": 1,
+        "Weight": 1.0,
+        "bEnabled": true,
+        "DoubleMode": "EHTBalatroTagDoubleMode::ScaleCount",
+        "Effects": [
+          {
+            "Trigger": "EHTBalatroEffectTrigger::OnShopCreated",
+            "Condition": "EHTBalatroEffectCondition::None",
+            "ConditionParam": "None",
+            "ConditionThreshold": 1,
+            "Op": "EHTBalatroEffectOp::ModifyShopOffers",
+            "Value": 1.0,
+            "PerUnit": 1,
+            "bScaleValueWithUnitCount": false,
+            "bAddBaseOneForXMult": false,
+            "MaxValue": 0.0,
+            "Probability": 1.0,
+            "bRollProbabilityPerUnit": false,
+            "ConditionValue": 0.0,
+            "bDestroyOnTrigger": false,
+            "bCannotRecallAfterTrigger": false,
+            "FlowTargetRange": 0,
+            "FlowShape": "EHTBalatroFlowShape::Manhattan",
+            "bOnlyScoringFlowTargets": false,
+            "GeneratedCardID": "None",
+            "bOnlyOnFirstSettlement": false,
+            "AdditionalConditions": [],
+            "TagParams": {
+              "TargetCategories": [
+                "EHTBalatroCardCategory::Building",
+                "EHTBalatroCardCategory::Joker"
+              ],
+              "TargetRarity": "EHTCardRarity::Common",
+              "AttachEffects": [
+                "EHTBalatroAttachEffect::Hologram"
+              ],
+              "PriceMultiplier": 0.0,
+              "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+              "bAllTargets": false,
+              "PackID": "None"
+            }
+          }
+        ],
+        "DesignerNote": "来源：最新版设计表 标签表 B5:J5。随机两张"
+      },
+      "tag_polychrome": {
+        "DisplayName": {
+          "SourceString": "炫彩霓虹",
+          "LocalizedString": "炫彩霓虹"
+        },
+        "EnglishName": "PolychromeTag",
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "MinAct": 1,
+        "Weight": 1.0,
+        "bEnabled": true,
+        "DoubleMode": "EHTBalatroTagDoubleMode::ScaleCount",
+        "Effects": [
+          {
+            "Trigger": "EHTBalatroEffectTrigger::OnShopCreated",
+            "Condition": "EHTBalatroEffectCondition::None",
+            "ConditionParam": "None",
+            "ConditionThreshold": 1,
+            "Op": "EHTBalatroEffectOp::ModifyShopOffers",
+            "Value": 1.0,
+            "PerUnit": 1,
+            "bScaleValueWithUnitCount": false,
+            "bAddBaseOneForXMult": false,
+            "MaxValue": 0.0,
+            "Probability": 1.0,
+            "bRollProbabilityPerUnit": false,
+            "ConditionValue": 0.0,
+            "bDestroyOnTrigger": false,
+            "bCannotRecallAfterTrigger": false,
+            "FlowTargetRange": 0,
+            "FlowShape": "EHTBalatroFlowShape::Manhattan",
+            "bOnlyScoringFlowTargets": false,
+            "GeneratedCardID": "None",
+            "bOnlyOnFirstSettlement": false,
+            "AdditionalConditions": [],
+            "TagParams": {
+              "TargetCategories": [
+                "EHTBalatroCardCategory::Joker"
+              ],
+              "TargetRarity": "EHTCardRarity::Common",
+              "AttachEffects": [
+                "EHTBalatroAttachEffect::Galaxy"
+              ],
+              "PriceMultiplier": 0.0,
+              "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+              "bAllTargets": false,
+              "PackID": "None"
+            }
+          }
+        ],
+        "DesignerNote": "来源：最新版设计表 标签表 B6:J6。随机两张"
+      },
+      "tag_negative": {
+        "DisplayName": {
+          "SourceString": "负片映像",
+          "LocalizedString": "负片映像"
+        },
+        "EnglishName": "NegativeTag",
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "MinAct": 2,
+        "Weight": 1.0,
+        "bEnabled": true,
+        "DoubleMode": "EHTBalatroTagDoubleMode::ScaleCount",
+        "Effects": [
+          {
+            "Trigger": "EHTBalatroEffectTrigger::OnShopCreated",
+            "Condition": "EHTBalatroEffectCondition::None",
+            "ConditionParam": "None",
+            "ConditionThreshold": 1,
+            "Op": "EHTBalatroEffectOp::ModifyShopOffers",
+            "Value": 1.0,
+            "PerUnit": 1,
+            "bScaleValueWithUnitCount": false,
+            "bAddBaseOneForXMult": false,
+            "MaxValue": 0.0,
+            "Probability": 1.0,
+            "bRollProbabilityPerUnit": false,
+            "ConditionValue": 0.0,
+            "bDestroyOnTrigger": false,
+            "bCannotRecallAfterTrigger": false,
+            "FlowTargetRange": 0,
+            "FlowShape": "EHTBalatroFlowShape::Manhattan",
+            "bOnlyScoringFlowTargets": false,
+            "GeneratedCardID": "None",
+            "bOnlyOnFirstSettlement": false,
+            "AdditionalConditions": [],
+            "TagParams": {
+              "TargetCategories": [
+                "EHTBalatroCardCategory::Joker"
+              ],
+              "TargetRarity": "EHTCardRarity::Common",
+              "AttachEffects": [
+                "EHTBalatroAttachEffect::NegativeFilm"
+              ],
+              "PriceMultiplier": 0.0,
+              "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+              "bAllTargets": false,
+              "PackID": "None"
+            }
+          }
+        ],
+        "DesignerNote": "来源：最新版设计表 标签表 B7:J7。随机两张"
+      },
+      "tag_d6": {
+        "DisplayName": {
+          "SourceString": "首刷免费",
+          "LocalizedString": "首刷免费"
+        },
+        "EnglishName": "D6RerollTag",
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "MinAct": 1,
+        "Weight": 1.0,
+        "bEnabled": true,
+        "DoubleMode": "EHTBalatroTagDoubleMode::None",
+        "Effects": [
+          {
+            "Trigger": "EHTBalatroEffectTrigger::OnShopCreated",
+            "Condition": "EHTBalatroEffectCondition::None",
+            "ConditionParam": "None",
+            "ConditionThreshold": 1,
+            "Op": "EHTBalatroEffectOp::SetShopRerollStartCost",
+            "Value": 0.0,
+            "PerUnit": 1,
+            "bScaleValueWithUnitCount": false,
+            "bAddBaseOneForXMult": false,
+            "MaxValue": 0.0,
+            "Probability": 1.0,
+            "bRollProbabilityPerUnit": false,
+            "ConditionValue": 0.0,
+            "bDestroyOnTrigger": false,
+            "bCannotRecallAfterTrigger": false,
+            "FlowTargetRange": 0,
+            "FlowShape": "EHTBalatroFlowShape::Manhattan",
+            "bOnlyScoringFlowTargets": false,
+            "GeneratedCardID": "None",
+            "bOnlyOnFirstSettlement": false,
+            "AdditionalConditions": [],
+            "TagParams": {
+              "TargetCategories": [],
+              "TargetRarity": "EHTCardRarity::Common",
+              "AttachEffects": [],
+              "PriceMultiplier": -1.0,
+              "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+              "bAllTargets": false,
+              "PackID": "None"
+            }
+          }
+        ],
+        "DesignerNote": "来源：最新版设计表 标签表 B8:J8。"
+      },
+      "tag_coupon": {
+        "DisplayName": {
+          "SourceString": "打骨折",
+          "LocalizedString": "打骨折"
+        },
+        "EnglishName": "CouponTag",
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "MinAct": 2,
+        "Weight": 1.0,
+        "bEnabled": true,
+        "DoubleMode": "EHTBalatroTagDoubleMode::None",
+        "Effects": [
+          {
+            "Trigger": "EHTBalatroEffectTrigger::OnShopCreated",
+            "Condition": "EHTBalatroEffectCondition::None",
+            "ConditionParam": "None",
+            "ConditionThreshold": 1,
+            "Op": "EHTBalatroEffectOp::ModifyShopOffers",
+            "Value": 0.0,
+            "PerUnit": 1,
+            "bScaleValueWithUnitCount": false,
+            "bAddBaseOneForXMult": false,
+            "MaxValue": 0.0,
+            "Probability": 1.0,
+            "bRollProbabilityPerUnit": false,
+            "ConditionValue": 0.0,
+            "bDestroyOnTrigger": false,
+            "bCannotRecallAfterTrigger": false,
+            "FlowTargetRange": 0,
+            "FlowShape": "EHTBalatroFlowShape::Manhattan",
+            "bOnlyScoringFlowTargets": false,
+            "GeneratedCardID": "None",
+            "bOnlyOnFirstSettlement": false,
+            "AdditionalConditions": [],
+            "TagParams": {
+              "TargetCategories": [],
+              "TargetRarity": "EHTCardRarity::Common",
+              "AttachEffects": [],
+              "PriceMultiplier": 0.5,
+              "ShopScope": "EHTBalatroTagShopScope::DirectCardsAndPacks",
+              "bAllTargets": true,
+              "PackID": "None"
+            }
+          }
+        ],
+        "DesignerNote": "来源：最新版设计表 标签表 B9:J9。初始货架0元（仅直售，卡包）备注0元与效果栏半价冲突；按需求和效果栏采用0.5。"
+      },
+      "tag_voucher": {
+        "DisplayName": {
+          "SourceString": "券力以赴",
+          "LocalizedString": "券力以赴"
+        },
+        "EnglishName": "VoucherTag",
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "MinAct": 2,
+        "Weight": 1.0,
+        "bEnabled": true,
+        "DoubleMode": "EHTBalatroTagDoubleMode::None",
+        "Effects": [
+          {
+            "Trigger": "EHTBalatroEffectTrigger::OnShopCreated",
+            "Condition": "EHTBalatroEffectCondition::None",
+            "ConditionParam": "None",
+            "ConditionThreshold": 1,
+            "Op": "EHTBalatroEffectOp::AddShopCoupon",
+            "Value": 1.0,
+            "PerUnit": 1,
+            "bScaleValueWithUnitCount": false,
+            "bAddBaseOneForXMult": false,
+            "MaxValue": 0.0,
+            "Probability": 1.0,
+            "bRollProbabilityPerUnit": false,
+            "ConditionValue": 0.0,
+            "bDestroyOnTrigger": false,
+            "bCannotRecallAfterTrigger": false,
+            "FlowTargetRange": 0,
+            "FlowShape": "EHTBalatroFlowShape::Manhattan",
+            "bOnlyScoringFlowTargets": false,
+            "GeneratedCardID": "None",
+            "bOnlyOnFirstSettlement": false,
+            "AdditionalConditions": [],
+            "TagParams": {
+              "TargetCategories": [],
+              "TargetRarity": "EHTCardRarity::Common",
+              "AttachEffects": [],
+              "PriceMultiplier": -1.0,
+              "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+              "bAllTargets": false,
+              "PackID": "None"
+            }
+          }
+        ],
+        "DesignerNote": "来源：最新版设计表 标签表 B10:J10。随机两张"
+      },
+      "tag_land_grant": {
+        "DisplayName": {
+          "SourceString": "地块贱卖",
+          "LocalizedString": "地块贱卖"
+        },
+        "EnglishName": "LandGrantTag",
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "MinAct": 1,
+        "Weight": 1.0,
+        "bEnabled": true,
+        "DoubleMode": "EHTBalatroTagDoubleMode::ScaleValue",
+        "Effects": [
+          {
+            "Trigger": "EHTBalatroEffectTrigger::OnShopCreated",
+            "Condition": "EHTBalatroEffectCondition::None",
+            "ConditionParam": "None",
+            "ConditionThreshold": 1,
+            "Op": "EHTBalatroEffectOp::AddShopPlotPrice",
+            "Value": -3.0,
+            "PerUnit": 1,
+            "bScaleValueWithUnitCount": false,
+            "bAddBaseOneForXMult": false,
+            "MaxValue": 0.0,
+            "Probability": 1.0,
+            "bRollProbabilityPerUnit": false,
+            "ConditionValue": 0.0,
+            "bDestroyOnTrigger": false,
+            "bCannotRecallAfterTrigger": false,
+            "FlowTargetRange": 0,
+            "FlowShape": "EHTBalatroFlowShape::Manhattan",
+            "bOnlyScoringFlowTargets": false,
+            "GeneratedCardID": "None",
+            "bOnlyOnFirstSettlement": false,
+            "AdditionalConditions": [],
+            "TagParams": {
+              "TargetCategories": [],
+              "TargetRarity": "EHTCardRarity::Common",
+              "AttachEffects": [],
+              "PriceMultiplier": -1.0,
+              "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+              "bAllTargets": false,
+              "PackID": "None"
+            }
+          }
+        ],
+        "DesignerNote": "来源：最新版设计表 标签表 B11:J11。-6并价格取max（0，价格）"
+      },
+      "tag_boss_reroll": {
+        "DisplayName": {
+          "SourceString": "一键重启",
+          "LocalizedString": "一键重启"
+        },
+        "EnglishName": "BossRerollTag",
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "MinAct": 1,
+        "Weight": 1.0,
+        "bEnabled": true,
+        "DoubleMode": "EHTBalatroTagDoubleMode::None",
+        "Effects": [
+          {
+            "Trigger": "EHTBalatroEffectTrigger::OnTagAcquired",
+            "Condition": "EHTBalatroEffectCondition::None",
+            "ConditionParam": "None",
+            "ConditionThreshold": 1,
+            "Op": "EHTBalatroEffectOp::RerollBoss",
+            "Value": 1.0,
+            "PerUnit": 1,
+            "bScaleValueWithUnitCount": false,
+            "bAddBaseOneForXMult": false,
+            "MaxValue": 0.0,
+            "Probability": 1.0,
+            "bRollProbabilityPerUnit": false,
+            "ConditionValue": 0.0,
+            "bDestroyOnTrigger": false,
+            "bCannotRecallAfterTrigger": false,
+            "FlowTargetRange": 0,
+            "FlowShape": "EHTBalatroFlowShape::Manhattan",
+            "bOnlyScoringFlowTargets": false,
+            "GeneratedCardID": "None",
+            "bOnlyOnFirstSettlement": false,
+            "AdditionalConditions": [],
+            "TagParams": {
+              "TargetCategories": [],
+              "TargetRarity": "EHTCardRarity::Common",
+              "AttachEffects": [],
+              "PriceMultiplier": -1.0,
+              "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+              "bAllTargets": false,
+              "PackID": "None"
+            }
+          }
+        ],
+        "DesignerNote": "来源：最新版设计表 标签表 B12:J12。"
+      },
+      "tag_double": {
+        "DisplayName": {
+          "SourceString": "升维打击",
+          "LocalizedString": "升维打击"
+        },
+        "EnglishName": "DoubleTag",
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "MinAct": 1,
+        "Weight": 1.0,
+        "bEnabled": true,
+        "DoubleMode": "EHTBalatroTagDoubleMode::None",
+        "Effects": [
+          {
+            "Trigger": "EHTBalatroEffectTrigger::OnTagAcquired",
+            "Condition": "EHTBalatroEffectCondition::None",
+            "ConditionParam": "None",
+            "ConditionThreshold": 1,
+            "Op": "EHTBalatroEffectOp::GrantDoubleTag",
+            "Value": 1.0,
+            "PerUnit": 1,
+            "bScaleValueWithUnitCount": false,
+            "bAddBaseOneForXMult": false,
+            "MaxValue": 0.0,
+            "Probability": 1.0,
+            "bRollProbabilityPerUnit": false,
+            "ConditionValue": 0.0,
+            "bDestroyOnTrigger": false,
+            "bCannotRecallAfterTrigger": false,
+            "FlowTargetRange": 0,
+            "FlowShape": "EHTBalatroFlowShape::Manhattan",
+            "bOnlyScoringFlowTargets": false,
+            "GeneratedCardID": "None",
+            "bOnlyOnFirstSettlement": false,
+            "AdditionalConditions": [],
+            "TagParams": {
+              "TargetCategories": [],
+              "TargetRarity": "EHTCardRarity::Common",
+              "AttachEffects": [],
+              "PriceMultiplier": -1.0,
+              "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+              "bAllTargets": false,
+              "PackID": "None"
+            }
+          }
+        ],
+        "DesignerNote": "来源：最新版设计表 标签表 B13:J13。"
+      },
+      "tag_speed": {
+        "DisplayName": {
+          "SourceString": "合法摸鱼",
+          "LocalizedString": "合法摸鱼"
+        },
+        "EnglishName": "SpeedTag",
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "MinAct": 2,
+        "Weight": 1.0,
+        "bEnabled": true,
+        "DoubleMode": "EHTBalatroTagDoubleMode::ScaleValue",
+        "Effects": [
+          {
+            "Trigger": "EHTBalatroEffectTrigger::OnTagAcquired",
+            "Condition": "EHTBalatroEffectCondition::RunSkippedBlindCount",
+            "ConditionParam": "None",
+            "ConditionThreshold": 1,
+            "Op": "EHTBalatroEffectOp::AddMoney",
+            "Value": 5.0,
+            "PerUnit": 1,
+            "bScaleValueWithUnitCount": true,
+            "bAddBaseOneForXMult": false,
+            "MaxValue": 0.0,
+            "Probability": 1.0,
+            "bRollProbabilityPerUnit": false,
+            "ConditionValue": 0.0,
+            "bDestroyOnTrigger": false,
+            "bCannotRecallAfterTrigger": false,
+            "FlowTargetRange": 0,
+            "FlowShape": "EHTBalatroFlowShape::Manhattan",
+            "bOnlyScoringFlowTargets": false,
+            "GeneratedCardID": "None",
+            "bOnlyOnFirstSettlement": false,
+            "AdditionalConditions": [],
+            "TagParams": {
+              "TargetCategories": [],
+              "TargetRarity": "EHTCardRarity::Common",
+              "AttachEffects": [],
+              "PriceMultiplier": -1.0,
+              "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+              "bAllTargets": false,
+              "PackID": "None"
+            }
+          }
+        ],
+        "DesignerNote": "来源：最新版设计表 标签表 B14:J14。计数器×2"
+      },
+      "tag_handy": {
+        "DisplayName": {
+          "SourceString": "薅羊毛",
+          "LocalizedString": "薅羊毛"
+        },
+        "EnglishName": "HandyTag",
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "MinAct": 2,
+        "Weight": 1.0,
+        "bEnabled": true,
+        "DoubleMode": "EHTBalatroTagDoubleMode::ScaleValue",
+        "Effects": [
+          {
+            "Trigger": "EHTBalatroEffectTrigger::OnTagAcquired",
+            "Condition": "EHTBalatroEffectCondition::RunHandsPlayedCount",
+            "ConditionParam": "None",
+            "ConditionThreshold": 1,
+            "Op": "EHTBalatroEffectOp::AddMoney",
+            "Value": 1.0,
+            "PerUnit": 1,
+            "bScaleValueWithUnitCount": true,
+            "bAddBaseOneForXMult": false,
+            "MaxValue": 0.0,
+            "Probability": 1.0,
+            "bRollProbabilityPerUnit": false,
+            "ConditionValue": 0.0,
+            "bDestroyOnTrigger": false,
+            "bCannotRecallAfterTrigger": false,
+            "FlowTargetRange": 0,
+            "FlowShape": "EHTBalatroFlowShape::Manhattan",
+            "bOnlyScoringFlowTargets": false,
+            "GeneratedCardID": "None",
+            "bOnlyOnFirstSettlement": false,
+            "AdditionalConditions": [],
+            "TagParams": {
+              "TargetCategories": [],
+              "TargetRarity": "EHTCardRarity::Common",
+              "AttachEffects": [],
+              "PriceMultiplier": -1.0,
+              "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+              "bAllTargets": false,
+              "PackID": "None"
+            }
+          }
+        ],
+        "DesignerNote": "来源：最新版设计表 标签表 B15:J15。计数器×2"
+      },
+      "tag_garbage": {
+        "DisplayName": {
+          "SourceString": "余额变现",
+          "LocalizedString": "余额变现"
+        },
+        "EnglishName": "GarbageTag",
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "MinAct": 2,
+        "Weight": 1.0,
+        "bEnabled": true,
+        "DoubleMode": "EHTBalatroTagDoubleMode::ScaleValue",
+        "Effects": [
+          {
+            "Trigger": "EHTBalatroEffectTrigger::OnTagAcquired",
+            "Condition": "EHTBalatroEffectCondition::RunUnusedDiscardCount",
+            "ConditionParam": "None",
+            "ConditionThreshold": 1,
+            "Op": "EHTBalatroEffectOp::AddMoney",
+            "Value": 1.0,
+            "PerUnit": 1,
+            "bScaleValueWithUnitCount": true,
+            "bAddBaseOneForXMult": false,
+            "MaxValue": 0.0,
+            "Probability": 1.0,
+            "bRollProbabilityPerUnit": false,
+            "ConditionValue": 0.0,
+            "bDestroyOnTrigger": false,
+            "bCannotRecallAfterTrigger": false,
+            "FlowTargetRange": 0,
+            "FlowShape": "EHTBalatroFlowShape::Manhattan",
+            "bOnlyScoringFlowTargets": false,
+            "GeneratedCardID": "None",
+            "bOnlyOnFirstSettlement": false,
+            "AdditionalConditions": [],
+            "TagParams": {
+              "TargetCategories": [],
+              "TargetRarity": "EHTCardRarity::Common",
+              "AttachEffects": [],
+              "PriceMultiplier": -1.0,
+              "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+              "bAllTargets": false,
+              "PackID": "None"
+            }
+          }
+        ],
+        "DesignerNote": "来源：最新版设计表 标签表 B16:J16。计数器×2"
+      },
+      "tag_uncommon": {
+        "DisplayName": {
+          "SourceString": "幸运一抽",
+          "LocalizedString": "幸运一抽"
+        },
+        "EnglishName": "UncommonTag",
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "MinAct": 1,
+        "Weight": 1.0,
+        "bEnabled": true,
+        "DoubleMode": "EHTBalatroTagDoubleMode::ScaleCount",
+        "Effects": [
+          {
+            "Trigger": "EHTBalatroEffectTrigger::OnShopCreated",
+            "Condition": "EHTBalatroEffectCondition::None",
+            "ConditionParam": "None",
+            "ConditionThreshold": 1,
+            "Op": "EHTBalatroEffectOp::AddShopJoker",
+            "Value": 1.0,
+            "PerUnit": 1,
+            "bScaleValueWithUnitCount": false,
+            "bAddBaseOneForXMult": false,
+            "MaxValue": 0.0,
+            "Probability": 1.0,
+            "bRollProbabilityPerUnit": false,
+            "ConditionValue": 0.0,
+            "bDestroyOnTrigger": false,
+            "bCannotRecallAfterTrigger": false,
+            "FlowTargetRange": 0,
+            "FlowShape": "EHTBalatroFlowShape::Manhattan",
+            "bOnlyScoringFlowTargets": false,
+            "GeneratedCardID": "None",
+            "bOnlyOnFirstSettlement": false,
+            "AdditionalConditions": [],
+            "TagParams": {
+              "TargetCategories": [],
+              "TargetRarity": "EHTCardRarity::Rare",
+              "AttachEffects": [],
+              "PriceMultiplier": 0.0,
+              "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+              "bAllTargets": false,
+              "PackID": "None"
+            }
+          }
+        ],
+        "DesignerNote": "来源：最新版设计表 标签表 B17:J17。必定出现两张稀有度按程序需求统一为Rare/Epic，名称文案同步项目稀有度。"
+      },
+      "tag_rare": {
+        "DisplayName": {
+          "SourceString": "单抽奇迹",
+          "LocalizedString": "单抽奇迹"
+        },
+        "EnglishName": "RareTag",
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "MinAct": 2,
+        "Weight": 1.0,
+        "bEnabled": true,
+        "DoubleMode": "EHTBalatroTagDoubleMode::ScaleCount",
+        "Effects": [
+          {
+            "Trigger": "EHTBalatroEffectTrigger::OnShopCreated",
+            "Condition": "EHTBalatroEffectCondition::None",
+            "ConditionParam": "None",
+            "ConditionThreshold": 1,
+            "Op": "EHTBalatroEffectOp::AddShopJoker",
+            "Value": 1.0,
+            "PerUnit": 1,
+            "bScaleValueWithUnitCount": false,
+            "bAddBaseOneForXMult": false,
+            "MaxValue": 0.0,
+            "Probability": 1.0,
+            "bRollProbabilityPerUnit": false,
+            "ConditionValue": 0.0,
+            "bDestroyOnTrigger": false,
+            "bCannotRecallAfterTrigger": false,
+            "FlowTargetRange": 0,
+            "FlowShape": "EHTBalatroFlowShape::Manhattan",
+            "bOnlyScoringFlowTargets": false,
+            "GeneratedCardID": "None",
+            "bOnlyOnFirstSettlement": false,
+            "AdditionalConditions": [],
+            "TagParams": {
+              "TargetCategories": [],
+              "TargetRarity": "EHTCardRarity::Epic",
+              "AttachEffects": [],
+              "PriceMultiplier": 0.5,
+              "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+              "bAllTargets": false,
+              "PackID": "None"
+            }
+          }
+        ],
+        "DesignerNote": "来源：最新版设计表 标签表 B18:J18。必定出现两张稀有度按程序需求统一为Rare/Epic，名称文案同步项目稀有度。"
+      },
+      "tag_hand_size": {
+        "DisplayName": {
+          "SourceString": "仓鼠党",
+          "LocalizedString": "仓鼠党"
+        },
+        "EnglishName": "HandSizeTag",
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "MinAct": 2,
+        "Weight": 1.0,
+        "bEnabled": true,
+        "DoubleMode": "EHTBalatroTagDoubleMode::ScaleValue",
+        "Effects": [
+          {
+            "Trigger": "EHTBalatroEffectTrigger::OnRoundStart",
+            "Condition": "EHTBalatroEffectCondition::None",
+            "ConditionParam": "None",
+            "ConditionThreshold": 1,
+            "Op": "EHTBalatroEffectOp::AddBlindHandSize",
+            "Value": 2.0,
+            "PerUnit": 1,
+            "bScaleValueWithUnitCount": false,
+            "bAddBaseOneForXMult": false,
+            "MaxValue": 0.0,
+            "Probability": 1.0,
+            "bRollProbabilityPerUnit": false,
+            "ConditionValue": 0.0,
+            "bDestroyOnTrigger": false,
+            "bCannotRecallAfterTrigger": false,
+            "FlowTargetRange": 0,
+            "FlowShape": "EHTBalatroFlowShape::Manhattan",
+            "bOnlyScoringFlowTargets": false,
+            "GeneratedCardID": "None",
+            "bOnlyOnFirstSettlement": false,
+            "AdditionalConditions": [],
+            "TagParams": {
+              "TargetCategories": [],
+              "TargetRarity": "EHTCardRarity::Common",
+              "AttachEffects": [],
+              "PriceMultiplier": -1.0,
+              "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+              "bAllTargets": false,
+              "PackID": "None"
+            }
+          }
+        ],
+        "DesignerNote": "来源：最新版设计表 标签表 B20:J20。4"
+      },
+      "tag_extra_hand": {
+        "DisplayName": {
+          "SourceString": "复读机",
+          "LocalizedString": "复读机"
+        },
+        "EnglishName": "ExtraHandTag",
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "MinAct": 2,
+        "Weight": 1.0,
+        "bEnabled": true,
+        "DoubleMode": "EHTBalatroTagDoubleMode::ScaleValue",
+        "Effects": [
+          {
+            "Trigger": "EHTBalatroEffectTrigger::OnRoundStart",
+            "Condition": "EHTBalatroEffectCondition::None",
+            "ConditionParam": "None",
+            "ConditionThreshold": 1,
+            "Op": "EHTBalatroEffectOp::AddBlindHands",
+            "Value": 1.0,
+            "PerUnit": 1,
+            "bScaleValueWithUnitCount": false,
+            "bAddBaseOneForXMult": false,
+            "MaxValue": 0.0,
+            "Probability": 1.0,
+            "bRollProbabilityPerUnit": false,
+            "ConditionValue": 0.0,
+            "bDestroyOnTrigger": false,
+            "bCannotRecallAfterTrigger": false,
+            "FlowTargetRange": 0,
+            "FlowShape": "EHTBalatroFlowShape::Manhattan",
+            "bOnlyScoringFlowTargets": false,
+            "GeneratedCardID": "None",
+            "bOnlyOnFirstSettlement": false,
+            "AdditionalConditions": [],
+            "TagParams": {
+              "TargetCategories": [],
+              "TargetRarity": "EHTCardRarity::Common",
+              "AttachEffects": [],
+              "PriceMultiplier": -1.0,
+              "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+              "bAllTargets": false,
+              "PackID": "None"
+            }
+          }
+        ],
+        "DesignerNote": "来源：最新版设计表 标签表 B21:J21。2"
+      },
+      "tag_spectralpack": {
+        "DisplayName": {
+          "SourceString": "都市点子王",
+          "LocalizedString": "都市点子王"
+        },
+        "EnglishName": "SpectralPackTag",
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "MinAct": 2,
+        "Weight": 1.0,
+        "bEnabled": true,
+        "DoubleMode": "EHTBalatroTagDoubleMode::ScaleCount",
+        "Effects": [
+          {
+            "Trigger": "EHTBalatroEffectTrigger::OnTagAcquired",
+            "Condition": "EHTBalatroEffectCondition::None",
+            "ConditionParam": "None",
+            "ConditionThreshold": 1,
+            "Op": "EHTBalatroEffectOp::GrantCardPack",
+            "Value": 1.0,
+            "PerUnit": 1,
+            "bScaleValueWithUnitCount": false,
+            "bAddBaseOneForXMult": false,
+            "MaxValue": 0.0,
+            "Probability": 1.0,
+            "bRollProbabilityPerUnit": false,
+            "ConditionValue": 0.0,
+            "bDestroyOnTrigger": false,
+            "bCannotRecallAfterTrigger": false,
+            "FlowTargetRange": 0,
+            "FlowShape": "EHTBalatroFlowShape::Manhattan",
+            "bOnlyScoringFlowTargets": false,
+            "GeneratedCardID": "None",
+            "bOnlyOnFirstSettlement": false,
+            "AdditionalConditions": [],
+            "TagParams": {
+              "TargetCategories": [],
+              "TargetRarity": "EHTCardRarity::Common",
+              "AttachEffects": [],
+              "PriceMultiplier": -1.0,
+              "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+              "bAllTargets": false,
+              "PackID": "PackPhantomStandard"
+            }
+          }
+        ],
+        "DesignerNote": "2026-10-28用户要求补充幻灵标签；免费领取PackPhantomStandard（2选1），双倍按包数量翻倍。"
+      }
+    }
+  }
+]

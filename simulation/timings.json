@@ -1,0 +1,46 @@
+{
+  "unit": "ms; decision snapshot to next same-host verified revision",
+  "median_ms": {
+    "start": 3344,
+    "discard": 3320,
+    "place": 3942,
+    "flow": 6926,
+    "settle": 4868,
+    "move_building": 4624,
+    "open_shop": 5256,
+    "buy_pack": 4856,
+    "open_pack_ui": 5572,
+    "pack_take": 7158,
+    "skip_shop": 3540,
+    "buy_card": 3846,
+    "buy_coupon": 4012,
+    "reroll": 4857,
+    "sell_joker": 4894,
+    "move_joker": 5299,
+    "pack_skip": 10311
+  },
+  "sample_n": {
+    "start": 12,
+    "discard": 17,
+    "place": 74,
+    "flow": 7,
+    "settle": 22,
+    "move_building": 6,
+    "open_shop": 12,
+    "buy_pack": 5,
+    "open_pack_ui": 4,
+    "pack_take": 3,
+    "skip_shop": 11,
+    "buy_card": 10,
+    "buy_coupon": 4,
+    "reroll": 11,
+    "sell_joker": 4,
+    "move_joker": 3,
+    "pack_skip": 1
+  },
+  "fallback_ms": 4500,
+  "discard_top_agreement": [
+    17,
+    17
+  ]
+}

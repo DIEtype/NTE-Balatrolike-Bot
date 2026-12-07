@@ -1,0 +1,2185 @@
+[
+  {
+    "Rows": {
+      "OneCafe": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": false,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "CultureInvariantString": null
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "一咖舍",
+            "LocalizedString": "一咖舍"
+          },
+          "Rarity": "EHTCardRarity::Common",
+          "ShopPrice": 3,
+          "Effects": [
+            {
+              "Trigger": "EHTBalatroEffectTrigger::OnSettlement",
+              "Condition": "EHTBalatroEffectCondition::AdjacentBuildingType",
+              "ConditionParam": "Dining",
+              "ConditionThreshold": 1,
+              "Op": "EHTBalatroEffectOp::AddFlow",
+              "Value": 10.0,
+              "PerUnit": 1,
+              "bScaleValueWithUnitCount": false,
+              "bAddBaseOneForXMult": false,
+              "MaxValue": 10.0,
+              "Probability": 1.0,
+              "bRollProbabilityPerUnit": false,
+              "ConditionValue": 0.0,
+              "bDestroyOnTrigger": false,
+              "bCannotRecallAfterTrigger": false,
+              "FlowTargetRange": 0,
+              "FlowShape": "EHTBalatroFlowShape::Manhattan",
+              "bOnlyScoringFlowTargets": true,
+              "GeneratedCardID": "None",
+              "bOnlyOnFirstSettlement": false,
+              "AdditionalConditions": [
+                {
+                  "Condition": "EHTBalatroEffectCondition::AdjacentSameCard",
+                  "ConditionParam": "OneCafe",
+                  "PerUnit": 1,
+                  "Threshold": 1,
+                  "ConditionValue": 0.0,
+                  "bInvert": true
+                }
+              ],
+              "TagParams": {
+                "TargetCategories": [],
+                "TargetRarity": "EHTCardRarity::Common",
+                "AttachEffects": [],
+                "PriceMultiplier": -1.0,
+                "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+                "bAllTargets": false,
+                "PackID": "None"
+              }
+            },
+            {
+              "Trigger": "EHTBalatroEffectTrigger::OnSettlement",
+              "Condition": "EHTBalatroEffectCondition::AdjacentDistinctCardsOfType",
+              "ConditionParam": "Dining",
+              "ConditionThreshold": 2,
+              "Op": "EHTBalatroEffectOp::AddFlow",
+              "Value": 10.0,
+              "PerUnit": 1,
+              "bScaleValueWithUnitCount": false,
+              "bAddBaseOneForXMult": false,
+              "MaxValue": 10.0,
+              "Probability": 1.0,
+              "bRollProbabilityPerUnit": false,
+              "ConditionValue": 0.0,
+              "bDestroyOnTrigger": false,
+              "bCannotRecallAfterTrigger": false,
+              "FlowTargetRange": 0,
+              "FlowShape": "EHTBalatroFlowShape::Manhattan",
+              "bOnlyScoringFlowTargets": true,
+              "GeneratedCardID": "None",
+              "bOnlyOnFirstSettlement": false,
+              "AdditionalConditions": [
+                {
+                  "Condition": "EHTBalatroEffectCondition::AdjacentSameCard",
+                  "ConditionParam": "OneCafe",
+                  "PerUnit": 1,
+                  "Threshold": 1,
+                  "ConditionValue": 0.0,
+                  "bInvert": false
+                }
+              ],
+              "TagParams": {
+                "TargetCategories": [],
+                "TargetRarity": "EHTCardRarity::Common",
+                "AttachEffects": [],
+                "PriceMultiplier": -1.0,
+                "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+                "bAllTargets": false,
+                "PackID": "None"
+              }
+            }
+          ]
+        },
+        "BldType": "EHTBalatroBuildingType::Dining",
+        "BldTags": [],
+        "BuildWidth": 1,
+        "BuildHeight": 1,
+        "BaseCapacity": 20,
+        "UpgradeCapacities": [
+          20,
+          20
+        ],
+        "ConversionRate": 1.0,
+        "SettlementFlowPerRepeat": 0,
+        "RepeatBaseChips": 0.0,
+        "RepeatChipsIncrement": 0.0,
+        "bCannotRecallAfterPlacement": false,
+        "Auras": [],
+        "bIsLandmark": false,
+        "ConversionRatePerCommercialMoney": 0.0,
+        "bResetFlowAfterSettlement": true,
+        "PhantomGeneratedAttachEffects": [
+          "EHTBalatroAttachEffect::Laser",
+          "EHTBalatroAttachEffect::Shiny",
+          "EHTBalatroAttachEffect::Hologram",
+          "EHTBalatroAttachEffect::Recyclable",
+          "EHTBalatroAttachEffect::Glass",
+          "EHTBalatroAttachEffect::Digital",
+          "EHTBalatroAttachEffect::Steel",
+          "EHTBalatroAttachEffect::Silver",
+          "EHTBalatroAttachEffect::Energy"
+        ]
+      },
+      "Mcdonald": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": false,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "CultureInvariantString": null
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "便利快餐",
+            "LocalizedString": "便利快餐"
+          },
+          "Rarity": "EHTCardRarity::Rare",
+          "ShopPrice": 5,
+          "Effects": [
+            {
+              "Trigger": "EHTBalatroEffectTrigger::OnSettlement",
+              "Condition": "EHTBalatroEffectCondition::AdjacentSameCard",
+              "ConditionParam": "None",
+              "ConditionThreshold": 0,
+              "Op": "EHTBalatroEffectOp::AddMult",
+              "Value": 0.5,
+              "PerUnit": 1,
+              "bScaleValueWithUnitCount": true,
+              "bAddBaseOneForXMult": false,
+              "MaxValue": 0.0,
+              "Probability": 1.0,
+              "bRollProbabilityPerUnit": false,
+              "ConditionValue": 0.0,
+              "bDestroyOnTrigger": false,
+              "bCannotRecallAfterTrigger": false,
+              "FlowTargetRange": 0,
+              "FlowShape": "EHTBalatroFlowShape::Manhattan",
+              "bOnlyScoringFlowTargets": false,
+              "GeneratedCardID": "None",
+              "bOnlyOnFirstSettlement": false,
+              "AdditionalConditions": [],
+              "TagParams": {
+                "TargetCategories": [],
+                "TargetRarity": "EHTCardRarity::Common",
+                "AttachEffects": [],
+                "PriceMultiplier": -1.0,
+                "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+                "bAllTargets": false,
+                "PackID": "None"
+              }
+            }
+          ]
+        },
+        "BldType": "EHTBalatroBuildingType::Dining",
+        "BldTags": [],
+        "BuildWidth": 1,
+        "BuildHeight": 2,
+        "BaseCapacity": 30,
+        "UpgradeCapacities": [
+          30,
+          30
+        ],
+        "ConversionRate": 1.0,
+        "SettlementFlowPerRepeat": 0,
+        "RepeatBaseChips": 0.0,
+        "RepeatChipsIncrement": 0.0,
+        "bCannotRecallAfterPlacement": false,
+        "Auras": [],
+        "bIsLandmark": false,
+        "ConversionRatePerCommercialMoney": 0.0,
+        "bResetFlowAfterSettlement": true,
+        "PhantomGeneratedAttachEffects": [
+          "EHTBalatroAttachEffect::Laser",
+          "EHTBalatroAttachEffect::Shiny",
+          "EHTBalatroAttachEffect::Hologram",
+          "EHTBalatroAttachEffect::Recyclable",
+          "EHTBalatroAttachEffect::Glass",
+          "EHTBalatroAttachEffect::Digital",
+          "EHTBalatroAttachEffect::Steel",
+          "EHTBalatroAttachEffect::Silver",
+          "EHTBalatroAttachEffect::Energy"
+        ]
+      },
+      "Takoyaki": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": false,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "CultureInvariantString": null
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "丸子小摊",
+            "LocalizedString": "丸子小摊"
+          },
+          "Rarity": "EHTCardRarity::Common",
+          "ShopPrice": 3,
+          "Effects": [
+            {
+              "Trigger": "EHTBalatroEffectTrigger::OnBlindCleared",
+              "Condition": "EHTBalatroEffectCondition::None",
+              "ConditionParam": "None",
+              "ConditionThreshold": 0,
+              "Op": "EHTBalatroEffectOp::AddMoney",
+              "Value": 1.0,
+              "PerUnit": 1,
+              "bScaleValueWithUnitCount": true,
+              "bAddBaseOneForXMult": false,
+              "MaxValue": 1.0,
+              "Probability": 1.0,
+              "bRollProbabilityPerUnit": false,
+              "ConditionValue": 0.0,
+              "bDestroyOnTrigger": false,
+              "bCannotRecallAfterTrigger": false,
+              "FlowTargetRange": 0,
+              "FlowShape": "EHTBalatroFlowShape::Manhattan",
+              "bOnlyScoringFlowTargets": false,
+              "GeneratedCardID": "None",
+              "bOnlyOnFirstSettlement": false,
+              "AdditionalConditions": [],
+              "TagParams": {
+                "TargetCategories": [],
+                "TargetRarity": "EHTCardRarity::Common",
+                "AttachEffects": [],
+                "PriceMultiplier": -1.0,
+                "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+                "bAllTargets": false,
+                "PackID": "None"
+              }
+            }
+          ]
+        },
+        "BldType": "EHTBalatroBuildingType::Dining",
+        "BldTags": [],
+        "BuildWidth": 1,
+        "BuildHeight": 1,
+        "BaseCapacity": 10,
+        "UpgradeCapacities": [
+          10,
+          10
+        ],
+        "ConversionRate": 1.0,
+        "SettlementFlowPerRepeat": 0,
+        "RepeatBaseChips": 0.0,
+        "RepeatChipsIncrement": 0.0,
+        "bCannotRecallAfterPlacement": false,
+        "Auras": [],
+        "bIsLandmark": false,
+        "ConversionRatePerCommercialMoney": 0.0,
+        "bResetFlowAfterSettlement": true,
+        "PhantomGeneratedAttachEffects": [
+          "EHTBalatroAttachEffect::Laser",
+          "EHTBalatroAttachEffect::Shiny",
+          "EHTBalatroAttachEffect::Hologram",
+          "EHTBalatroAttachEffect::Recyclable",
+          "EHTBalatroAttachEffect::Glass",
+          "EHTBalatroAttachEffect::Digital",
+          "EHTBalatroAttachEffect::Steel",
+          "EHTBalatroAttachEffect::Silver",
+          "EHTBalatroAttachEffect::Energy"
+        ]
+      },
+      "Bread": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": false,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "CultureInvariantString": null
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "烘焙工坊",
+            "LocalizedString": "烘焙工坊"
+          },
+          "Rarity": "EHTCardRarity::Rare",
+          "ShopPrice": 5,
+          "Effects": [
+            {
+              "Trigger": "EHTBalatroEffectTrigger::OnSettlement",
+              "Condition": "EHTBalatroEffectCondition::AdjacentDistinctCards",
+              "ConditionParam": "None",
+              "ConditionThreshold": 0,
+              "Op": "EHTBalatroEffectOp::AddFlow",
+              "Value": 8.0,
+              "PerUnit": 1,
+              "bScaleValueWithUnitCount": true,
+              "bAddBaseOneForXMult": false,
+              "MaxValue": 40.0,
+              "Probability": 1.0,
+              "bRollProbabilityPerUnit": false,
+              "ConditionValue": 0.0,
+              "bDestroyOnTrigger": false,
+              "bCannotRecallAfterTrigger": false,
+              "FlowTargetRange": 0,
+              "FlowShape": "EHTBalatroFlowShape::Manhattan",
+              "bOnlyScoringFlowTargets": true,
+              "GeneratedCardID": "None",
+              "bOnlyOnFirstSettlement": false,
+              "AdditionalConditions": [],
+              "TagParams": {
+                "TargetCategories": [],
+                "TargetRarity": "EHTCardRarity::Common",
+                "AttachEffects": [],
+                "PriceMultiplier": -1.0,
+                "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+                "bAllTargets": false,
+                "PackID": "None"
+              }
+            }
+          ]
+        },
+        "BldType": "EHTBalatroBuildingType::Dining",
+        "BldTags": [],
+        "BuildWidth": 1,
+        "BuildHeight": 2,
+        "BaseCapacity": 40,
+        "UpgradeCapacities": [
+          40,
+          40
+        ],
+        "ConversionRate": 1.0,
+        "SettlementFlowPerRepeat": 0,
+        "RepeatBaseChips": 0.0,
+        "RepeatChipsIncrement": 0.0,
+        "bCannotRecallAfterPlacement": false,
+        "Auras": [],
+        "bIsLandmark": false,
+        "ConversionRatePerCommercialMoney": 0.0,
+        "bResetFlowAfterSettlement": true,
+        "PhantomGeneratedAttachEffects": [
+          "EHTBalatroAttachEffect::Laser",
+          "EHTBalatroAttachEffect::Shiny",
+          "EHTBalatroAttachEffect::Hologram",
+          "EHTBalatroAttachEffect::Recyclable",
+          "EHTBalatroAttachEffect::Glass",
+          "EHTBalatroAttachEffect::Digital",
+          "EHTBalatroAttachEffect::Steel",
+          "EHTBalatroAttachEffect::Silver",
+          "EHTBalatroAttachEffect::Energy"
+        ]
+      },
+      "BrandHotel": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": true,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "深夜食堂",
+            "LocalizedString": "深夜食堂"
+          },
+          "Rarity": "EHTCardRarity::Epic",
+          "ShopPrice": 10,
+          "Effects": [
+            {
+              "Trigger": "EHTBalatroEffectTrigger::OnSettlement",
+              "Condition": "EHTBalatroEffectCondition::AdjacentDistinctCardsOfType",
+              "ConditionParam": "Dining",
+              "ConditionThreshold": 0,
+              "Op": "EHTBalatroEffectOp::AddFlow",
+              "Value": 10.0,
+              "PerUnit": 1,
+              "bScaleValueWithUnitCount": true,
+              "bAddBaseOneForXMult": false,
+              "MaxValue": 0.0,
+              "Probability": 1.0,
+              "bRollProbabilityPerUnit": false,
+              "ConditionValue": 0.0,
+              "bDestroyOnTrigger": false,
+              "bCannotRecallAfterTrigger": false,
+              "FlowTargetRange": 0,
+              "FlowShape": "EHTBalatroFlowShape::Manhattan",
+              "bOnlyScoringFlowTargets": true,
+              "GeneratedCardID": "None",
+              "bOnlyOnFirstSettlement": false,
+              "AdditionalConditions": [],
+              "TagParams": {
+                "TargetCategories": [],
+                "TargetRarity": "EHTCardRarity::Common",
+                "AttachEffects": [],
+                "PriceMultiplier": -1.0,
+                "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+                "bAllTargets": false,
+                "PackID": "None"
+              }
+            },
+            {
+              "Trigger": "EHTBalatroEffectTrigger::BeforeSettlement",
+              "Condition": "EHTBalatroEffectCondition::AdjacentDistinctCardsOfType",
+              "ConditionParam": "Dining",
+              "ConditionThreshold": 0,
+              "Op": "EHTBalatroEffectOp::AddConversionRate",
+              "Value": 0.4,
+              "PerUnit": 1,
+              "bScaleValueWithUnitCount": true,
+              "bAddBaseOneForXMult": false,
+              "MaxValue": 0.0,
+              "Probability": 1.0,
+              "bRollProbabilityPerUnit": false,
+              "ConditionValue": 0.0,
+              "bDestroyOnTrigger": false,
+              "bCannotRecallAfterTrigger": false,
+              "FlowTargetRange": 0,
+              "FlowShape": "EHTBalatroFlowShape::Manhattan",
+              "bOnlyScoringFlowTargets": true,
+              "GeneratedCardID": "None",
+              "bOnlyOnFirstSettlement": false,
+              "AdditionalConditions": [],
+              "TagParams": {
+                "TargetCategories": [],
+                "TargetRarity": "EHTCardRarity::Common",
+                "AttachEffects": [],
+                "PriceMultiplier": -1.0,
+                "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+                "bAllTargets": false,
+                "PackID": "None"
+              }
+            }
+          ]
+        },
+        "BldType": "EHTBalatroBuildingType::Dining",
+        "BldTags": [],
+        "BuildWidth": 2,
+        "BuildHeight": 2,
+        "BaseCapacity": 120,
+        "UpgradeCapacities": [
+          120,
+          120
+        ],
+        "ConversionRate": 1.0,
+        "SettlementFlowPerRepeat": 0,
+        "RepeatBaseChips": 0.0,
+        "RepeatChipsIncrement": 0.0,
+        "bCannotRecallAfterPlacement": false,
+        "Auras": [],
+        "bIsLandmark": false,
+        "ConversionRatePerCommercialMoney": 0.0,
+        "bResetFlowAfterSettlement": true,
+        "PhantomGeneratedAttachEffects": [
+          "EHTBalatroAttachEffect::Laser",
+          "EHTBalatroAttachEffect::Shiny",
+          "EHTBalatroAttachEffect::Hologram",
+          "EHTBalatroAttachEffect::Recyclable",
+          "EHTBalatroAttachEffect::Glass",
+          "EHTBalatroAttachEffect::Digital",
+          "EHTBalatroAttachEffect::Steel",
+          "EHTBalatroAttachEffect::Silver",
+          "EHTBalatroAttachEffect::Energy"
+        ]
+      },
+      "Arcade": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": false,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "CultureInvariantString": null
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "电玩店",
+            "LocalizedString": "电玩店"
+          },
+          "Rarity": "EHTCardRarity::Common",
+          "ShopPrice": 3,
+          "Effects": []
+        },
+        "BldType": "EHTBalatroBuildingType::Entertainment",
+        "BldTags": [],
+        "BuildWidth": 1,
+        "BuildHeight": 1,
+        "BaseCapacity": 15,
+        "UpgradeCapacities": [
+          15,
+          15
+        ],
+        "ConversionRate": 1.0,
+        "SettlementFlowPerRepeat": 0,
+        "RepeatBaseChips": 0.0,
+        "RepeatChipsIncrement": 0.0,
+        "bCannotRecallAfterPlacement": false,
+        "Auras": [
+          {
+            "Type": "EHTBalatroAuraType::ExtraSpecialSettlement",
+            "Value": 1.0,
+            "PerUnit": 1,
+            "BuffID": "Arcade",
+            "bStackSameBuff": true,
+            "bExcludeNature": true,
+            "bRequireAdjacentOtherNature": false
+          }
+        ],
+        "bIsLandmark": false,
+        "ConversionRatePerCommercialMoney": 0.0,
+        "bResetFlowAfterSettlement": true,
+        "PhantomGeneratedAttachEffects": [
+          "EHTBalatroAttachEffect::Laser",
+          "EHTBalatroAttachEffect::Shiny",
+          "EHTBalatroAttachEffect::Hologram",
+          "EHTBalatroAttachEffect::Recyclable",
+          "EHTBalatroAttachEffect::Glass",
+          "EHTBalatroAttachEffect::Digital",
+          "EHTBalatroAttachEffect::Steel",
+          "EHTBalatroAttachEffect::Silver",
+          "EHTBalatroAttachEffect::Energy"
+        ]
+      },
+      "Gacha": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": false,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "CultureInvariantString": null
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "扭蛋店",
+            "LocalizedString": "扭蛋店"
+          },
+          "Rarity": "EHTCardRarity::Common",
+          "ShopPrice": 3,
+          "Effects": []
+        },
+        "BldType": "EHTBalatroBuildingType::Entertainment",
+        "BldTags": [],
+        "BuildWidth": 1,
+        "BuildHeight": 1,
+        "BaseCapacity": 30,
+        "UpgradeCapacities": [
+          30,
+          30
+        ],
+        "ConversionRate": 0.0,
+        "SettlementFlowPerRepeat": 15,
+        "RepeatBaseChips": 15.0,
+        "RepeatChipsIncrement": 0.0,
+        "bCannotRecallAfterPlacement": false,
+        "Auras": [],
+        "bIsLandmark": false,
+        "ConversionRatePerCommercialMoney": 0.0,
+        "bResetFlowAfterSettlement": true,
+        "PhantomGeneratedAttachEffects": [
+          "EHTBalatroAttachEffect::Laser",
+          "EHTBalatroAttachEffect::Shiny",
+          "EHTBalatroAttachEffect::Hologram",
+          "EHTBalatroAttachEffect::Recyclable",
+          "EHTBalatroAttachEffect::Glass",
+          "EHTBalatroAttachEffect::Digital",
+          "EHTBalatroAttachEffect::Steel"
+        ]
+      },
+      "DeskGame": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": false,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "CultureInvariantString": null
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "桌游店",
+            "LocalizedString": "桌游店"
+          },
+          "Rarity": "EHTCardRarity::Rare",
+          "ShopPrice": 5,
+          "Effects": [
+            {
+              "Trigger": "EHTBalatroEffectTrigger::OnPlaced",
+              "Condition": "EHTBalatroEffectCondition::None",
+              "ConditionParam": "None",
+              "ConditionThreshold": 0,
+              "Op": "EHTBalatroEffectOp::DrawCards",
+              "Value": 1.0,
+              "PerUnit": 1,
+              "bScaleValueWithUnitCount": true,
+              "bAddBaseOneForXMult": false,
+              "MaxValue": 1.0,
+              "Probability": 1.0,
+              "bRollProbabilityPerUnit": false,
+              "ConditionValue": 0.0,
+              "bDestroyOnTrigger": false,
+              "bCannotRecallAfterTrigger": true,
+              "FlowTargetRange": 0,
+              "FlowShape": "EHTBalatroFlowShape::Manhattan",
+              "bOnlyScoringFlowTargets": false,
+              "GeneratedCardID": "None",
+              "bOnlyOnFirstSettlement": false,
+              "AdditionalConditions": [],
+              "TagParams": {
+                "TargetCategories": [],
+                "TargetRarity": "EHTCardRarity::Common",
+                "AttachEffects": [],
+                "PriceMultiplier": -1.0,
+                "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+                "bAllTargets": false,
+                "PackID": "None"
+              }
+            }
+          ]
+        },
+        "BldType": "EHTBalatroBuildingType::Entertainment",
+        "BldTags": [],
+        "BuildWidth": 1,
+        "BuildHeight": 2,
+        "BaseCapacity": 30,
+        "UpgradeCapacities": [
+          30,
+          30
+        ],
+        "ConversionRate": 1.0,
+        "SettlementFlowPerRepeat": 0,
+        "RepeatBaseChips": 0.0,
+        "RepeatChipsIncrement": 0.0,
+        "bCannotRecallAfterPlacement": true,
+        "Auras": [],
+        "bIsLandmark": false,
+        "ConversionRatePerCommercialMoney": 0.0,
+        "bResetFlowAfterSettlement": true,
+        "PhantomGeneratedAttachEffects": [
+          "EHTBalatroAttachEffect::Laser",
+          "EHTBalatroAttachEffect::Shiny",
+          "EHTBalatroAttachEffect::Hologram",
+          "EHTBalatroAttachEffect::Recyclable",
+          "EHTBalatroAttachEffect::Glass",
+          "EHTBalatroAttachEffect::Digital",
+          "EHTBalatroAttachEffect::Steel",
+          "EHTBalatroAttachEffect::Silver",
+          "EHTBalatroAttachEffect::Energy"
+        ]
+      },
+      "Cinema": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": false,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "CultureInvariantString": null
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "电影院",
+            "LocalizedString": "电影院"
+          },
+          "Rarity": "EHTCardRarity::Rare",
+          "ShopPrice": 5,
+          "Effects": []
+        },
+        "BldType": "EHTBalatroBuildingType::Entertainment",
+        "BldTags": [],
+        "BuildWidth": 1,
+        "BuildHeight": 2,
+        "BaseCapacity": 40,
+        "UpgradeCapacities": [
+          40,
+          40
+        ],
+        "ConversionRate": 1.0,
+        "SettlementFlowPerRepeat": 0,
+        "RepeatBaseChips": 0.0,
+        "RepeatChipsIncrement": 0.0,
+        "bCannotRecallAfterPlacement": false,
+        "Auras": [
+          {
+            "Type": "EHTBalatroAuraType::ChipsPerSourceFlow",
+            "Value": 5.0,
+            "PerUnit": 20,
+            "BuffID": "CinemaBuff",
+            "bStackSameBuff": true,
+            "bExcludeNature": false,
+            "bRequireAdjacentOtherNature": false
+          }
+        ],
+        "bIsLandmark": false,
+        "ConversionRatePerCommercialMoney": 0.0,
+        "bResetFlowAfterSettlement": true,
+        "PhantomGeneratedAttachEffects": [
+          "EHTBalatroAttachEffect::Laser",
+          "EHTBalatroAttachEffect::Shiny",
+          "EHTBalatroAttachEffect::Hologram",
+          "EHTBalatroAttachEffect::Recyclable",
+          "EHTBalatroAttachEffect::Glass",
+          "EHTBalatroAttachEffect::Digital",
+          "EHTBalatroAttachEffect::Steel",
+          "EHTBalatroAttachEffect::Silver",
+          "EHTBalatroAttachEffect::Energy"
+        ]
+      },
+      "ThemePark": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": true,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "噗卡主题公园",
+            "LocalizedString": "噗卡主题公园"
+          },
+          "Rarity": "EHTCardRarity::Epic",
+          "ShopPrice": 10,
+          "Effects": []
+        },
+        "BldType": "EHTBalatroBuildingType::Entertainment",
+        "BldTags": [],
+        "BuildWidth": 2,
+        "BuildHeight": 2,
+        "BaseCapacity": 120,
+        "UpgradeCapacities": [
+          120,
+          120
+        ],
+        "ConversionRate": 0.0,
+        "SettlementFlowPerRepeat": 20,
+        "RepeatBaseChips": 20.0,
+        "RepeatChipsIncrement": 3.0,
+        "bCannotRecallAfterPlacement": false,
+        "Auras": [],
+        "bIsLandmark": false,
+        "ConversionRatePerCommercialMoney": 0.0,
+        "bResetFlowAfterSettlement": true,
+        "PhantomGeneratedAttachEffects": [
+          "EHTBalatroAttachEffect::Laser",
+          "EHTBalatroAttachEffect::Shiny",
+          "EHTBalatroAttachEffect::Hologram",
+          "EHTBalatroAttachEffect::Recyclable",
+          "EHTBalatroAttachEffect::Glass",
+          "EHTBalatroAttachEffect::Digital",
+          "EHTBalatroAttachEffect::Steel"
+        ]
+      },
+      "StreetShop": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": false,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "CultureInvariantString": null
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "街边小铺",
+            "LocalizedString": "街边小铺"
+          },
+          "Rarity": "EHTCardRarity::Common",
+          "ShopPrice": 3,
+          "Effects": [
+            {
+              "Trigger": "EHTBalatroEffectTrigger::OnDiscard",
+              "Condition": "EHTBalatroEffectCondition::None",
+              "ConditionParam": "None",
+              "ConditionThreshold": 0,
+              "Op": "EHTBalatroEffectOp::AddMoney",
+              "Value": 1.0,
+              "PerUnit": 1,
+              "bScaleValueWithUnitCount": true,
+              "bAddBaseOneForXMult": false,
+              "MaxValue": 1.0,
+              "Probability": 1.0,
+              "bRollProbabilityPerUnit": false,
+              "ConditionValue": 0.0,
+              "bDestroyOnTrigger": false,
+              "bCannotRecallAfterTrigger": true,
+              "FlowTargetRange": 0,
+              "FlowShape": "EHTBalatroFlowShape::Manhattan",
+              "bOnlyScoringFlowTargets": false,
+              "GeneratedCardID": "None",
+              "bOnlyOnFirstSettlement": false,
+              "AdditionalConditions": [],
+              "TagParams": {
+                "TargetCategories": [],
+                "TargetRarity": "EHTCardRarity::Common",
+                "AttachEffects": [],
+                "PriceMultiplier": -1.0,
+                "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+                "bAllTargets": false,
+                "PackID": "None"
+              }
+            }
+          ]
+        },
+        "BldType": "EHTBalatroBuildingType::Consumption",
+        "BldTags": [],
+        "BuildWidth": 1,
+        "BuildHeight": 1,
+        "BaseCapacity": 10,
+        "UpgradeCapacities": [
+          10,
+          10
+        ],
+        "ConversionRate": 1.0,
+        "SettlementFlowPerRepeat": 0,
+        "RepeatBaseChips": 0.0,
+        "RepeatChipsIncrement": 0.0,
+        "bCannotRecallAfterPlacement": false,
+        "Auras": [],
+        "bIsLandmark": false,
+        "ConversionRatePerCommercialMoney": 0.0,
+        "bResetFlowAfterSettlement": true,
+        "PhantomGeneratedAttachEffects": [
+          "EHTBalatroAttachEffect::Laser",
+          "EHTBalatroAttachEffect::Shiny",
+          "EHTBalatroAttachEffect::Hologram",
+          "EHTBalatroAttachEffect::Recyclable",
+          "EHTBalatroAttachEffect::Glass",
+          "EHTBalatroAttachEffect::Digital",
+          "EHTBalatroAttachEffect::Steel",
+          "EHTBalatroAttachEffect::Silver",
+          "EHTBalatroAttachEffect::Energy"
+        ]
+      },
+      "Konbini": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": false,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "CultureInvariantString": null
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "社区便利店",
+            "LocalizedString": "社区便利店"
+          },
+          "Rarity": "EHTCardRarity::Common",
+          "ShopPrice": 3,
+          "Effects": [
+            {
+              "Trigger": "EHTBalatroEffectTrigger::OnSettlement",
+              "Condition": "EHTBalatroEffectCondition::Surrounded",
+              "ConditionParam": "None",
+              "ConditionThreshold": 0,
+              "Op": "EHTBalatroEffectOp::AddMoney",
+              "Value": 1.0,
+              "PerUnit": 1,
+              "bScaleValueWithUnitCount": true,
+              "bAddBaseOneForXMult": false,
+              "MaxValue": 1.0,
+              "Probability": 1.0,
+              "bRollProbabilityPerUnit": false,
+              "ConditionValue": 0.0,
+              "bDestroyOnTrigger": false,
+              "bCannotRecallAfterTrigger": false,
+              "FlowTargetRange": 0,
+              "FlowShape": "EHTBalatroFlowShape::Manhattan",
+              "bOnlyScoringFlowTargets": false,
+              "GeneratedCardID": "None",
+              "bOnlyOnFirstSettlement": false,
+              "AdditionalConditions": [],
+              "TagParams": {
+                "TargetCategories": [],
+                "TargetRarity": "EHTCardRarity::Common",
+                "AttachEffects": [],
+                "PriceMultiplier": -1.0,
+                "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+                "bAllTargets": false,
+                "PackID": "None"
+              }
+            }
+          ]
+        },
+        "BldType": "EHTBalatroBuildingType::Consumption",
+        "BldTags": [],
+        "BuildWidth": 1,
+        "BuildHeight": 1,
+        "BaseCapacity": 10,
+        "UpgradeCapacities": [
+          10,
+          10
+        ],
+        "ConversionRate": 1.0,
+        "SettlementFlowPerRepeat": 0,
+        "RepeatBaseChips": 0.0,
+        "RepeatChipsIncrement": 0.0,
+        "bCannotRecallAfterPlacement": false,
+        "Auras": [],
+        "bIsLandmark": false,
+        "ConversionRatePerCommercialMoney": 0.0,
+        "bResetFlowAfterSettlement": true,
+        "PhantomGeneratedAttachEffects": [
+          "EHTBalatroAttachEffect::Laser",
+          "EHTBalatroAttachEffect::Shiny",
+          "EHTBalatroAttachEffect::Hologram",
+          "EHTBalatroAttachEffect::Recyclable",
+          "EHTBalatroAttachEffect::Glass",
+          "EHTBalatroAttachEffect::Digital",
+          "EHTBalatroAttachEffect::Steel",
+          "EHTBalatroAttachEffect::Silver",
+          "EHTBalatroAttachEffect::Energy"
+        ]
+      },
+      "LargeStore": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": false,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "CultureInvariantString": null
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "大型商店",
+            "LocalizedString": "大型商店"
+          },
+          "Rarity": "EHTCardRarity::Rare",
+          "ShopPrice": 6,
+          "Effects": [
+            {
+              "Trigger": "EHTBalatroEffectTrigger::OnSettlement",
+              "Condition": "EHTBalatroEffectCondition::OtherDistinctCards",
+              "ConditionParam": "None",
+              "ConditionThreshold": 0,
+              "Op": "EHTBalatroEffectOp::AddMoney",
+              "Value": 1.0,
+              "PerUnit": 2,
+              "bScaleValueWithUnitCount": true,
+              "bAddBaseOneForXMult": false,
+              "MaxValue": 0.0,
+              "Probability": 1.0,
+              "bRollProbabilityPerUnit": false,
+              "ConditionValue": 0.0,
+              "bDestroyOnTrigger": false,
+              "bCannotRecallAfterTrigger": false,
+              "FlowTargetRange": 0,
+              "FlowShape": "EHTBalatroFlowShape::Manhattan",
+              "bOnlyScoringFlowTargets": false,
+              "GeneratedCardID": "None",
+              "bOnlyOnFirstSettlement": true,
+              "AdditionalConditions": [],
+              "TagParams": {
+                "TargetCategories": [],
+                "TargetRarity": "EHTCardRarity::Common",
+                "AttachEffects": [],
+                "PriceMultiplier": -1.0,
+                "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+                "bAllTargets": false,
+                "PackID": "None"
+              }
+            },
+            {
+              "Trigger": "EHTBalatroEffectTrigger::OnSettlement",
+              "Condition": "EHTBalatroEffectCondition::SelfAfterFirstSettlement",
+              "ConditionParam": "None",
+              "ConditionThreshold": 0,
+              "Op": "EHTBalatroEffectOp::AddMoney",
+              "Value": 1.0,
+              "PerUnit": 1,
+              "bScaleValueWithUnitCount": true,
+              "bAddBaseOneForXMult": false,
+              "MaxValue": 1.0,
+              "Probability": 1.0,
+              "bRollProbabilityPerUnit": false,
+              "ConditionValue": 0.0,
+              "bDestroyOnTrigger": false,
+              "bCannotRecallAfterTrigger": false,
+              "FlowTargetRange": 0,
+              "FlowShape": "EHTBalatroFlowShape::Manhattan",
+              "bOnlyScoringFlowTargets": false,
+              "GeneratedCardID": "None",
+              "bOnlyOnFirstSettlement": false,
+              "AdditionalConditions": [],
+              "TagParams": {
+                "TargetCategories": [],
+                "TargetRarity": "EHTCardRarity::Common",
+                "AttachEffects": [],
+                "PriceMultiplier": -1.0,
+                "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+                "bAllTargets": false,
+                "PackID": "None"
+              }
+            }
+          ]
+        },
+        "BldType": "EHTBalatroBuildingType::Consumption",
+        "BldTags": [],
+        "BuildWidth": 1,
+        "BuildHeight": 2,
+        "BaseCapacity": 30,
+        "UpgradeCapacities": [
+          30,
+          30
+        ],
+        "ConversionRate": 1.0,
+        "SettlementFlowPerRepeat": 0,
+        "RepeatBaseChips": 0.0,
+        "RepeatChipsIncrement": 0.0,
+        "bCannotRecallAfterPlacement": false,
+        "Auras": [],
+        "bIsLandmark": false,
+        "ConversionRatePerCommercialMoney": 0.0,
+        "bResetFlowAfterSettlement": true,
+        "PhantomGeneratedAttachEffects": [
+          "EHTBalatroAttachEffect::Laser",
+          "EHTBalatroAttachEffect::Shiny",
+          "EHTBalatroAttachEffect::Hologram",
+          "EHTBalatroAttachEffect::Recyclable",
+          "EHTBalatroAttachEffect::Glass",
+          "EHTBalatroAttachEffect::Digital",
+          "EHTBalatroAttachEffect::Steel",
+          "EHTBalatroAttachEffect::Silver",
+          "EHTBalatroAttachEffect::Energy"
+        ]
+      },
+      "LuxuryHall": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": false,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "CultureInvariantString": null
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "奢侈品长廊",
+            "LocalizedString": "奢侈品长廊"
+          },
+          "Rarity": "EHTCardRarity::Rare",
+          "ShopPrice": 6,
+          "Effects": [
+            {
+              "Trigger": "EHTBalatroEffectTrigger::OnSettlement",
+              "Condition": "EHTBalatroEffectCondition::SelfFullCapacity",
+              "ConditionParam": "None",
+              "ConditionThreshold": 0,
+              "Op": "EHTBalatroEffectOp::AddMoney",
+              "Value": 2.0,
+              "PerUnit": 1,
+              "bScaleValueWithUnitCount": false,
+              "bAddBaseOneForXMult": false,
+              "MaxValue": 2.0,
+              "Probability": 1.0,
+              "bRollProbabilityPerUnit": false,
+              "ConditionValue": 0.0,
+              "bDestroyOnTrigger": false,
+              "bCannotRecallAfterTrigger": false,
+              "FlowTargetRange": 0,
+              "FlowShape": "EHTBalatroFlowShape::Manhattan",
+              "bOnlyScoringFlowTargets": false,
+              "GeneratedCardID": "None",
+              "bOnlyOnFirstSettlement": false,
+              "AdditionalConditions": [],
+              "TagParams": {
+                "TargetCategories": [],
+                "TargetRarity": "EHTCardRarity::Common",
+                "AttachEffects": [],
+                "PriceMultiplier": -1.0,
+                "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+                "bAllTargets": false,
+                "PackID": "None"
+              }
+            }
+          ]
+        },
+        "BldType": "EHTBalatroBuildingType::Consumption",
+        "BldTags": [],
+        "BuildWidth": 1,
+        "BuildHeight": 3,
+        "BaseCapacity": 60,
+        "UpgradeCapacities": [
+          60,
+          60
+        ],
+        "ConversionRate": 1.0,
+        "SettlementFlowPerRepeat": 0,
+        "RepeatBaseChips": 0.0,
+        "RepeatChipsIncrement": 0.0,
+        "bCannotRecallAfterPlacement": false,
+        "Auras": [],
+        "bIsLandmark": false,
+        "ConversionRatePerCommercialMoney": 0.0,
+        "bResetFlowAfterSettlement": true,
+        "PhantomGeneratedAttachEffects": [
+          "EHTBalatroAttachEffect::Laser",
+          "EHTBalatroAttachEffect::Shiny",
+          "EHTBalatroAttachEffect::Hologram",
+          "EHTBalatroAttachEffect::Recyclable",
+          "EHTBalatroAttachEffect::Glass",
+          "EHTBalatroAttachEffect::Digital",
+          "EHTBalatroAttachEffect::Steel",
+          "EHTBalatroAttachEffect::Silver",
+          "EHTBalatroAttachEffect::Energy"
+        ]
+      },
+      "InvestCenter": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": true,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "投资中心",
+            "LocalizedString": "投资中心"
+          },
+          "Rarity": "EHTCardRarity::Epic",
+          "ShopPrice": 10,
+          "Effects": [
+            {
+              "Trigger": "EHTBalatroEffectTrigger::OnBlindCleared",
+              "Condition": "EHTBalatroEffectCondition::None",
+              "ConditionParam": "None",
+              "ConditionThreshold": 0,
+              "Op": "EHTBalatroEffectOp::AddMoney",
+              "Value": 3.0,
+              "PerUnit": 1,
+              "bScaleValueWithUnitCount": false,
+              "bAddBaseOneForXMult": false,
+              "MaxValue": 3.0,
+              "Probability": 1.0,
+              "bRollProbabilityPerUnit": false,
+              "ConditionValue": 0.0,
+              "bDestroyOnTrigger": false,
+              "bCannotRecallAfterTrigger": false,
+              "FlowTargetRange": 0,
+              "FlowShape": "EHTBalatroFlowShape::Manhattan",
+              "bOnlyScoringFlowTargets": false,
+              "GeneratedCardID": "None",
+              "bOnlyOnFirstSettlement": false,
+              "AdditionalConditions": [],
+              "TagParams": {
+                "TargetCategories": [],
+                "TargetRarity": "EHTCardRarity::Common",
+                "AttachEffects": [],
+                "PriceMultiplier": -1.0,
+                "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+                "bAllTargets": false,
+                "PackID": "None"
+              }
+            },
+            {
+              "Trigger": "EHTBalatroEffectTrigger::OnSettlement",
+              "Condition": "EHTBalatroEffectCondition::None",
+              "ConditionParam": "None",
+              "ConditionThreshold": 0,
+              "Op": "EHTBalatroEffectOp::AddScore",
+              "Value": 0.0,
+              "PerUnit": 1,
+              "bScaleValueWithUnitCount": true,
+              "bAddBaseOneForXMult": false,
+              "MaxValue": 0.0,
+              "Probability": 1.0,
+              "bRollProbabilityPerUnit": false,
+              "ConditionValue": 0.0,
+              "bDestroyOnTrigger": false,
+              "bCannotRecallAfterTrigger": false,
+              "FlowTargetRange": 0,
+              "FlowShape": "EHTBalatroFlowShape::Manhattan",
+              "bOnlyScoringFlowTargets": false,
+              "GeneratedCardID": "None",
+              "bOnlyOnFirstSettlement": false,
+              "AdditionalConditions": [],
+              "TagParams": {
+                "TargetCategories": [],
+                "TargetRarity": "EHTCardRarity::Common",
+                "AttachEffects": [],
+                "PriceMultiplier": -1.0,
+                "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+                "bAllTargets": false,
+                "PackID": "None"
+              }
+            }
+          ]
+        },
+        "BldType": "EHTBalatroBuildingType::Consumption",
+        "BldTags": [],
+        "BuildWidth": 2,
+        "BuildHeight": 2,
+        "BaseCapacity": 120,
+        "UpgradeCapacities": [
+          120,
+          120
+        ],
+        "ConversionRate": 1.0,
+        "SettlementFlowPerRepeat": 0,
+        "RepeatBaseChips": 0.0,
+        "RepeatChipsIncrement": 0.0,
+        "bCannotRecallAfterPlacement": false,
+        "Auras": [],
+        "bIsLandmark": false,
+        "ConversionRatePerCommercialMoney": 0.15,
+        "bResetFlowAfterSettlement": true,
+        "PhantomGeneratedAttachEffects": [
+          "EHTBalatroAttachEffect::Laser",
+          "EHTBalatroAttachEffect::Shiny",
+          "EHTBalatroAttachEffect::Hologram",
+          "EHTBalatroAttachEffect::Recyclable",
+          "EHTBalatroAttachEffect::Glass",
+          "EHTBalatroAttachEffect::Digital",
+          "EHTBalatroAttachEffect::Steel",
+          "EHTBalatroAttachEffect::Silver",
+          "EHTBalatroAttachEffect::Energy"
+        ]
+      },
+      "BuildSite": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": false,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "CultureInvariantString": null
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "工地",
+            "LocalizedString": "工地"
+          },
+          "Rarity": "EHTCardRarity::Common",
+          "ShopPrice": 3,
+          "Effects": [
+            {
+              "Trigger": "EHTBalatroEffectTrigger::BeforeSettlement",
+              "Condition": "EHTBalatroEffectCondition::None",
+              "ConditionParam": "None",
+              "ConditionThreshold": 0,
+              "Op": "EHTBalatroEffectOp::TransformIntoAdjacent",
+              "Value": 0.0,
+              "PerUnit": 1,
+              "bScaleValueWithUnitCount": false,
+              "bAddBaseOneForXMult": false,
+              "MaxValue": 0.0,
+              "Probability": 1.0,
+              "bRollProbabilityPerUnit": false,
+              "ConditionValue": 0.0,
+              "bDestroyOnTrigger": false,
+              "bCannotRecallAfterTrigger": false,
+              "FlowTargetRange": 0,
+              "FlowShape": "EHTBalatroFlowShape::Manhattan",
+              "bOnlyScoringFlowTargets": false,
+              "GeneratedCardID": "None",
+              "bOnlyOnFirstSettlement": false,
+              "AdditionalConditions": [],
+              "TagParams": {
+                "TargetCategories": [],
+                "TargetRarity": "EHTCardRarity::Common",
+                "AttachEffects": [],
+                "PriceMultiplier": -1.0,
+                "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+                "bAllTargets": false,
+                "PackID": "None"
+              }
+            }
+          ]
+        },
+        "BldType": "EHTBalatroBuildingType::Special",
+        "BldTags": [],
+        "BuildWidth": 1,
+        "BuildHeight": 1,
+        "BaseCapacity": 0,
+        "UpgradeCapacities": [
+          0,
+          0
+        ],
+        "ConversionRate": 1.0,
+        "SettlementFlowPerRepeat": 0,
+        "RepeatBaseChips": 0.0,
+        "RepeatChipsIncrement": 0.0,
+        "bCannotRecallAfterPlacement": false,
+        "Auras": [],
+        "bIsLandmark": false,
+        "ConversionRatePerCommercialMoney": 0.0,
+        "bResetFlowAfterSettlement": true,
+        "PhantomGeneratedAttachEffects": [
+          "EHTBalatroAttachEffect::Laser",
+          "EHTBalatroAttachEffect::Shiny",
+          "EHTBalatroAttachEffect::Hologram",
+          "EHTBalatroAttachEffect::Glass",
+          "EHTBalatroAttachEffect::Digital",
+          "EHTBalatroAttachEffect::Steel",
+          "EHTBalatroAttachEffect::Silver",
+          "EHTBalatroAttachEffect::Energy"
+        ]
+      },
+      "TempStore": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": false,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "CultureInvariantString": null
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "临时店铺",
+            "LocalizedString": "临时店铺"
+          },
+          "Rarity": "EHTCardRarity::Common",
+          "ShopPrice": 3,
+          "Effects": []
+        },
+        "BldType": "EHTBalatroBuildingType::Special",
+        "BldTags": [
+          "EHTBalatroBuildingType::Dining",
+          "EHTBalatroBuildingType::Entertainment",
+          "EHTBalatroBuildingType::Consumption",
+          "EHTBalatroBuildingType::Transport",
+          "EHTBalatroBuildingType::Nature"
+        ],
+        "BuildWidth": 1,
+        "BuildHeight": 1,
+        "BaseCapacity": 15,
+        "UpgradeCapacities": [
+          15,
+          15
+        ],
+        "ConversionRate": 1.0,
+        "SettlementFlowPerRepeat": 0,
+        "RepeatBaseChips": 0.0,
+        "RepeatChipsIncrement": 0.0,
+        "bCannotRecallAfterPlacement": false,
+        "Auras": [],
+        "bIsLandmark": false,
+        "ConversionRatePerCommercialMoney": 0.0,
+        "bResetFlowAfterSettlement": true,
+        "PhantomGeneratedAttachEffects": [
+          "EHTBalatroAttachEffect::Laser",
+          "EHTBalatroAttachEffect::Shiny",
+          "EHTBalatroAttachEffect::Hologram",
+          "EHTBalatroAttachEffect::Recyclable",
+          "EHTBalatroAttachEffect::Glass",
+          "EHTBalatroAttachEffect::Digital",
+          "EHTBalatroAttachEffect::Steel",
+          "EHTBalatroAttachEffect::Silver",
+          "EHTBalatroAttachEffect::Energy"
+        ]
+      },
+      "LoanCenter": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": true,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "抵押中心",
+            "LocalizedString": "抵押中心"
+          },
+          "Rarity": "EHTCardRarity::Epic",
+          "ShopPrice": 10,
+          "Effects": [
+            {
+              "Trigger": "EHTBalatroEffectTrigger::OnDiscard",
+              "Condition": "EHTBalatroEffectCondition::DiscardedCardCount",
+              "ConditionParam": "None",
+              "ConditionThreshold": 0,
+              "Op": "EHTBalatroEffectOp::AddFlow",
+              "Value": 15.0,
+              "PerUnit": 1,
+              "bScaleValueWithUnitCount": true,
+              "bAddBaseOneForXMult": false,
+              "MaxValue": 0.0,
+              "Probability": 1.0,
+              "bRollProbabilityPerUnit": false,
+              "ConditionValue": 0.0,
+              "bDestroyOnTrigger": false,
+              "bCannotRecallAfterTrigger": false,
+              "FlowTargetRange": 0,
+              "FlowShape": "EHTBalatroFlowShape::Manhattan",
+              "bOnlyScoringFlowTargets": true,
+              "GeneratedCardID": "None",
+              "bOnlyOnFirstSettlement": false,
+              "AdditionalConditions": [],
+              "TagParams": {
+                "TargetCategories": [],
+                "TargetRarity": "EHTCardRarity::Common",
+                "AttachEffects": [],
+                "PriceMultiplier": -1.0,
+                "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+                "bAllTargets": false,
+                "PackID": "None"
+              }
+            },
+            {
+              "Trigger": "EHTBalatroEffectTrigger::OnDiscard",
+              "Condition": "EHTBalatroEffectCondition::DiscardedCardCount",
+              "ConditionParam": "None",
+              "ConditionThreshold": 0,
+              "Op": "EHTBalatroEffectOp::AddRoundMult",
+              "Value": 0.2,
+              "PerUnit": 1,
+              "bScaleValueWithUnitCount": true,
+              "bAddBaseOneForXMult": false,
+              "MaxValue": 0.0,
+              "Probability": 1.0,
+              "bRollProbabilityPerUnit": false,
+              "ConditionValue": 0.0,
+              "bDestroyOnTrigger": false,
+              "bCannotRecallAfterTrigger": false,
+              "FlowTargetRange": 0,
+              "FlowShape": "EHTBalatroFlowShape::Manhattan",
+              "bOnlyScoringFlowTargets": true,
+              "GeneratedCardID": "None",
+              "bOnlyOnFirstSettlement": false,
+              "AdditionalConditions": [],
+              "TagParams": {
+                "TargetCategories": [],
+                "TargetRarity": "EHTCardRarity::Common",
+                "AttachEffects": [],
+                "PriceMultiplier": -1.0,
+                "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+                "bAllTargets": false,
+                "PackID": "None"
+              }
+            }
+          ]
+        },
+        "BldType": "EHTBalatroBuildingType::Special",
+        "BldTags": [],
+        "BuildWidth": 2,
+        "BuildHeight": 2,
+        "BaseCapacity": 120,
+        "UpgradeCapacities": [
+          120,
+          120
+        ],
+        "ConversionRate": 1.0,
+        "SettlementFlowPerRepeat": 0,
+        "RepeatBaseChips": 0.0,
+        "RepeatChipsIncrement": 0.0,
+        "bCannotRecallAfterPlacement": false,
+        "Auras": [],
+        "bIsLandmark": false,
+        "ConversionRatePerCommercialMoney": 0.0,
+        "bResetFlowAfterSettlement": true,
+        "PhantomGeneratedAttachEffects": [
+          "EHTBalatroAttachEffect::Laser",
+          "EHTBalatroAttachEffect::Shiny",
+          "EHTBalatroAttachEffect::Hologram",
+          "EHTBalatroAttachEffect::Recyclable",
+          "EHTBalatroAttachEffect::Glass",
+          "EHTBalatroAttachEffect::Digital",
+          "EHTBalatroAttachEffect::Steel",
+          "EHTBalatroAttachEffect::Silver",
+          "EHTBalatroAttachEffect::Energy"
+        ]
+      },
+      "Metro": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": false,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "CultureInvariantString": null
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "地铁口",
+            "LocalizedString": "地铁口"
+          },
+          "Rarity": "EHTCardRarity::Rare",
+          "ShopPrice": 6,
+          "Effects": [
+            {
+              "Trigger": "EHTBalatroEffectTrigger::OnSettlement",
+              "Condition": "EHTBalatroEffectCondition::None",
+              "ConditionParam": "None",
+              "ConditionThreshold": 0,
+              "Op": "EHTBalatroEffectOp::AddFlow",
+              "Value": 15.0,
+              "PerUnit": 1,
+              "bScaleValueWithUnitCount": false,
+              "bAddBaseOneForXMult": false,
+              "MaxValue": 15.0,
+              "Probability": 1.0,
+              "bRollProbabilityPerUnit": false,
+              "ConditionValue": 0.0,
+              "bDestroyOnTrigger": false,
+              "bCannotRecallAfterTrigger": false,
+              "FlowTargetRange": 2,
+              "FlowShape": "EHTBalatroFlowShape::RowsAndColumns",
+              "bOnlyScoringFlowTargets": true,
+              "GeneratedCardID": "None",
+              "bOnlyOnFirstSettlement": false,
+              "AdditionalConditions": [],
+              "TagParams": {
+                "TargetCategories": [],
+                "TargetRarity": "EHTCardRarity::Common",
+                "AttachEffects": [],
+                "PriceMultiplier": -1.0,
+                "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+                "bAllTargets": false,
+                "PackID": "None"
+              }
+            }
+          ]
+        },
+        "BldType": "EHTBalatroBuildingType::Transport",
+        "BldTags": [],
+        "BuildWidth": 1,
+        "BuildHeight": 2,
+        "BaseCapacity": 0,
+        "UpgradeCapacities": [],
+        "ConversionRate": 0.0,
+        "SettlementFlowPerRepeat": 0,
+        "RepeatBaseChips": 0.0,
+        "RepeatChipsIncrement": 0.0,
+        "bCannotRecallAfterPlacement": false,
+        "Auras": [],
+        "bIsLandmark": false,
+        "ConversionRatePerCommercialMoney": 0.0,
+        "bResetFlowAfterSettlement": true,
+        "PhantomGeneratedAttachEffects": [
+          "EHTBalatroAttachEffect::Shiny",
+          "EHTBalatroAttachEffect::Hologram",
+          "EHTBalatroAttachEffect::Recyclable",
+          "EHTBalatroAttachEffect::Digital",
+          "EHTBalatroAttachEffect::Silver",
+          "EHTBalatroAttachEffect::Steel"
+        ]
+      },
+      "BikeStation": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": false,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "CultureInvariantString": null
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "共享骑车站",
+            "LocalizedString": "共享骑车站"
+          },
+          "Rarity": "EHTCardRarity::Common",
+          "ShopPrice": 3,
+          "Effects": [
+            {
+              "Trigger": "EHTBalatroEffectTrigger::OnSettlement",
+              "Condition": "EHTBalatroEffectCondition::None",
+              "ConditionParam": "None",
+              "ConditionThreshold": 0,
+              "Op": "EHTBalatroEffectOp::AddFlow",
+              "Value": 10.0,
+              "PerUnit": 1,
+              "bScaleValueWithUnitCount": false,
+              "bAddBaseOneForXMult": false,
+              "MaxValue": 10.0,
+              "Probability": 1.0,
+              "bRollProbabilityPerUnit": false,
+              "ConditionValue": 0.0,
+              "bDestroyOnTrigger": false,
+              "bCannotRecallAfterTrigger": false,
+              "FlowTargetRange": 1,
+              "FlowShape": "EHTBalatroFlowShape::SurroundingRing",
+              "bOnlyScoringFlowTargets": true,
+              "GeneratedCardID": "None",
+              "bOnlyOnFirstSettlement": false,
+              "AdditionalConditions": [],
+              "TagParams": {
+                "TargetCategories": [],
+                "TargetRarity": "EHTCardRarity::Common",
+                "AttachEffects": [],
+                "PriceMultiplier": -1.0,
+                "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+                "bAllTargets": false,
+                "PackID": "None"
+              }
+            }
+          ]
+        },
+        "BldType": "EHTBalatroBuildingType::Transport",
+        "BldTags": [],
+        "BuildWidth": 1,
+        "BuildHeight": 1,
+        "BaseCapacity": 0,
+        "UpgradeCapacities": [],
+        "ConversionRate": 0.0,
+        "SettlementFlowPerRepeat": 0,
+        "RepeatBaseChips": 0.0,
+        "RepeatChipsIncrement": 0.0,
+        "bCannotRecallAfterPlacement": false,
+        "Auras": [],
+        "bIsLandmark": false,
+        "ConversionRatePerCommercialMoney": 0.0,
+        "bResetFlowAfterSettlement": true,
+        "PhantomGeneratedAttachEffects": [
+          "EHTBalatroAttachEffect::Shiny",
+          "EHTBalatroAttachEffect::Hologram",
+          "EHTBalatroAttachEffect::Recyclable",
+          "EHTBalatroAttachEffect::Digital",
+          "EHTBalatroAttachEffect::Silver",
+          "EHTBalatroAttachEffect::Steel"
+        ]
+      },
+      "TrafficStation": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": false,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "CultureInvariantString": null
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "客运小站",
+            "LocalizedString": "客运小站"
+          },
+          "Rarity": "EHTCardRarity::Common",
+          "ShopPrice": 4,
+          "Effects": [
+            {
+              "Trigger": "EHTBalatroEffectTrigger::OnSettlement",
+              "Condition": "EHTBalatroEffectCondition::None",
+              "ConditionParam": "None",
+              "ConditionThreshold": 0,
+              "Op": "EHTBalatroEffectOp::GenerateTemporaryCard",
+              "Value": 1.0,
+              "PerUnit": 1,
+              "bScaleValueWithUnitCount": false,
+              "bAddBaseOneForXMult": false,
+              "MaxValue": 0.0,
+              "Probability": 1.0,
+              "bRollProbabilityPerUnit": false,
+              "ConditionValue": 0.0,
+              "bDestroyOnTrigger": false,
+              "bCannotRecallAfterTrigger": false,
+              "FlowTargetRange": 0,
+              "FlowShape": "EHTBalatroFlowShape::Manhattan",
+              "bOnlyScoringFlowTargets": false,
+              "GeneratedCardID": "FlowMid",
+              "bOnlyOnFirstSettlement": false,
+              "AdditionalConditions": [],
+              "TagParams": {
+                "TargetCategories": [],
+                "TargetRarity": "EHTCardRarity::Common",
+                "AttachEffects": [],
+                "PriceMultiplier": -1.0,
+                "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+                "bAllTargets": false,
+                "PackID": "None"
+              }
+            }
+          ]
+        },
+        "BldType": "EHTBalatroBuildingType::Transport",
+        "BldTags": [],
+        "BuildWidth": 1,
+        "BuildHeight": 1,
+        "BaseCapacity": 0,
+        "UpgradeCapacities": [],
+        "ConversionRate": 0.0,
+        "SettlementFlowPerRepeat": 0,
+        "RepeatBaseChips": 0.0,
+        "RepeatChipsIncrement": 0.0,
+        "bCannotRecallAfterPlacement": false,
+        "Auras": [],
+        "bIsLandmark": false,
+        "ConversionRatePerCommercialMoney": 0.0,
+        "bResetFlowAfterSettlement": true,
+        "PhantomGeneratedAttachEffects": [
+          "EHTBalatroAttachEffect::Shiny",
+          "EHTBalatroAttachEffect::Hologram",
+          "EHTBalatroAttachEffect::Recyclable",
+          "EHTBalatroAttachEffect::Digital",
+          "EHTBalatroAttachEffect::Silver",
+          "EHTBalatroAttachEffect::Steel"
+        ]
+      },
+      "CommuHouse": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": false,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "CultureInvariantString": null
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "通勤调度室",
+            "LocalizedString": "通勤调度室"
+          },
+          "Rarity": "EHTCardRarity::Rare",
+          "ShopPrice": 5,
+          "Effects": [
+            {
+              "Trigger": "EHTBalatroEffectTrigger::OnSettlement",
+              "Condition": "EHTBalatroEffectCondition::None",
+              "ConditionParam": "None",
+              "ConditionThreshold": 0,
+              "Op": "EHTBalatroEffectOp::AddScore",
+              "Value": 0.0,
+              "PerUnit": 1,
+              "bScaleValueWithUnitCount": true,
+              "bAddBaseOneForXMult": false,
+              "MaxValue": 0.0,
+              "Probability": 1.0,
+              "bRollProbabilityPerUnit": false,
+              "ConditionValue": 0.0,
+              "bDestroyOnTrigger": false,
+              "bCannotRecallAfterTrigger": false,
+              "FlowTargetRange": 0,
+              "FlowShape": "EHTBalatroFlowShape::Manhattan",
+              "bOnlyScoringFlowTargets": false,
+              "GeneratedCardID": "None",
+              "bOnlyOnFirstSettlement": false,
+              "AdditionalConditions": [],
+              "TagParams": {
+                "TargetCategories": [],
+                "TargetRarity": "EHTCardRarity::Common",
+                "AttachEffects": [],
+                "PriceMultiplier": -1.0,
+                "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+                "bAllTargets": false,
+                "PackID": "None"
+              }
+            }
+          ]
+        },
+        "BldType": "EHTBalatroBuildingType::Transport",
+        "BldTags": [],
+        "BuildWidth": 1,
+        "BuildHeight": 2,
+        "BaseCapacity": 0,
+        "UpgradeCapacities": [],
+        "ConversionRate": 1.0,
+        "SettlementFlowPerRepeat": 0,
+        "RepeatBaseChips": 0.0,
+        "RepeatChipsIncrement": 0.0,
+        "bCannotRecallAfterPlacement": false,
+        "Auras": [
+          {
+            "Type": "EHTBalatroAuraType::Commute",
+            "Value": 50.0,
+            "PerUnit": 1,
+            "BuffID": "CommuHouseBuff",
+            "bStackSameBuff": true,
+            "bExcludeNature": false,
+            "bRequireAdjacentOtherNature": false
+          }
+        ],
+        "bIsLandmark": false,
+        "ConversionRatePerCommercialMoney": 0.0,
+        "bResetFlowAfterSettlement": true,
+        "PhantomGeneratedAttachEffects": [
+          "EHTBalatroAttachEffect::Shiny",
+          "EHTBalatroAttachEffect::Hologram",
+          "EHTBalatroAttachEffect::Recyclable",
+          "EHTBalatroAttachEffect::Digital",
+          "EHTBalatroAttachEffect::Silver",
+          "EHTBalatroAttachEffect::Steel"
+        ]
+      },
+      "LittleGreen": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": false,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "CultureInvariantString": null
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "小绿化带",
+            "LocalizedString": "小绿化带"
+          },
+          "Rarity": "EHTCardRarity::Common",
+          "ShopPrice": 3,
+          "Effects": [
+            {
+              "Trigger": "EHTBalatroEffectTrigger::OnPlaced",
+              "Condition": "EHTBalatroEffectCondition::None",
+              "ConditionParam": "None",
+              "ConditionThreshold": 0,
+              "Op": "EHTBalatroEffectOp::CleanseRandomWeakened",
+              "Value": 10.0,
+              "PerUnit": 1,
+              "bScaleValueWithUnitCount": false,
+              "bAddBaseOneForXMult": false,
+              "MaxValue": 0.0,
+              "Probability": 1.0,
+              "bRollProbabilityPerUnit": false,
+              "ConditionValue": 0.0,
+              "bDestroyOnTrigger": false,
+              "bCannotRecallAfterTrigger": true,
+              "FlowTargetRange": 0,
+              "FlowShape": "EHTBalatroFlowShape::Manhattan",
+              "bOnlyScoringFlowTargets": false,
+              "GeneratedCardID": "None",
+              "bOnlyOnFirstSettlement": false,
+              "AdditionalConditions": [],
+              "TagParams": {
+                "TargetCategories": [],
+                "TargetRarity": "EHTCardRarity::Common",
+                "AttachEffects": [],
+                "PriceMultiplier": -1.0,
+                "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+                "bAllTargets": false,
+                "PackID": "None"
+              }
+            }
+          ]
+        },
+        "BldType": "EHTBalatroBuildingType::Nature",
+        "BldTags": [],
+        "BuildWidth": 1,
+        "BuildHeight": 1,
+        "BaseCapacity": 5,
+        "UpgradeCapacities": [
+          5,
+          5
+        ],
+        "ConversionRate": 1.0,
+        "SettlementFlowPerRepeat": 0,
+        "RepeatBaseChips": 0.0,
+        "RepeatChipsIncrement": 0.0,
+        "bCannotRecallAfterPlacement": false,
+        "Auras": [],
+        "bIsLandmark": false,
+        "ConversionRatePerCommercialMoney": 0.0,
+        "bResetFlowAfterSettlement": true,
+        "PhantomGeneratedAttachEffects": [
+          "EHTBalatroAttachEffect::Laser",
+          "EHTBalatroAttachEffect::Shiny",
+          "EHTBalatroAttachEffect::Hologram",
+          "EHTBalatroAttachEffect::Recyclable",
+          "EHTBalatroAttachEffect::Glass",
+          "EHTBalatroAttachEffect::Digital",
+          "EHTBalatroAttachEffect::Steel",
+          "EHTBalatroAttachEffect::Silver",
+          "EHTBalatroAttachEffect::Energy"
+        ]
+      },
+      "CityGarden": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": false,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "CultureInvariantString": null
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "城市花园",
+            "LocalizedString": "城市花园"
+          },
+          "Rarity": "EHTCardRarity::Common",
+          "ShopPrice": 3,
+          "Effects": [
+            {
+              "Trigger": "EHTBalatroEffectTrigger::OnSettlement",
+              "Condition": "EHTBalatroEffectCondition::AdjacentDistinctCards",
+              "ConditionParam": "None",
+              "ConditionThreshold": 0,
+              "Op": "EHTBalatroEffectOp::AddScore",
+              "Value": 20.0,
+              "PerUnit": 1,
+              "bScaleValueWithUnitCount": true,
+              "bAddBaseOneForXMult": false,
+              "MaxValue": 0.0,
+              "Probability": 1.0,
+              "bRollProbabilityPerUnit": false,
+              "ConditionValue": 0.0,
+              "bDestroyOnTrigger": false,
+              "bCannotRecallAfterTrigger": false,
+              "FlowTargetRange": 0,
+              "FlowShape": "EHTBalatroFlowShape::Manhattan",
+              "bOnlyScoringFlowTargets": false,
+              "GeneratedCardID": "None",
+              "bOnlyOnFirstSettlement": true,
+              "AdditionalConditions": [
+                {
+                  "Condition": "EHTBalatroEffectCondition::SelfFirstSettlement",
+                  "ConditionParam": "None",
+                  "PerUnit": 1,
+                  "Threshold": 1,
+                  "ConditionValue": 0.0,
+                  "bInvert": false
+                }
+              ],
+              "TagParams": {
+                "TargetCategories": [],
+                "TargetRarity": "EHTCardRarity::Common",
+                "AttachEffects": [],
+                "PriceMultiplier": -1.0,
+                "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+                "bAllTargets": false,
+                "PackID": "None"
+              }
+            }
+          ]
+        },
+        "BldType": "EHTBalatroBuildingType::Nature",
+        "BldTags": [],
+        "BuildWidth": 1,
+        "BuildHeight": 1,
+        "BaseCapacity": 5,
+        "UpgradeCapacities": [
+          5,
+          5
+        ],
+        "ConversionRate": 1.0,
+        "SettlementFlowPerRepeat": 0,
+        "RepeatBaseChips": 0.0,
+        "RepeatChipsIncrement": 0.0,
+        "bCannotRecallAfterPlacement": false,
+        "Auras": [],
+        "bIsLandmark": false,
+        "ConversionRatePerCommercialMoney": 0.0,
+        "bResetFlowAfterSettlement": true,
+        "PhantomGeneratedAttachEffects": [
+          "EHTBalatroAttachEffect::Laser",
+          "EHTBalatroAttachEffect::Shiny",
+          "EHTBalatroAttachEffect::Hologram",
+          "EHTBalatroAttachEffect::Recyclable",
+          "EHTBalatroAttachEffect::Glass",
+          "EHTBalatroAttachEffect::Digital",
+          "EHTBalatroAttachEffect::Steel",
+          "EHTBalatroAttachEffect::Silver",
+          "EHTBalatroAttachEffect::Energy"
+        ]
+      },
+      "RainGarden": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": false,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "CultureInvariantString": null
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "雨水花市",
+            "LocalizedString": "雨水花市"
+          },
+          "Rarity": "EHTCardRarity::Rare",
+          "ShopPrice": 5,
+          "Effects": []
+        },
+        "BldType": "EHTBalatroBuildingType::Nature",
+        "BldTags": [],
+        "BuildWidth": 1,
+        "BuildHeight": 2,
+        "BaseCapacity": 10,
+        "UpgradeCapacities": [
+          10,
+          10
+        ],
+        "ConversionRate": 1.0,
+        "SettlementFlowPerRepeat": 0,
+        "RepeatBaseChips": 0.0,
+        "RepeatChipsIncrement": 0.0,
+        "bCannotRecallAfterPlacement": false,
+        "Auras": [
+          {
+            "Type": "EHTBalatroAuraType::Capacity",
+            "Value": 40.0,
+            "PerUnit": 1,
+            "BuffID": "RainGardenBuff",
+            "bStackSameBuff": false,
+            "bExcludeNature": false,
+            "bRequireAdjacentOtherNature": false
+          }
+        ],
+        "bIsLandmark": false,
+        "ConversionRatePerCommercialMoney": 0.0,
+        "bResetFlowAfterSettlement": true,
+        "PhantomGeneratedAttachEffects": [
+          "EHTBalatroAttachEffect::Laser",
+          "EHTBalatroAttachEffect::Shiny",
+          "EHTBalatroAttachEffect::Hologram",
+          "EHTBalatroAttachEffect::Recyclable",
+          "EHTBalatroAttachEffect::Glass",
+          "EHTBalatroAttachEffect::Digital",
+          "EHTBalatroAttachEffect::Steel",
+          "EHTBalatroAttachEffect::Silver",
+          "EHTBalatroAttachEffect::Energy"
+        ]
+      },
+      "GreenHall": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": false,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "CultureInvariantString": null
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "绿荫长廊",
+            "LocalizedString": "绿荫长廊"
+          },
+          "Rarity": "EHTCardRarity::Rare",
+          "ShopPrice": 5,
+          "Effects": []
+        },
+        "BldType": "EHTBalatroBuildingType::Nature",
+        "BldTags": [],
+        "BuildWidth": 1,
+        "BuildHeight": 2,
+        "BaseCapacity": 10,
+        "UpgradeCapacities": [
+          10,
+          10
+        ],
+        "ConversionRate": 1.0,
+        "SettlementFlowPerRepeat": 0,
+        "RepeatBaseChips": 0.0,
+        "RepeatChipsIncrement": 0.0,
+        "bCannotRecallAfterPlacement": false,
+        "Auras": [
+          {
+            "Type": "EHTBalatroAuraType::ConversionRate",
+            "Value": 0.6,
+            "PerUnit": 1,
+            "BuffID": "GreenHallBuff",
+            "bStackSameBuff": false,
+            "bExcludeNature": false,
+            "bRequireAdjacentOtherNature": false
+          }
+        ],
+        "bIsLandmark": false,
+        "ConversionRatePerCommercialMoney": 0.0,
+        "bResetFlowAfterSettlement": true,
+        "PhantomGeneratedAttachEffects": [
+          "EHTBalatroAttachEffect::Laser",
+          "EHTBalatroAttachEffect::Shiny",
+          "EHTBalatroAttachEffect::Hologram",
+          "EHTBalatroAttachEffect::Recyclable",
+          "EHTBalatroAttachEffect::Glass",
+          "EHTBalatroAttachEffect::Digital",
+          "EHTBalatroAttachEffect::Steel",
+          "EHTBalatroAttachEffect::Silver",
+          "EHTBalatroAttachEffect::Energy"
+        ]
+      },
+      "WishFountain": {
+        "Common": {
+          "bRequiresUnlockForRandomPool": true,
+          "Description": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "UnlockConditionText": {
+            "SourceString": "",
+            "LocalizedString": ""
+          },
+          "DescriptionTags": [],
+          "DisplayName": {
+            "SourceString": "纳库佩达许愿池",
+            "LocalizedString": "纳库佩达许愿池"
+          },
+          "Rarity": "EHTCardRarity::Common",
+          "ShopPrice": 10,
+          "Effects": []
+        },
+        "BldType": "EHTBalatroBuildingType::Nature",
+        "BldTags": [],
+        "BuildWidth": 2,
+        "BuildHeight": 2,
+        "BaseCapacity": 20,
+        "UpgradeCapacities": [
+          20,
+          20
+        ],
+        "ConversionRate": 1.0,
+        "SettlementFlowPerRepeat": 0,
+        "RepeatBaseChips": 0.0,
+        "RepeatChipsIncrement": 0.0,
+        "bCannotRecallAfterPlacement": false,
+        "Auras": [
+          {
+            "Type": "EHTBalatroAuraType::NatureBlessing",
+            "Value": 60.0,
+            "PerUnit": 1,
+            "BuffID": "WishFountainBuff",
+            "bStackSameBuff": false,
+            "bExcludeNature": false,
+            "bRequireAdjacentOtherNature": true
+          }
+        ],
+        "bIsLandmark": false,
+        "ConversionRatePerCommercialMoney": 0.0,
+        "bResetFlowAfterSettlement": true,
+        "PhantomGeneratedAttachEffects": [
+          "EHTBalatroAttachEffect::Laser",
+          "EHTBalatroAttachEffect::Shiny",
+          "EHTBalatroAttachEffect::Hologram",
+          "EHTBalatroAttachEffect::Recyclable",
+          "EHTBalatroAttachEffect::Glass",
+          "EHTBalatroAttachEffect::Digital",
+          "EHTBalatroAttachEffect::Steel",
+          "EHTBalatroAttachEffect::Silver",
+          "EHTBalatroAttachEffect::Energy"
+        ]
+      }
+    }
+  }
+]

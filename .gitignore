@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+/.venv/
+/.local/
+/local-inputs/
+/vision_experimental/local-inputs/
+/dist/
+/.local-*
+*.db
+*.sqlite

@@ -1,0 +1,1702 @@
+[
+  {
+    "Properties": {
+      "ScoreBurnExcessPercentThresholds": [
+        0.0,
+        200.0,
+        500.0
+      ],
+      "ShopPlotDisplay": [
+        {
+          "Key": "EHTBalatroPlotType::Riverside",
+          "Value": {
+            "DisplayName": {
+              "SourceString": "河景地块",
+              "LocalizedString": "河景地块"
+            },
+            "Category": {
+              "CultureInvariantString": null
+            },
+            "Description": {
+              "SourceString": "",
+              "LocalizedString": ""
+            }
+          }
+        },
+        {
+          "Key": "EHTBalatroPlotType::HighValue",
+          "Value": {
+            "DisplayName": {
+              "SourceString": "高价值地块",
+              "LocalizedString": "高价值地块"
+            },
+            "Category": {
+              "CultureInvariantString": null
+            },
+            "Description": {
+              "SourceString": "",
+              "LocalizedString": ""
+            }
+          }
+        },
+        {
+          "Key": "EHTBalatroPlotType::Monument",
+          "Value": {
+            "DisplayName": {
+              "SourceString": "城市纪念碑",
+              "LocalizedString": "城市纪念碑"
+            },
+            "Category": {
+              "CultureInvariantString": null
+            },
+            "Description": {
+              "SourceString": "",
+              "LocalizedString": ""
+            }
+          }
+        }
+      ],
+      "PlotVisualMeshes": [
+        {
+          "Key": "EHTBalatroPlotType::HighValue"
+        },
+        {
+          "Key": "EHTBalatroPlotType::Riverside"
+        },
+        {
+          "Key": "EHTBalatroPlotType::Monument"
+        },
+        {
+          "Key": "EHTBalatroPlotType::Normal"
+        },
+        {
+          "Key": "EHTBalatroPlotType::Construction"
+        }
+      ],
+      "PlotHighlightMeshSlots": [
+        {
+          "Key": "",
+          "Value": {
+            "MaterialSlots": [
+              1
+            ]
+          }
+        }
+      ],
+      "AttachEffectVisuals": [
+        {
+          "Key": "EHTBalatroAttachEffect::Laser",
+          "Value": {
+            "DisplayName": {
+              "SourceString": "镭射",
+              "LocalizedString": "镭射"
+            },
+            "Tint": {
+              "R": 0.140025,
+              "G": 0.048367,
+              "B": 1.0,
+              "A": 1.0,
+              "Hex": "683EFF"
+            },
+            "icon": null,
+            "HandMaterial": {
+              "ObjectName": "MaterialInstanceConstant'MI_BalatroLaser3_Inst'",
+              "ObjectPath": ""
+            },
+            "BuildingBaseMaterial": {
+              "ObjectName": "MaterialInstanceConstant'MM_BalatroLaser3_Mesh_Inst'",
+              "ObjectPath": ""
+            }
+          }
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::Silver",
+          "Value": {
+            "DisplayName": {
+              "SourceString": "闪箔",
+              "LocalizedString": "闪箔"
+            },
+            "Tint": {
+              "R": 0.320871,
+              "G": 0.441474,
+              "B": 0.619792,
+              "A": 1.0,
+              "Hex": "9AB2CF"
+            },
+            "icon": null,
+            "HandMaterial": {
+              "ObjectName": "MaterialInstanceConstant'MM_BalatroLaser2_Inst'",
+              "ObjectPath": ""
+            },
+            "BuildingBaseMaterial": {
+              "ObjectName": "MaterialInstanceConstant'MM_BalatroLaser2_Mesh_Inst'",
+              "ObjectPath": ""
+            }
+          }
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::Hologram",
+          "Value": {
+            "DisplayName": {
+              "SourceString": "全息",
+              "LocalizedString": "全息"
+            },
+            "Tint": {
+              "R": 1.0,
+              "G": 1.0,
+              "B": 1.0,
+              "A": 1.0,
+              "Hex": "FFFFFF"
+            },
+            "icon": null,
+            "HandMaterial": {
+              "ObjectName": "MaterialInstanceConstant'MI_BalatroLaser1_Inst'",
+              "ObjectPath": ""
+            },
+            "BuildingBaseMaterial": {
+              "ObjectName": "MaterialInstanceConstant'MM_BalatroLaser_Mesh_Inst'",
+              "ObjectPath": ""
+            }
+          }
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::Nail",
+          "Value": {
+            "DisplayName": {
+              "SourceString": "钉子",
+              "LocalizedString": "钉子"
+            },
+            "Tint": {
+              "R": 1.0,
+              "G": 1.0,
+              "B": 1.0,
+              "A": 1.0,
+              "Hex": "FFFFFF"
+            },
+            "icon": {
+              "ObjectName": "Texture2D'YH_UI_LaFeng_DingZi'",
+              "ObjectPath": ""
+            },
+            "HandMaterial": null,
+            "BuildingBaseMaterial": null
+          }
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::ShortRental",
+          "Value": {
+            "DisplayName": {
+              "SourceString": "短期租用",
+              "LocalizedString": "短期租用"
+            },
+            "Tint": {
+              "R": 1.0,
+              "G": 1.0,
+              "B": 1.0,
+              "A": 1.0,
+              "Hex": "FFFFFF"
+            },
+            "icon": {
+              "ObjectName": "Texture2D'YH_UI_LaFeng_ZuYong'",
+              "ObjectPath": ""
+            },
+            "HandMaterial": null,
+            "BuildingBaseMaterial": null
+          }
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::Debt",
+          "Value": {
+            "DisplayName": {
+              "SourceString": "欠款",
+              "LocalizedString": "欠款"
+            },
+            "Tint": {
+              "R": 1.0,
+              "G": 1.0,
+              "B": 1.0,
+              "A": 1.0,
+              "Hex": "FFFFFF"
+            },
+            "icon": {
+              "ObjectName": "Texture2D'YH_UI_LaFeng_QianKuan'",
+              "ObjectPath": ""
+            },
+            "HandMaterial": null,
+            "BuildingBaseMaterial": null
+          }
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::Mirage",
+          "Value": {
+            "DisplayName": {
+              "SourceString": "海市蜃楼",
+              "LocalizedString": "海市蜃楼"
+            },
+            "Tint": {
+              "R": 1.0,
+              "G": 1.0,
+              "B": 1.0,
+              "A": 1.0,
+              "Hex": "FFFFFF"
+            },
+            "icon": {
+              "ObjectName": "Texture2D'YH_UI_LaFeng_HSSL'",
+              "ObjectPath": ""
+            },
+            "HandMaterial": null,
+            "BuildingBaseMaterial": null
+          }
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::Recyclable",
+          "Value": {
+            "DisplayName": {
+              "SourceString": "可回收",
+              "LocalizedString": "可回收"
+            },
+            "Tint": {
+              "R": 1.0,
+              "G": 1.0,
+              "B": 1.0,
+              "A": 1.0,
+              "Hex": "FFFFFF"
+            },
+            "icon": null,
+            "HandMaterial": {
+              "ObjectName": "MaterialInstanceConstant'MM_BalatroRecoverable_Inst'",
+              "ObjectPath": ""
+            },
+            "BuildingBaseMaterial": {
+              "ObjectName": "MaterialInstanceConstant'MM_BalatroRecoverable_Mesh_Inst'",
+              "ObjectPath": ""
+            }
+          }
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::Glass",
+          "Value": {
+            "DisplayName": {
+              "SourceString": "玻璃",
+              "LocalizedString": "玻璃"
+            },
+            "Tint": {
+              "R": 1.0,
+              "G": 1.0,
+              "B": 1.0,
+              "A": 1.0,
+              "Hex": "FFFFFF"
+            },
+            "icon": null,
+            "HandMaterial": {
+              "ObjectName": "MaterialInstanceConstant'MM_BalatroTransluent_Inst'",
+              "ObjectPath": ""
+            },
+            "BuildingBaseMaterial": {
+              "ObjectName": "MaterialInstanceConstant'MM_BalatroTransluent_Mesh_Inst'",
+              "ObjectPath": ""
+            }
+          }
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::Digital",
+          "Value": {
+            "DisplayName": {
+              "SourceString": "数字",
+              "LocalizedString": "数字"
+            },
+            "Tint": {
+              "R": 1.0,
+              "G": 1.0,
+              "B": 1.0,
+              "A": 1.0,
+              "Hex": "FFFFFF"
+            },
+            "icon": null,
+            "HandMaterial": {
+              "ObjectName": "MaterialInstanceConstant'MM_BalatroDigital_Inst'",
+              "ObjectPath": ""
+            },
+            "BuildingBaseMaterial": {
+              "ObjectName": "Material'MM_BalatroDigitalScan_Mesh'",
+              "ObjectPath": ""
+            }
+          }
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::Steel",
+          "Value": {
+            "DisplayName": {
+              "SourceString": "钢铁",
+              "LocalizedString": "钢铁"
+            },
+            "Tint": {
+              "R": 1.0,
+              "G": 1.0,
+              "B": 1.0,
+              "A": 1.0,
+              "Hex": "FFFFFF"
+            },
+            "icon": null,
+            "HandMaterial": {
+              "ObjectName": "MaterialInstanceConstant'MM_BalatroMetallic_Inst'",
+              "ObjectPath": ""
+            },
+            "BuildingBaseMaterial": null
+          }
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::Weakened",
+          "Value": {
+            "DisplayName": {
+              "SourceString": "削弱",
+              "LocalizedString": "削弱"
+            },
+            "Tint": {
+              "R": 1.0,
+              "G": 1.0,
+              "B": 1.0,
+              "A": 1.0,
+              "Hex": "FFFFFF"
+            },
+            "icon": null,
+            "HandMaterial": null,
+            "BuildingBaseMaterial": null
+          }
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::NegativeFilm",
+          "Value": {
+            "DisplayName": {
+              "SourceString": "负像",
+              "LocalizedString": "负像"
+            },
+            "Tint": {
+              "R": 1.0,
+              "G": 1.0,
+              "B": 1.0,
+              "A": 1.0,
+              "Hex": "FFFFFF"
+            },
+            "icon": null,
+            "HandMaterial": null,
+            "BuildingBaseMaterial": null
+          }
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::Galaxy",
+          "Value": {
+            "DisplayName": {
+              "SourceString": "多彩",
+              "LocalizedString": "多彩"
+            },
+            "Tint": {
+              "R": 1.0,
+              "G": 1.0,
+              "B": 1.0,
+              "A": 1.0,
+              "Hex": "FFFFFF"
+            },
+            "icon": null,
+            "HandMaterial": null,
+            "BuildingBaseMaterial": null
+          }
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::Energy",
+          "Value": {
+            "DisplayName": {
+              "SourceString": "能量",
+              "LocalizedString": "能量"
+            },
+            "Tint": {
+              "R": 1.0,
+              "G": 1.0,
+              "B": 1.0,
+              "A": 1.0,
+              "Hex": "FFFFFF"
+            },
+            "icon": null,
+            "HandMaterial": {
+              "ObjectName": "MaterialInstanceConstant'MM_BalatroSpiral_Inst'",
+              "ObjectPath": ""
+            },
+            "BuildingBaseMaterial": {
+              "ObjectName": "MaterialInstanceConstant'MM_BalatroSpiral_Mesh_Inst'",
+              "ObjectPath": ""
+            }
+          }
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::Pollution",
+          "Value": {
+            "DisplayName": {
+              "SourceString": "污染",
+              "LocalizedString": "污染"
+            },
+            "Tint": {
+              "R": 1.0,
+              "G": 1.0,
+              "B": 1.0,
+              "A": 1.0,
+              "Hex": "FFFFFF"
+            },
+            "icon": null,
+            "HandMaterial": null,
+            "BuildingBaseMaterial": null
+          }
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::Blocked",
+          "Value": {
+            "DisplayName": {
+              "SourceString": "封锁",
+              "LocalizedString": "封锁"
+            },
+            "Tint": {
+              "R": 1.0,
+              "G": 1.0,
+              "B": 1.0,
+              "A": 1.0,
+              "Hex": "FFFFFF"
+            },
+            "icon": null,
+            "HandMaterial": null,
+            "BuildingBaseMaterial": null
+          }
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::Temporary",
+          "Value": {
+            "DisplayName": {
+              "SourceString": "临时",
+              "LocalizedString": "临时"
+            },
+            "Tint": {
+              "R": 1.0,
+              "G": 1.0,
+              "B": 1.0,
+              "A": 1.0,
+              "Hex": "FFFFFF"
+            },
+            "icon": null,
+            "HandMaterial": {
+              "ObjectName": "MaterialInstanceConstant'MM_Temporary_Inst'",
+              "ObjectPath": ""
+            },
+            "BuildingBaseMaterial": null
+          }
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::GalaxyRetrigger",
+          "Value": {
+            "DisplayName": {
+              "SourceString": "银河",
+              "LocalizedString": "银河"
+            },
+            "Tint": {
+              "R": 1.0,
+              "G": 1.0,
+              "B": 1.0,
+              "A": 1.0,
+              "Hex": "FFFFFF"
+            },
+            "icon": null,
+            "HandMaterial": null,
+            "BuildingBaseMaterial": null
+          }
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::Shiny",
+          "Value": {
+            "DisplayName": {
+              "SourceString": "闪亮",
+              "LocalizedString": "闪亮"
+            },
+            "Tint": {
+              "R": 1.0,
+              "G": 1.0,
+              "B": 1.0,
+              "A": 1.0,
+              "Hex": "FFFFFF"
+            },
+            "icon": null,
+            "HandMaterial": {
+              "ObjectName": "MaterialInstanceConstant'MI_BalatroTrigle_Inst'",
+              "ObjectPath": ""
+            },
+            "BuildingBaseMaterial": {
+              "ObjectName": "MaterialInstanceConstant'MM_BalatroTrigle_Mesh_Inst'",
+              "ObjectPath": ""
+            }
+          }
+        }
+      ],
+      "BuildingVFXByFootprint": [
+        {
+          "Key": "EHTBalatroBuildingVFX::Blocked",
+          "Value": {
+            "Size1x1": {
+              "System": {
+                "ObjectName": "NiagaraSystem'NS_Balatro_chain_1x1'",
+                "ObjectPath": ""
+              },
+              "Location": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 0.0
+              },
+              "Rotation": {
+                "Pitch": 0.0,
+                "Yaw": 0.0,
+                "Roll": 0.0
+              },
+              "Scale": {
+                "X": 1.0,
+                "Y": 1.0,
+                "Z": 1.0
+              },
+              "MaxLifetime": 0.0
+            },
+            "Size2x2": {
+              "System": {
+                "ObjectName": "NiagaraSystem'NS_Balatro_chain_2x2'",
+                "ObjectPath": ""
+              },
+              "Location": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 0.0
+              },
+              "Rotation": {
+                "Pitch": 0.0,
+                "Yaw": 0.0,
+                "Roll": 0.0
+              },
+              "Scale": {
+                "X": 1.0,
+                "Y": 1.0,
+                "Z": 1.0
+              },
+              "MaxLifetime": 0.0
+            },
+            "Size1x2": {
+              "System": {
+                "ObjectName": "NiagaraSystem'NS_Balatro_chain_1x2'",
+                "ObjectPath": ""
+              },
+              "Location": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 0.0
+              },
+              "Rotation": {
+                "Pitch": 0.0,
+                "Yaw": 0.0,
+                "Roll": 0.0
+              },
+              "Scale": {
+                "X": 1.0,
+                "Y": 1.0,
+                "Z": 1.0
+              },
+              "MaxLifetime": 0.0
+            },
+            "Size1x3": {
+              "System": {
+                "ObjectName": "NiagaraSystem'NS_Balatro_chain_2x3'",
+                "ObjectPath": ""
+              },
+              "Location": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 0.0
+              },
+              "Rotation": {
+                "Pitch": 0.0,
+                "Yaw": 90.0,
+                "Roll": 0.0
+              },
+              "Scale": {
+                "X": 1.0,
+                "Y": 1.0,
+                "Z": 1.0
+              },
+              "MaxLifetime": 10.0
+            }
+          }
+        },
+        {
+          "Key": "EHTBalatroBuildingVFX::Weakened",
+          "Value": {
+            "Size1x1": {
+              "System": null,
+              "Location": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 0.0
+              },
+              "Rotation": {
+                "Pitch": 0.0,
+                "Yaw": 0.0,
+                "Roll": 0.0
+              },
+              "Scale": {
+                "X": 1.0,
+                "Y": 1.0,
+                "Z": 1.0
+              },
+              "MaxLifetime": 10.0
+            },
+            "Size2x2": {
+              "System": null,
+              "Location": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 0.0
+              },
+              "Rotation": {
+                "Pitch": 0.0,
+                "Yaw": 0.0,
+                "Roll": 0.0
+              },
+              "Scale": {
+                "X": 1.0,
+                "Y": 1.0,
+                "Z": 1.0
+              },
+              "MaxLifetime": 10.0
+            },
+            "Size1x2": {
+              "System": null,
+              "Location": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 0.0
+              },
+              "Rotation": {
+                "Pitch": 0.0,
+                "Yaw": 0.0,
+                "Roll": 0.0
+              },
+              "Scale": {
+                "X": 1.0,
+                "Y": 1.0,
+                "Z": 1.0
+              },
+              "MaxLifetime": 10.0
+            },
+            "Size1x3": {
+              "System": null,
+              "Location": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 0.0
+              },
+              "Rotation": {
+                "Pitch": 0.0,
+                "Yaw": 0.0,
+                "Roll": 0.0
+              },
+              "Scale": {
+                "X": 1.0,
+                "Y": 1.0,
+                "Z": 1.0
+              },
+              "MaxLifetime": 10.0
+            }
+          }
+        },
+        {
+          "Key": "EHTBalatroBuildingVFX::Upgraded",
+          "Value": {
+            "Size1x1": {
+              "System": {
+                "ObjectName": "NiagaraSystem'NS_Balatro_uparrow_1x1'",
+                "ObjectPath": ""
+              },
+              "Location": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 0.0
+              },
+              "Rotation": {
+                "Pitch": 0.0,
+                "Yaw": 0.0,
+                "Roll": 0.0
+              },
+              "Scale": {
+                "X": 1.0,
+                "Y": 1.0,
+                "Z": 1.0
+              },
+              "MaxLifetime": 10.0
+            },
+            "Size2x2": {
+              "System": {
+                "ObjectName": "NiagaraSystem'NS_Balatro_uparrow_2x2'",
+                "ObjectPath": ""
+              },
+              "Location": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 0.0
+              },
+              "Rotation": {
+                "Pitch": 0.0,
+                "Yaw": 0.0,
+                "Roll": 0.0
+              },
+              "Scale": {
+                "X": 1.0,
+                "Y": 1.0,
+                "Z": 1.0
+              },
+              "MaxLifetime": 10.0
+            },
+            "Size1x2": {
+              "System": {
+                "ObjectName": "NiagaraSystem'NS_Balatro_uparrow_1x2'",
+                "ObjectPath": ""
+              },
+              "Location": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 0.0
+              },
+              "Rotation": {
+                "Pitch": 0.0,
+                "Yaw": 0.0,
+                "Roll": 0.0
+              },
+              "Scale": {
+                "X": 1.0,
+                "Y": 1.0,
+                "Z": 1.0
+              },
+              "MaxLifetime": 10.0
+            },
+            "Size1x3": {
+              "System": {
+                "ObjectName": "NiagaraSystem'NS_Balatro_uparrow_2x3'",
+                "ObjectPath": ""
+              },
+              "Location": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 0.0
+              },
+              "Rotation": {
+                "Pitch": 0.0,
+                "Yaw": 90.0,
+                "Roll": 0.0
+              },
+              "Scale": {
+                "X": 1.0,
+                "Y": 1.0,
+                "Z": 1.0
+              },
+              "MaxLifetime": 10.0
+            }
+          }
+        },
+        {
+          "Key": "EHTBalatroBuildingVFX::Pollution",
+          "Value": {
+            "Size1x1": {
+              "System": {
+                "ObjectName": "NiagaraSystem'NS_Balatro_Warning_1x1'",
+                "ObjectPath": ""
+              },
+              "Location": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 0.0
+              },
+              "Rotation": {
+                "Pitch": 0.0,
+                "Yaw": 0.0,
+                "Roll": 0.0
+              },
+              "Scale": {
+                "X": 1.0,
+                "Y": 1.0,
+                "Z": 1.0
+              },
+              "MaxLifetime": 10.0
+            },
+            "Size2x2": {
+              "System": {
+                "ObjectName": "NiagaraSystem'NS_Balatro_Warning_2x2'",
+                "ObjectPath": ""
+              },
+              "Location": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 0.0
+              },
+              "Rotation": {
+                "Pitch": 0.0,
+                "Yaw": 0.0,
+                "Roll": 0.0
+              },
+              "Scale": {
+                "X": 1.0,
+                "Y": 1.0,
+                "Z": 1.0
+              },
+              "MaxLifetime": 10.0
+            },
+            "Size1x2": {
+              "System": {
+                "ObjectName": "NiagaraSystem'NS_Balatro_Warning_1x2'",
+                "ObjectPath": ""
+              },
+              "Location": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 0.0
+              },
+              "Rotation": {
+                "Pitch": 0.0,
+                "Yaw": 0.0,
+                "Roll": 0.0
+              },
+              "Scale": {
+                "X": 1.0,
+                "Y": 1.0,
+                "Z": 1.0
+              },
+              "MaxLifetime": 10.0
+            },
+            "Size1x3": {
+              "System": {
+                "ObjectName": "NiagaraSystem'NS_Balatro_Warning_2x3'",
+                "ObjectPath": ""
+              },
+              "Location": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 0.0
+              },
+              "Rotation": {
+                "Pitch": 0.0,
+                "Yaw": 90.0,
+                "Roll": 0.0
+              },
+              "Scale": {
+                "X": 1.0,
+                "Y": 1.0,
+                "Z": 1.0
+              },
+              "MaxLifetime": 10.0
+            }
+          }
+        },
+        {
+          "Key": "EHTBalatroBuildingVFX::Demolish",
+          "Value": {
+            "Size1x1": {
+              "System": null,
+              "Location": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 0.0
+              },
+              "Rotation": {
+                "Pitch": 0.0,
+                "Yaw": 0.0,
+                "Roll": 0.0
+              },
+              "Scale": {
+                "X": 1.0,
+                "Y": 1.0,
+                "Z": 1.0
+              },
+              "MaxLifetime": 10.0
+            },
+            "Size2x2": {
+              "System": null,
+              "Location": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 0.0
+              },
+              "Rotation": {
+                "Pitch": 0.0,
+                "Yaw": 0.0,
+                "Roll": 0.0
+              },
+              "Scale": {
+                "X": 1.0,
+                "Y": 1.0,
+                "Z": 1.0
+              },
+              "MaxLifetime": 10.0
+            },
+            "Size1x2": {
+              "System": null,
+              "Location": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 0.0
+              },
+              "Rotation": {
+                "Pitch": 0.0,
+                "Yaw": 0.0,
+                "Roll": 0.0
+              },
+              "Scale": {
+                "X": 1.0,
+                "Y": 1.0,
+                "Z": 1.0
+              },
+              "MaxLifetime": 10.0
+            },
+            "Size1x3": {
+              "System": null,
+              "Location": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 0.0
+              },
+              "Rotation": {
+                "Pitch": 0.0,
+                "Yaw": 0.0,
+                "Roll": 0.0
+              },
+              "Scale": {
+                "X": 1.0,
+                "Y": 1.0,
+                "Z": 1.0
+              },
+              "MaxLifetime": 10.0
+            }
+          }
+        },
+        {
+          "Key": "EHTBalatroBuildingVFX::DemolishRequiem",
+          "Value": {
+            "Size1x1": {
+              "System": null,
+              "Location": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 0.0
+              },
+              "Rotation": {
+                "Pitch": 0.0,
+                "Yaw": 0.0,
+                "Roll": 0.0
+              },
+              "Scale": {
+                "X": 1.0,
+                "Y": 1.0,
+                "Z": 1.0
+              },
+              "MaxLifetime": 10.0
+            },
+            "Size2x2": {
+              "System": null,
+              "Location": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 0.0
+              },
+              "Rotation": {
+                "Pitch": 0.0,
+                "Yaw": 0.0,
+                "Roll": 0.0
+              },
+              "Scale": {
+                "X": 1.0,
+                "Y": 1.0,
+                "Z": 1.0
+              },
+              "MaxLifetime": 10.0
+            },
+            "Size1x2": {
+              "System": null,
+              "Location": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 0.0
+              },
+              "Rotation": {
+                "Pitch": 0.0,
+                "Yaw": 0.0,
+                "Roll": 0.0
+              },
+              "Scale": {
+                "X": 1.0,
+                "Y": 1.0,
+                "Z": 1.0
+              },
+              "MaxLifetime": 10.0
+            },
+            "Size1x3": {
+              "System": null,
+              "Location": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 0.0
+              },
+              "Rotation": {
+                "Pitch": 0.0,
+                "Yaw": 0.0,
+                "Roll": 0.0
+              },
+              "Scale": {
+                "X": 1.0,
+                "Y": 1.0,
+                "Z": 1.0
+              },
+              "MaxLifetime": 10.0
+            }
+          }
+        },
+        {
+          "Key": "EHTBalatroBuildingVFX::Placement",
+          "Value": {
+            "Size1x1": {
+              "System": null,
+              "Location": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 0.0
+              },
+              "Rotation": {
+                "Pitch": 0.0,
+                "Yaw": 0.0,
+                "Roll": 0.0
+              },
+              "Scale": {
+                "X": 1.0,
+                "Y": 1.0,
+                "Z": 1.0
+              },
+              "MaxLifetime": 10.0
+            },
+            "Size2x2": {
+              "System": null,
+              "Location": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 0.0
+              },
+              "Rotation": {
+                "Pitch": 0.0,
+                "Yaw": 0.0,
+                "Roll": 0.0
+              },
+              "Scale": {
+                "X": 1.0,
+                "Y": 1.0,
+                "Z": 1.0
+              },
+              "MaxLifetime": 10.0
+            },
+            "Size1x2": {
+              "System": null,
+              "Location": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 0.0
+              },
+              "Rotation": {
+                "Pitch": 0.0,
+                "Yaw": 0.0,
+                "Roll": 0.0
+              },
+              "Scale": {
+                "X": 1.0,
+                "Y": 1.0,
+                "Z": 1.0
+              },
+              "MaxLifetime": 10.0
+            },
+            "Size1x3": {
+              "System": null,
+              "Location": {
+                "X": 0.0,
+                "Y": 0.0,
+                "Z": 0.0
+              },
+              "Rotation": {
+                "Pitch": 0.0,
+                "Yaw": 0.0,
+                "Roll": 0.0
+              },
+              "Scale": {
+                "X": 1.0,
+                "Y": 1.0,
+                "Z": 1.0
+              },
+              "MaxLifetime": 10.0
+            }
+          }
+        }
+      ],
+      "BlindLimitedEmpowerSealIcon": {
+        "ObjectName": "Texture2D'YH_UI_LaFeng_FanQie'",
+        "ObjectPath": ""
+      },
+      "ShopBuildingAttachWeights": [
+        {
+          "Key": "EHTBalatroAttachEffect::Silver",
+          "Value": 12.0
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::Hologram",
+          "Value": 12.0
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::Shiny",
+          "Value": 10.0
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::Recyclable",
+          "Value": 10.0
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::Energy",
+          "Value": 10.0
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::Glass",
+          "Value": 8.0
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::Digital",
+          "Value": 6.0
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::Steel",
+          "Value": 6.0
+        }
+      ],
+      "ShopJokerAttachWeights": [
+        {
+          "Key": "EHTBalatroAttachEffect::NegativeFilm",
+          "Value": 10.0
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::Galaxy",
+          "Value": 10.0
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::Hologram",
+          "Value": 35.0
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::Silver",
+          "Value": 30.0
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::GalaxyRetrigger",
+          "Value": 15.0
+        }
+      ],
+      "BuildingAttachEffectPriceDeltas": [
+        {
+          "Key": "EHTBalatroAttachEffect::Laser",
+          "Value": 2
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::Silver",
+          "Value": 2
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::Shiny",
+          "Value": 4
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::Hologram",
+          "Value": 3
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::Recyclable",
+          "Value": 3
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::Energy",
+          "Value": 2
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::Glass",
+          "Value": 2
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::Digital",
+          "Value": 3
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::Steel",
+          "Value": 4
+        }
+      ],
+      "JokerAttachEffectPriceDeltas": [
+        {
+          "Key": "EHTBalatroAttachEffect::NegativeFilm",
+          "Value": 6
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::Hologram",
+          "Value": 2
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::Silver",
+          "Value": 2
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::Galaxy",
+          "Value": 5
+        },
+        {
+          "Key": "EHTBalatroAttachEffect::GalaxyRetrigger",
+          "Value": 3
+        }
+      ],
+      "LevelLoadZPos": -400000.0,
+      "DT_BuildingCards": {
+        "ObjectName": "DataTable'DT_BuildingCards'",
+        "ObjectPath": ""
+      },
+      "DT_EmpowerCards": {
+        "ObjectName": "DataTable'DT_EmpowerCards'",
+        "ObjectPath": ""
+      },
+      "DT_JokerCards": {
+        "ObjectName": "DataTable'DT_JokerCards'",
+        "ObjectPath": ""
+      },
+      "DT_PhantomCards": {
+        "ObjectName": "DataTable'DT_PhantomCards'",
+        "ObjectPath": ""
+      },
+      "DT_EffectSets": {
+        "ObjectName": "DataTable'DT_EffectSets'",
+        "ObjectPath": ""
+      },
+      "DT_BossConfigs": {
+        "ObjectName": "DataTable'DT_BossConfig'",
+        "ObjectPath": ""
+      },
+      "DT_TerrainConfigs": {
+        "ObjectName": "DataTable'DT_TerrainConfigs'",
+        "ObjectPath": ""
+      },
+      "DT_HoverTagBackgrounds": {
+        "ObjectName": "DataTable'DT_HoverTagBackgrounds'",
+        "ObjectPath": ""
+      },
+      "DT_Coupons": {
+        "ObjectName": "DataTable'DT_Coupons'",
+        "ObjectPath": ""
+      },
+      "DT_SkipTags": {
+        "ObjectName": "DataTable'DT_SkipTags'",
+        "ObjectPath": ""
+      },
+      "DT_CardPacks": {
+        "ObjectName": "DataTable'DT_CardPacks'",
+        "ObjectPath": ""
+      },
+      "DT_NPCConfigs": {
+        "ObjectName": "DataTable'DT_NPCConfigs'",
+        "ObjectPath": ""
+      },
+      "DT_NPCAssistantTipConfigs": {
+        "ObjectName": "DataTable'DT_NPCAssistantTipConfigs'",
+        "ObjectPath": ""
+      },
+      "DT_GameFlowConfigs": {
+        "ObjectName": "DataTable'DT_GameFlowConfigs'",
+        "ObjectPath": ""
+      },
+      "DT_NPCChallenges": {
+        "ObjectName": "DataTable'DT_NPCChallengeConfig'",
+        "ObjectPath": ""
+      },
+      "GameConfig": {
+        "StartHandSize": 5,
+        "BossBlindRewardBase": 8,
+        "bEnableInterest": true,
+        "HighValuePlotCost": 5,
+        "ShopCouponCount": 1,
+        "ShopPackCount": 2,
+        "DefaultTotalBlinds": 8
+      },
+      "RarityWeights": [
+        {
+          "Key": "EHTBalatroLikeDifficulty::Beginner",
+          "Value": {
+            "WeightCommon": 50.0,
+            "WeightRare": 40.0,
+            "WeightEpic": 10.0,
+            "WeightLegendary": 0.0
+          }
+        },
+        {
+          "Key": "EHTBalatroLikeDifficulty::Normal",
+          "Value": {
+            "WeightCommon": 50.0,
+            "WeightRare": 40.0,
+            "WeightEpic": 10.0,
+            "WeightLegendary": 0.0
+          }
+        },
+        {
+          "Key": "EHTBalatroLikeDifficulty::Hard",
+          "Value": {
+            "WeightCommon": 50.0,
+            "WeightRare": 40.0,
+            "WeightEpic": 10.0,
+            "WeightLegendary": 0.0
+          }
+        },
+        {
+          "Key": "EHTBalatroLikeDifficulty::Hell",
+          "Value": {
+            "WeightCommon": 50.0,
+            "WeightRare": 40.0,
+            "WeightEpic": 10.0,
+            "WeightLegendary": 0.0
+          }
+        }
+      ],
+      "DifficultyTxtMap": [
+        {
+          "Key": "EHTBalatroLikeDifficulty::Beginner",
+          "Value": {
+            "CultureInvariantString": "新手"
+          }
+        },
+        {
+          "Key": "EHTBalatroLikeDifficulty::Normal",
+          "Value": {
+            "CultureInvariantString": "1"
+          }
+        },
+        {
+          "Key": "EHTBalatroLikeDifficulty::Hard",
+          "Value": {
+            "CultureInvariantString": "2"
+          }
+        },
+        {
+          "Key": "EHTBalatroLikeDifficulty::Hell",
+          "Value": {
+            "SourceString": "",
+            "LocalizedString": ""
+          }
+        },
+        {
+          "Key": "EHTBalatroLikeDifficulty::Hell1",
+          "Value": {
+            "SourceString": "",
+            "LocalizedString": ""
+          }
+        },
+        {
+          "Key": "EHTBalatroLikeDifficulty::Hell2",
+          "Value": {
+            "SourceString": "",
+            "LocalizedString": ""
+          }
+        },
+        {
+          "Key": "EHTBalatroLikeDifficulty::Hell3",
+          "Value": {
+            "SourceString": "",
+            "LocalizedString": ""
+          }
+        },
+        {
+          "Key": "EHTBalatroLikeDifficulty::Hell4",
+          "Value": {
+            "SourceString": "",
+            "LocalizedString": ""
+          }
+        },
+        {
+          "Key": "EHTBalatroLikeDifficulty::Hell5",
+          "Value": {
+            "SourceString": "",
+            "LocalizedString": ""
+          }
+        },
+        {
+          "Key": "EHTBalatroLikeDifficulty::Hell6",
+          "Value": {
+            "SourceString": "",
+            "LocalizedString": ""
+          }
+        },
+        {
+          "Key": "EHTBalatroLikeDifficulty::Hell7",
+          "Value": {
+            "SourceString": "",
+            "LocalizedString": ""
+          }
+        }
+      ],
+      "BlindTypeTxtMap": [
+        {
+          "Key": "EHTBalatroBlindType::Small",
+          "Value": {
+            "SourceString": "",
+            "LocalizedString": ""
+          }
+        },
+        {
+          "Key": "EHTBalatroBlindType::Big",
+          "Value": {
+            "SourceString": "",
+            "LocalizedString": ""
+          }
+        },
+        {
+          "Key": "EHTBalatroBlindType::Boss",
+          "Value": {
+            "SourceString": "",
+            "LocalizedString": ""
+          }
+        }
+      ],
+      "DefaultInitialCards": [
+        {
+          "CardID": "OneCafe",
+          "bIsSelected": false,
+          "HandEntryType": "EHTBalatroHandEntryType::None",
+          "bExpiresAtBlindEnd": false,
+          "bRecalledThisRound": false,
+          "PlayCountInBlind": 0,
+          "ScoringTriggerCountInBlind": 0,
+          "BlindUpgradeLevel": 0,
+          "BlindTransformOriginalCardID": "None",
+          "BlindTransformOriginalAttachEffects": [],
+          "bBlindTransformOriginalPlacementRotated": false,
+          "BlindCleansedAttachEffects": [],
+          "BlindCleansedBossDebuffs": [],
+          "BlindCleanseCapacityBonus": 0,
+          "bPlacementRotated": false,
+          "AttachEffects": [],
+          "ShopTagPriceMultiplier": -1.0,
+          "ShopFinalPrice": -1,
+          "ReferenceBuyPrice": -1,
+          "AcquisitionDiscount": -1.0,
+          "AcquisitionPaidPrice": -1,
+          "InstanceID": "00000000-00000000-00000000-00000000",
+          "UpgradeLevel": 0,
+          "PermanentCapacityBonus": 0,
+          "PermanentConversionRateBonus": 0.0,
+          "PermanentChipsBonus": 0.0,
+          "PermanentMultBonus": 0.0
+        },
+        {
+          "CardID": "Takoyaki",
+          "bIsSelected": false,
+          "HandEntryType": "EHTBalatroHandEntryType::None",
+          "bExpiresAtBlindEnd": false,
+          "bRecalledThisRound": false,
+          "PlayCountInBlind": 0,
+          "ScoringTriggerCountInBlind": 0,
+          "BlindUpgradeLevel": 0,
+          "BlindTransformOriginalCardID": "None",
+          "BlindTransformOriginalAttachEffects": [],
+          "bBlindTransformOriginalPlacementRotated": false,
+          "BlindCleansedAttachEffects": [],
+          "BlindCleansedBossDebuffs": [],
+          "BlindCleanseCapacityBonus": 0,
+          "bPlacementRotated": false,
+          "AttachEffects": [],
+          "ShopTagPriceMultiplier": -1.0,
+          "ShopFinalPrice": -1,
+          "ReferenceBuyPrice": -1,
+          "AcquisitionDiscount": -1.0,
+          "AcquisitionPaidPrice": -1,
+          "InstanceID": "00000000-00000000-00000000-00000000",
+          "UpgradeLevel": 0,
+          "PermanentCapacityBonus": 0,
+          "PermanentConversionRateBonus": 0.0,
+          "PermanentChipsBonus": 0.0,
+          "PermanentMultBonus": 0.0
+        },
+        {
+          "CardID": "Gacha",
+          "bIsSelected": false,
+          "HandEntryType": "EHTBalatroHandEntryType::None",
+          "bExpiresAtBlindEnd": false,
+          "bRecalledThisRound": false,
+          "PlayCountInBlind": 0,
+          "ScoringTriggerCountInBlind": 0,
+          "BlindUpgradeLevel": 0,
+          "BlindTransformOriginalCardID": "None",
+          "BlindTransformOriginalAttachEffects": [],
+          "bBlindTransformOriginalPlacementRotated": false,
+          "BlindCleansedAttachEffects": [],
+          "BlindCleansedBossDebuffs": [],
+          "BlindCleanseCapacityBonus": 0,
+          "bPlacementRotated": false,
+          "AttachEffects": [],
+          "ShopTagPriceMultiplier": -1.0,
+          "ShopFinalPrice": -1,
+          "ReferenceBuyPrice": -1,
+          "AcquisitionDiscount": -1.0,
+          "AcquisitionPaidPrice": -1,
+          "InstanceID": "00000000-00000000-00000000-00000000",
+          "UpgradeLevel": 0,
+          "PermanentCapacityBonus": 0,
+          "PermanentConversionRateBonus": 0.0,
+          "PermanentChipsBonus": 0.0,
+          "PermanentMultBonus": 0.0
+        },
+        {
+          "CardID": "Arcade",
+          "bIsSelected": false,
+          "HandEntryType": "EHTBalatroHandEntryType::None",
+          "bExpiresAtBlindEnd": false,
+          "bRecalledThisRound": false,
+          "PlayCountInBlind": 0,
+          "ScoringTriggerCountInBlind": 0,
+          "BlindUpgradeLevel": 0,
+          "BlindTransformOriginalCardID": "None",
+          "BlindTransformOriginalAttachEffects": [],
+          "bBlindTransformOriginalPlacementRotated": false,
+          "BlindCleansedAttachEffects": [],
+          "BlindCleansedBossDebuffs": [],
+          "BlindCleanseCapacityBonus": 0,
+          "bPlacementRotated": false,
+          "AttachEffects": [],
+          "ShopTagPriceMultiplier": -1.0,
+          "ShopFinalPrice": -1,
+          "ReferenceBuyPrice": -1,
+          "AcquisitionDiscount": -1.0,
+          "AcquisitionPaidPrice": -1,
+          "InstanceID": "00000000-00000000-00000000-00000000",
+          "UpgradeLevel": 0,
+          "PermanentCapacityBonus": 0,
+          "PermanentConversionRateBonus": 0.0,
+          "PermanentChipsBonus": 0.0,
+          "PermanentMultBonus": 0.0
+        },
+        {
+          "CardID": "StreetShop",
+          "bIsSelected": false,
+          "HandEntryType": "EHTBalatroHandEntryType::None",
+          "bExpiresAtBlindEnd": false,
+          "bRecalledThisRound": false,
+          "PlayCountInBlind": 0,
+          "ScoringTriggerCountInBlind": 0,
+          "BlindUpgradeLevel": 0,
+          "BlindTransformOriginalCardID": "None",
+          "BlindTransformOriginalAttachEffects": [],
+          "bBlindTransformOriginalPlacementRotated": false,
+          "BlindCleansedAttachEffects": [],
+          "BlindCleansedBossDebuffs": [],
+          "BlindCleanseCapacityBonus": 0,
+          "bPlacementRotated": false,
+          "AttachEffects": [],
+          "ShopTagPriceMultiplier": -1.0,
+          "ShopFinalPrice": -1,
+          "ReferenceBuyPrice": -1,
+          "AcquisitionDiscount": -1.0,
+          "AcquisitionPaidPrice": -1,
+          "InstanceID": "00000000-00000000-00000000-00000000",
+          "UpgradeLevel": 0,
+          "PermanentCapacityBonus": 0,
+          "PermanentConversionRateBonus": 0.0,
+          "PermanentChipsBonus": 0.0,
+          "PermanentMultBonus": 0.0
+        },
+        {
+          "CardID": "BikeStation",
+          "bIsSelected": false,
+          "HandEntryType": "EHTBalatroHandEntryType::None",
+          "bExpiresAtBlindEnd": false,
+          "bRecalledThisRound": false,
+          "PlayCountInBlind": 0,
+          "ScoringTriggerCountInBlind": 0,
+          "BlindUpgradeLevel": 0,
+          "BlindTransformOriginalCardID": "None",
+          "BlindTransformOriginalAttachEffects": [],
+          "bBlindTransformOriginalPlacementRotated": false,
+          "BlindCleansedAttachEffects": [],
+          "BlindCleansedBossDebuffs": [],
+          "BlindCleanseCapacityBonus": 0,
+          "bPlacementRotated": false,
+          "AttachEffects": [],
+          "ShopTagPriceMultiplier": -1.0,
+          "ShopFinalPrice": -1,
+          "ReferenceBuyPrice": -1,
+          "AcquisitionDiscount": -1.0,
+          "AcquisitionPaidPrice": -1,
+          "InstanceID": "00000000-00000000-00000000-00000000",
+          "UpgradeLevel": 0,
+          "PermanentCapacityBonus": 0,
+          "PermanentConversionRateBonus": 0.0,
+          "PermanentChipsBonus": 0.0,
+          "PermanentMultBonus": 0.0
+        },
+        {
+          "CardID": "FlowMid",
+          "bIsSelected": false,
+          "HandEntryType": "EHTBalatroHandEntryType::None",
+          "bExpiresAtBlindEnd": false,
+          "bRecalledThisRound": false,
+          "PlayCountInBlind": 0,
+          "ScoringTriggerCountInBlind": 0,
+          "BlindUpgradeLevel": 0,
+          "BlindTransformOriginalCardID": "None",
+          "BlindTransformOriginalAttachEffects": [],
+          "bBlindTransformOriginalPlacementRotated": false,
+          "BlindCleansedAttachEffects": [],
+          "BlindCleansedBossDebuffs": [],
+          "BlindCleanseCapacityBonus": 0,
+          "bPlacementRotated": false,
+          "AttachEffects": [],
+          "ShopTagPriceMultiplier": -1.0,
+          "ShopFinalPrice": -1,
+          "ReferenceBuyPrice": -1,
+          "AcquisitionDiscount": -1.0,
+          "AcquisitionPaidPrice": -1,
+          "InstanceID": "00000000-00000000-00000000-00000000",
+          "UpgradeLevel": 0,
+          "PermanentCapacityBonus": 0,
+          "PermanentConversionRateBonus": 0.0,
+          "PermanentChipsBonus": 0.0,
+          "PermanentMultBonus": 0.0
+        },
+        {
+          "CardID": "LittleGreen",
+          "bIsSelected": false,
+          "HandEntryType": "EHTBalatroHandEntryType::None",
+          "bExpiresAtBlindEnd": false,
+          "bRecalledThisRound": false,
+          "PlayCountInBlind": 0,
+          "ScoringTriggerCountInBlind": 0,
+          "BlindUpgradeLevel": 0,
+          "BlindTransformOriginalCardID": "None",
+          "BlindTransformOriginalAttachEffects": [],
+          "bBlindTransformOriginalPlacementRotated": false,
+          "BlindCleansedAttachEffects": [],
+          "BlindCleansedBossDebuffs": [],
+          "BlindCleanseCapacityBonus": 0,
+          "bPlacementRotated": false,
+          "AttachEffects": [],
+          "ShopTagPriceMultiplier": -1.0,
+          "ShopFinalPrice": -1,
+          "ReferenceBuyPrice": -1,
+          "AcquisitionDiscount": -1.0,
+          "AcquisitionPaidPrice": -1,
+          "InstanceID": "00000000-00000000-00000000-00000000",
+          "UpgradeLevel": 0,
+          "PermanentCapacityBonus": 0,
+          "PermanentConversionRateBonus": 0.0,
+          "PermanentChipsBonus": 0.0,
+          "PermanentMultBonus": 0.0
+        }
+      ]
+    }
+  }
+]

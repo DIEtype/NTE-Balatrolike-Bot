@@ -1,0 +1,274 @@
+[
+  {
+    "Rows": {
+      "Riverside": {
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Effects": []
+      },
+      "HighValue": {
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Effects": []
+      },
+      "Park": {
+        "Description": {
+          "CultureInvariantString": null
+        },
+        "Effects": [
+          {
+            "Trigger": "EHTBalatroEffectTrigger::OnSettlement",
+            "Condition": "EHTBalatroEffectCondition::None",
+            "ConditionParam": "None",
+            "ConditionThreshold": 0,
+            "Op": "EHTBalatroEffectOp::AddChips",
+            "Value": 8.0,
+            "PerUnit": 1,
+            "bScaleValueWithUnitCount": true,
+            "bAddBaseOneForXMult": false,
+            "MaxValue": 0.0,
+            "Probability": 1.0,
+            "bRollProbabilityPerUnit": false,
+            "ConditionValue": 0.0,
+            "bDestroyOnTrigger": false,
+            "bCannotRecallAfterTrigger": false,
+            "FlowTargetRange": 0,
+            "FlowShape": "EHTBalatroFlowShape::Manhattan",
+            "bOnlyScoringFlowTargets": false,
+            "GeneratedCardID": "None",
+            "bOnlyOnFirstSettlement": false,
+            "AdditionalConditions": [],
+            "TagParams": {
+              "TargetCategories": [],
+              "TargetRarity": "EHTCardRarity::Common",
+              "AttachEffects": [],
+              "PriceMultiplier": -1.0,
+              "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+              "bAllTargets": false,
+              "PackID": "None"
+            }
+          }
+        ]
+      },
+      "Laser": {
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Effects": []
+      },
+      "Shiny": {
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Effects": []
+      },
+      "Hologram": {
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Effects": []
+      },
+      "Recyclable": {
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Effects": []
+      },
+      "Glass": {
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Effects": []
+      },
+      "Hardened": {
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Effects": []
+      },
+      "Digital": {
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Effects": []
+      },
+      "Steel": {
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Effects": []
+      },
+      "Weakened": {
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Effects": []
+      },
+      "Lonely": {
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Effects": []
+      },
+      "NegativeFilm": {
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Effects": []
+      },
+      "Silver": {
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Effects": []
+      },
+      "Gold": {
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Effects": []
+      },
+      "Galaxy": {
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Effects": [
+          {
+            "Trigger": "EHTBalatroEffectTrigger::OnSettlement",
+            "Condition": "EHTBalatroEffectCondition::None",
+            "ConditionParam": "None",
+            "ConditionThreshold": 1,
+            "Op": "EHTBalatroEffectOp::XMult",
+            "Value": 1.5,
+            "PerUnit": 1,
+            "bScaleValueWithUnitCount": false,
+            "bAddBaseOneForXMult": false,
+            "MaxValue": 0.0,
+            "Probability": 1.0,
+            "bRollProbabilityPerUnit": false,
+            "ConditionValue": 0.0,
+            "bDestroyOnTrigger": false,
+            "bCannotRecallAfterTrigger": false,
+            "FlowTargetRange": 0,
+            "FlowShape": "EHTBalatroFlowShape::Manhattan",
+            "bOnlyScoringFlowTargets": false,
+            "GeneratedCardID": "None",
+            "bOnlyOnFirstSettlement": false,
+            "AdditionalConditions": [],
+            "TagParams": {
+              "TargetCategories": [],
+              "TargetRarity": "EHTCardRarity::Common",
+              "AttachEffects": [],
+              "PriceMultiplier": -1.0,
+              "ShopScope": "EHTBalatroTagShopScope::DirectCards",
+              "bAllTargets": false,
+              "PackID": "None"
+            }
+          }
+        ]
+      },
+      "Void": {
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Effects": []
+      },
+      "Energy": {
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Effects": []
+      },
+      "Nail": {
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Effects": []
+      },
+      "Pollution": {
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Effects": []
+      },
+      "ShortRental": {
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Effects": []
+      },
+      "Debt": {
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Effects": []
+      },
+      "Blocked": {
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Effects": []
+      },
+      "Upgraded": {
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Effects": []
+      },
+      "Temporary": {
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Effects": []
+      },
+      "Mirage": {
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Effects": []
+      },
+      "GalaxyRetrigger": {
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Effects": []
+      },
+      "Normal": {
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Effects": []
+      }
+    }
+  }
+]

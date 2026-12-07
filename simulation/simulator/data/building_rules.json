@@ -1,0 +1,512 @@
+{
+  "OneCafe": {
+    "width": 1,
+    "height": 1,
+    "capacity": 20,
+    "rate": 1.0,
+    "tags": [
+      "Dining"
+    ],
+    "repeat_flow": 0,
+    "repeat_chips": 0.0,
+    "repeat_increment": 0.0,
+    "commercial_rate": 0.0,
+    "effects": [
+      {
+        "trigger": "OnSettlement",
+        "condition": "AdjacentBuildingType",
+        "op": "AddFlow",
+        "value": 10.0,
+        "unit": 1,
+        "cap": 10.0
+      },
+      {
+        "trigger": "OnSettlement",
+        "condition": "AdjacentDistinctCardsOfType",
+        "op": "AddFlow",
+        "value": 10.0,
+        "unit": 1,
+        "cap": 10.0
+      }
+    ],
+    "auras": {}
+  },
+  "Takoyaki": {
+    "width": 1,
+    "height": 1,
+    "capacity": 10,
+    "rate": 1.0,
+    "tags": [
+      "Dining"
+    ],
+    "repeat_flow": 0,
+    "repeat_chips": 0.0,
+    "repeat_increment": 0.0,
+    "commercial_rate": 0.0,
+    "effects": [
+      {
+        "trigger": "OnBlindCleared",
+        "condition": "None",
+        "op": "AddMoney",
+        "value": 1.0,
+        "unit": 1,
+        "cap": 1.0
+      }
+    ],
+    "auras": {}
+  },
+  "Gacha": {
+    "width": 1,
+    "height": 1,
+    "capacity": 30,
+    "rate": 0.0,
+    "tags": [
+      "Entertainment"
+    ],
+    "repeat_flow": 15,
+    "repeat_chips": 15.0,
+    "repeat_increment": 0.0,
+    "commercial_rate": 0.0,
+    "effects": [],
+    "auras": {}
+  },
+  "Arcade": {
+    "width": 1,
+    "height": 1,
+    "capacity": 15,
+    "rate": 1.0,
+    "tags": [
+      "Entertainment"
+    ],
+    "repeat_flow": 0,
+    "repeat_chips": 0.0,
+    "repeat_increment": 0.0,
+    "commercial_rate": 0.0,
+    "effects": [],
+    "auras": {
+      "ExtraSpecialSettlement": {
+        "value": 1.0,
+        "unit": 1
+      }
+    }
+  },
+  "StreetShop": {
+    "width": 1,
+    "height": 1,
+    "capacity": 10,
+    "rate": 1.0,
+    "tags": [
+      "Consumption"
+    ],
+    "repeat_flow": 0,
+    "repeat_chips": 0.0,
+    "repeat_increment": 0.0,
+    "commercial_rate": 0.0,
+    "effects": [
+      {
+        "trigger": "OnDiscard",
+        "condition": "None",
+        "op": "AddMoney",
+        "value": 1.0,
+        "unit": 1,
+        "cap": 1.0
+      }
+    ],
+    "auras": {}
+  },
+  "BikeStation": {
+    "width": 1,
+    "height": 1,
+    "capacity": 0,
+    "rate": 0.0,
+    "tags": [
+      "Transport"
+    ],
+    "repeat_flow": 0,
+    "repeat_chips": 0.0,
+    "repeat_increment": 0.0,
+    "commercial_rate": 0.0,
+    "effects": [
+      {
+        "trigger": "OnSettlement",
+        "condition": "None",
+        "op": "AddFlow",
+        "value": 10.0,
+        "unit": 1,
+        "cap": 10.0
+      }
+    ],
+    "auras": {}
+  },
+  "LittleGreen": {
+    "width": 1,
+    "height": 1,
+    "capacity": 5,
+    "rate": 1.0,
+    "tags": [
+      "Nature"
+    ],
+    "repeat_flow": 0,
+    "repeat_chips": 0.0,
+    "repeat_increment": 0.0,
+    "commercial_rate": 0.0,
+    "effects": [
+      {
+        "trigger": "OnPlaced",
+        "condition": "None",
+        "op": "CleanseRandomWeakened",
+        "value": 10.0,
+        "unit": 1,
+        "cap": 0.0
+      }
+    ],
+    "auras": {}
+  },
+  "Bread": {
+    "width": 1,
+    "height": 2,
+    "capacity": 40,
+    "rate": 1.0,
+    "tags": [
+      "Dining"
+    ],
+    "repeat_flow": 0,
+    "repeat_chips": 0.0,
+    "repeat_increment": 0.0,
+    "commercial_rate": 0.0,
+    "effects": [
+      {
+        "trigger": "OnSettlement",
+        "condition": "AdjacentDistinctCards",
+        "op": "AddFlow",
+        "value": 8.0,
+        "unit": 1,
+        "cap": 40.0
+      }
+    ],
+    "auras": {}
+  },
+  "Cinema": {
+    "width": 1,
+    "height": 2,
+    "capacity": 40,
+    "rate": 1.0,
+    "tags": [
+      "Entertainment"
+    ],
+    "repeat_flow": 0,
+    "repeat_chips": 0.0,
+    "repeat_increment": 0.0,
+    "commercial_rate": 0.0,
+    "effects": [],
+    "auras": {
+      "ChipsPerSourceFlow": {
+        "value": 5.0,
+        "unit": 20
+      }
+    }
+  },
+  "ThemePark": {
+    "width": 2,
+    "height": 2,
+    "capacity": 120,
+    "rate": 0.0,
+    "tags": [
+      "Entertainment"
+    ],
+    "repeat_flow": 20,
+    "repeat_chips": 20.0,
+    "repeat_increment": 3.0,
+    "commercial_rate": 0.0,
+    "effects": [],
+    "auras": {}
+  },
+  "TempStore": {
+    "width": 1,
+    "height": 1,
+    "capacity": 15,
+    "rate": 1.0,
+    "tags": [
+      "Special",
+      "Dining",
+      "Entertainment",
+      "Consumption",
+      "Transport",
+      "Nature"
+    ],
+    "repeat_flow": 0,
+    "repeat_chips": 0.0,
+    "repeat_increment": 0.0,
+    "commercial_rate": 0.0,
+    "effects": [],
+    "auras": {}
+  },
+  "LoanCenter": {
+    "width": 2,
+    "height": 2,
+    "capacity": 120,
+    "rate": 1.0,
+    "tags": [
+      "Special"
+    ],
+    "repeat_flow": 0,
+    "repeat_chips": 0.0,
+    "repeat_increment": 0.0,
+    "commercial_rate": 0.0,
+    "effects": [
+      {
+        "trigger": "OnDiscard",
+        "condition": "DiscardedCardCount",
+        "op": "AddFlow",
+        "value": 15.0,
+        "unit": 1,
+        "cap": 0.0
+      },
+      {
+        "trigger": "OnDiscard",
+        "condition": "DiscardedCardCount",
+        "op": "AddRoundMult",
+        "value": 0.2,
+        "unit": 1,
+        "cap": 0.0
+      }
+    ],
+    "auras": {}
+  },
+  "LuxuryHall": {
+    "width": 1,
+    "height": 3,
+    "capacity": 60,
+    "rate": 1.0,
+    "tags": [
+      "Consumption"
+    ],
+    "repeat_flow": 0,
+    "repeat_chips": 0.0,
+    "repeat_increment": 0.0,
+    "commercial_rate": 0.0,
+    "effects": [
+      {
+        "trigger": "OnSettlement",
+        "condition": "SelfFullCapacity",
+        "op": "AddMoney",
+        "value": 2.0,
+        "unit": 1,
+        "cap": 2.0
+      }
+    ],
+    "auras": {}
+  },
+  "InvestCenter": {
+    "width": 2,
+    "height": 2,
+    "capacity": 120,
+    "rate": 1.0,
+    "tags": [
+      "Consumption"
+    ],
+    "repeat_flow": 0,
+    "repeat_chips": 0.0,
+    "repeat_increment": 0.0,
+    "commercial_rate": 0.15,
+    "effects": [
+      {
+        "trigger": "OnBlindCleared",
+        "condition": "None",
+        "op": "AddMoney",
+        "value": 3.0,
+        "unit": 1,
+        "cap": 3.0
+      },
+      {
+        "trigger": "OnSettlement",
+        "condition": "None",
+        "op": "AddScore",
+        "value": 0.0,
+        "unit": 1,
+        "cap": 0.0
+      }
+    ],
+    "auras": {}
+  },
+  "Mcdonald": {
+    "width": 1,
+    "height": 2,
+    "capacity": 30,
+    "rate": 1.0,
+    "tags": [
+      "Dining"
+    ],
+    "repeat_flow": 0,
+    "repeat_chips": 0.0,
+    "repeat_increment": 0.0,
+    "commercial_rate": 0.0,
+    "effects": [
+      {
+        "trigger": "OnSettlement",
+        "condition": "AdjacentSameCard",
+        "op": "AddMult",
+        "value": 0.5,
+        "unit": 1,
+        "cap": 0.0
+      }
+    ],
+    "auras": {}
+  },
+  "TrafficStation": {
+    "width": 1,
+    "height": 1,
+    "capacity": 0,
+    "rate": 0.0,
+    "tags": [
+      "Transport"
+    ],
+    "repeat_flow": 0,
+    "repeat_chips": 0.0,
+    "repeat_increment": 0.0,
+    "commercial_rate": 0.0,
+    "effects": [
+      {
+        "trigger": "OnSettlement",
+        "condition": "None",
+        "op": "GenerateTemporaryCard",
+        "value": 1.0,
+        "unit": 1,
+        "cap": 0.0
+      }
+    ],
+    "auras": {}
+  },
+  "LargeStore": {
+    "width": 1,
+    "height": 2,
+    "capacity": 30,
+    "rate": 1.0,
+    "tags": [
+      "Consumption"
+    ],
+    "repeat_flow": 0,
+    "repeat_chips": 0.0,
+    "repeat_increment": 0.0,
+    "commercial_rate": 0.0,
+    "effects": [
+      {
+        "trigger": "OnSettlement",
+        "condition": "OtherDistinctCards",
+        "op": "AddMoney",
+        "value": 1.0,
+        "unit": 2,
+        "cap": 0.0
+      },
+      {
+        "trigger": "OnSettlement",
+        "condition": "SelfAfterFirstSettlement",
+        "op": "AddMoney",
+        "value": 1.0,
+        "unit": 1,
+        "cap": 1.0
+      }
+    ],
+    "auras": {}
+  },
+  "Konbini": {
+    "width": 1,
+    "height": 1,
+    "capacity": 10,
+    "rate": 1.0,
+    "tags": [
+      "Consumption"
+    ],
+    "repeat_flow": 0,
+    "repeat_chips": 0.0,
+    "repeat_increment": 0.0,
+    "commercial_rate": 0.0,
+    "effects": [
+      {
+        "trigger": "OnSettlement",
+        "condition": "Surrounded",
+        "op": "AddMoney",
+        "value": 1.0,
+        "unit": 1,
+        "cap": 1.0
+      }
+    ],
+    "auras": {}
+  },
+  "RainGarden": {
+    "width": 1,
+    "height": 2,
+    "capacity": 10,
+    "rate": 1.0,
+    "tags": [
+      "Nature"
+    ],
+    "repeat_flow": 0,
+    "repeat_chips": 0.0,
+    "repeat_increment": 0.0,
+    "commercial_rate": 0.0,
+    "effects": [],
+    "auras": {
+      "Capacity": {
+        "value": 40.0,
+        "unit": 1
+      }
+    }
+  },
+  "BuildSite": {
+    "width": 1,
+    "height": 1,
+    "capacity": 0,
+    "rate": 1.0,
+    "tags": [
+      "Special"
+    ],
+    "repeat_flow": 0,
+    "repeat_chips": 0.0,
+    "repeat_increment": 0.0,
+    "commercial_rate": 0.0,
+    "effects": [
+      {
+        "trigger": "BeforeSettlement",
+        "condition": "None",
+        "op": "TransformIntoAdjacent",
+        "value": 0.0,
+        "unit": 1,
+        "cap": 0.0
+      }
+    ],
+    "auras": {}
+  },
+  "BrandHotel": {
+    "width": 2,
+    "height": 2,
+    "capacity": 120,
+    "rate": 1.0,
+    "tags": [
+      "Dining"
+    ],
+    "repeat_flow": 0,
+    "repeat_chips": 0.0,
+    "repeat_increment": 0.0,
+    "commercial_rate": 0.0,
+    "effects": [
+      {
+        "trigger": "OnSettlement",
+        "condition": "AdjacentDistinctCardsOfType",
+        "op": "AddFlow",
+        "value": 10.0,
+        "unit": 1,
+        "cap": 0.0
+      },
+      {
+        "trigger": "BeforeSettlement",
+        "condition": "AdjacentDistinctCardsOfType",
+        "op": "AddConversionRate",
+        "value": 0.4,
+        "unit": 1,
+        "cap": 0.0
+      }
+    ],
+    "auras": {}
+  }
+}

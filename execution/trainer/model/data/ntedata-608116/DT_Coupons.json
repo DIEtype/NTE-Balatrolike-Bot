@@ -1,0 +1,356 @@
+[
+  {
+    "Rows": {
+      "CouponDiscard": {
+        "DisplayName": {
+          "SourceString": "第三只手",
+          "LocalizedString": "第三只手"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Cost": 10,
+        "ExtraDiscards": 1,
+        "ExtraHands": 0,
+        "ExtraHandSize": 0,
+        "ExtraJokerSlots": 0,
+        "ShopDiscount": 0.0,
+        "RerollCostReduce": 0,
+        "ExtraShopCardSlots": 0,
+        "ExtraEpicCardSlots": 0,
+        "ShopAttachChance": -1.0,
+        "InterestCapMinimum": 0,
+        "bAlwaysMaxInterest": false,
+        "bDiscountPlots": false,
+        "RerollStartCostOverride": -1,
+        "PrerequisiteCouponID": "None"
+      },
+      "CouponDiscardPlus": {
+        "DisplayName": {
+          "SourceString": "四手霸王",
+          "LocalizedString": "四手霸王"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Cost": 15,
+        "ExtraDiscards": 0,
+        "ExtraHands": 1,
+        "ExtraHandSize": 0,
+        "ExtraJokerSlots": 0,
+        "ShopDiscount": 0.0,
+        "RerollCostReduce": 0,
+        "ExtraShopCardSlots": 0,
+        "ExtraEpicCardSlots": 0,
+        "ShopAttachChance": -1.0,
+        "InterestCapMinimum": 0,
+        "bAlwaysMaxInterest": false,
+        "bDiscountPlots": false,
+        "RerollStartCostOverride": -1,
+        "PrerequisiteCouponID": "CouponDiscard"
+      },
+      "CouponHandSize": {
+        "DisplayName": {
+          "SourceString": "扩容弹匣",
+          "LocalizedString": "扩容弹匣"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Cost": 10,
+        "ExtraDiscards": 0,
+        "ExtraHands": 0,
+        "ExtraHandSize": 1,
+        "ExtraJokerSlots": 0,
+        "ShopDiscount": 0.0,
+        "RerollCostReduce": 0,
+        "ExtraShopCardSlots": 0,
+        "ExtraEpicCardSlots": 0,
+        "ShopAttachChance": -1.0,
+        "InterestCapMinimum": 0,
+        "bAlwaysMaxInterest": false,
+        "bDiscountPlots": false,
+        "RerollStartCostOverride": -1,
+        "PrerequisiteCouponID": "None"
+      },
+      "CouponHandSizePlus": {
+        "DisplayName": {
+          "SourceString": "战术弹鼓",
+          "LocalizedString": "战术弹鼓"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Cost": 15,
+        "ExtraDiscards": 0,
+        "ExtraHands": 0,
+        "ExtraHandSize": 1,
+        "ExtraJokerSlots": 0,
+        "ShopDiscount": 0.0,
+        "RerollCostReduce": 0,
+        "ExtraShopCardSlots": 0,
+        "ExtraEpicCardSlots": 0,
+        "ShopAttachChance": -1.0,
+        "InterestCapMinimum": 0,
+        "bAlwaysMaxInterest": false,
+        "bDiscountPlots": false,
+        "RerollStartCostOverride": -1,
+        "PrerequisiteCouponID": "CouponHandSize"
+      },
+      "CouponDiscount": {
+        "DisplayName": {
+          "SourceString": "商店供应点",
+          "LocalizedString": "商店供应点"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Cost": 10,
+        "ExtraDiscards": 0,
+        "ExtraHands": 0,
+        "ExtraHandSize": 0,
+        "ExtraJokerSlots": 0,
+        "ShopDiscount": 0.2,
+        "RerollCostReduce": 0,
+        "ExtraShopCardSlots": 0,
+        "ExtraEpicCardSlots": 0,
+        "ShopAttachChance": -1.0,
+        "InterestCapMinimum": 0,
+        "bAlwaysMaxInterest": false,
+        "bDiscountPlots": false,
+        "RerollStartCostOverride": -1,
+        "PrerequisiteCouponID": "None"
+      },
+      "CouponDiscountPlus": {
+        "DisplayName": {
+          "SourceString": "城市供应链",
+          "LocalizedString": "城市供应链"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Cost": 15,
+        "ExtraDiscards": 0,
+        "ExtraHands": 0,
+        "ExtraHandSize": 0,
+        "ExtraJokerSlots": 0,
+        "ShopDiscount": 0.4,
+        "RerollCostReduce": 0,
+        "ExtraShopCardSlots": 0,
+        "ExtraEpicCardSlots": 0,
+        "ShopAttachChance": -1.0,
+        "InterestCapMinimum": 0,
+        "bAlwaysMaxInterest": false,
+        "bDiscountPlots": true,
+        "RerollStartCostOverride": -1,
+        "PrerequisiteCouponID": "CouponDiscount"
+      },
+      "CouponReroll": {
+        "DisplayName": {
+          "SourceString": "老店主顾",
+          "LocalizedString": "老店主顾"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Cost": 10,
+        "ExtraDiscards": 0,
+        "ExtraHands": 0,
+        "ExtraHandSize": 0,
+        "ExtraJokerSlots": 0,
+        "ShopDiscount": 0.0,
+        "RerollCostReduce": 2,
+        "ExtraShopCardSlots": 0,
+        "ExtraEpicCardSlots": 0,
+        "ShopAttachChance": -1.0,
+        "InterestCapMinimum": 0,
+        "bAlwaysMaxInterest": false,
+        "bDiscountPlots": false,
+        "RerollStartCostOverride": -1,
+        "PrerequisiteCouponID": "None"
+      },
+      "CouponRerollPlus": {
+        "DisplayName": {
+          "SourceString": "黑卡会员",
+          "LocalizedString": "黑卡会员"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Cost": 15,
+        "ExtraDiscards": 0,
+        "ExtraHands": 0,
+        "ExtraHandSize": 0,
+        "ExtraJokerSlots": 0,
+        "ShopDiscount": 0.0,
+        "RerollCostReduce": 0,
+        "ExtraShopCardSlots": 0,
+        "ExtraEpicCardSlots": 0,
+        "ShopAttachChance": -1.0,
+        "InterestCapMinimum": 0,
+        "bAlwaysMaxInterest": false,
+        "bDiscountPlots": false,
+        "RerollStartCostOverride": 0,
+        "PrerequisiteCouponID": "CouponReroll"
+      },
+      "CouponSlot": {
+        "DisplayName": {
+          "SourceString": "初级采购",
+          "LocalizedString": "初级采购"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Cost": 10,
+        "ExtraDiscards": 0,
+        "ExtraHands": 0,
+        "ExtraHandSize": 0,
+        "ExtraJokerSlots": 0,
+        "ShopDiscount": 0.0,
+        "RerollCostReduce": 0,
+        "ExtraShopCardSlots": 1,
+        "ExtraEpicCardSlots": 0,
+        "ShopAttachChance": -1.0,
+        "InterestCapMinimum": 0,
+        "bAlwaysMaxInterest": false,
+        "bDiscountPlots": false,
+        "RerollStartCostOverride": -1,
+        "PrerequisiteCouponID": "None"
+      },
+      "CouponSlotPlus": {
+        "DisplayName": {
+          "SourceString": "特级采购",
+          "LocalizedString": "特级采购"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Cost": 15,
+        "ExtraDiscards": 0,
+        "ExtraHands": 0,
+        "ExtraHandSize": 0,
+        "ExtraJokerSlots": 0,
+        "ShopDiscount": 0.0,
+        "RerollCostReduce": 0,
+        "ExtraShopCardSlots": 0,
+        "ExtraEpicCardSlots": 1,
+        "ShopAttachChance": -1.0,
+        "InterestCapMinimum": 0,
+        "bAlwaysMaxInterest": false,
+        "bDiscountPlots": false,
+        "RerollStartCostOverride": -1,
+        "PrerequisiteCouponID": "CouponSlot"
+      },
+      "CouponBonus": {
+        "DisplayName": {
+          "SourceString": "概率学入门",
+          "LocalizedString": "概率学入门"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Cost": 10,
+        "ExtraDiscards": 0,
+        "ExtraHands": 0,
+        "ExtraHandSize": 0,
+        "ExtraJokerSlots": 0,
+        "ShopDiscount": 0.0,
+        "RerollCostReduce": 0,
+        "ExtraShopCardSlots": 0,
+        "ExtraEpicCardSlots": 0,
+        "ShopAttachChance": 0.2,
+        "InterestCapMinimum": 0,
+        "bAlwaysMaxInterest": false,
+        "bDiscountPlots": false,
+        "RerollStartCostOverride": -1,
+        "PrerequisiteCouponID": "None"
+      },
+      "CouponBonusPlus": {
+        "DisplayName": {
+          "SourceString": "概率学研究",
+          "LocalizedString": "概率学研究"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Cost": 15,
+        "ExtraDiscards": 0,
+        "ExtraHands": 0,
+        "ExtraHandSize": 0,
+        "ExtraJokerSlots": 0,
+        "ShopDiscount": 0.0,
+        "RerollCostReduce": 0,
+        "ExtraShopCardSlots": 0,
+        "ExtraEpicCardSlots": 0,
+        "ShopAttachChance": 0.35,
+        "InterestCapMinimum": 0,
+        "bAlwaysMaxInterest": false,
+        "bDiscountPlots": false,
+        "RerollStartCostOverride": -1,
+        "PrerequisiteCouponID": "CouponBonus"
+      },
+      "CouponInterest": {
+        "DisplayName": {
+          "SourceString": "按息取酬",
+          "LocalizedString": "按息取酬"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Cost": 10,
+        "ExtraDiscards": 0,
+        "ExtraHands": 0,
+        "ExtraHandSize": 0,
+        "ExtraJokerSlots": 0,
+        "ShopDiscount": 0.0,
+        "RerollCostReduce": 0,
+        "ExtraShopCardSlots": 0,
+        "ExtraEpicCardSlots": 0,
+        "ShopAttachChance": -1.0,
+        "InterestCapMinimum": 8,
+        "bAlwaysMaxInterest": false,
+        "bDiscountPlots": false,
+        "RerollStartCostOverride": -1,
+        "PrerequisiteCouponID": "None"
+      },
+      "CouponInterestPlus": {
+        "DisplayName": {
+          "SourceString": "生生不息",
+          "LocalizedString": "生生不息"
+        },
+        "Description": {
+          "SourceString": "",
+          "LocalizedString": ""
+        },
+        "Cost": 15,
+        "ExtraDiscards": 0,
+        "ExtraHands": 0,
+        "ExtraHandSize": 0,
+        "ExtraJokerSlots": 0,
+        "ShopDiscount": 0.0,
+        "RerollCostReduce": 0,
+        "ExtraShopCardSlots": 0,
+        "ExtraEpicCardSlots": 0,
+        "ShopAttachChance": -1.0,
+        "InterestCapMinimum": 0,
+        "bAlwaysMaxInterest": true,
+        "bDiscountPlots": false,
+        "RerollStartCostOverride": -1,
+        "PrerequisiteCouponID": "CouponInterest"
+      }
+    }
+  }
+]

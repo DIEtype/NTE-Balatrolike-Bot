@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>曳尔沐 · 录屏桌宠</title>
+<style>
+  * { box-sizing: border-box }
+  html, body { margin: 0; background: transparent; overflow: hidden }
+  main { width: min(100vw, 237.037vh); aspect-ratio: 640 / 270; position: relative }
+  img, canvas { position: absolute; pointer-events: none }
+  #pet { width: 37.5%; left: 0; top: 10% }
+  #bubble { width: 62.8125%; left: 35.46875%; top: 6.2963% }
+</style>
+<main hidden><canvas id="pet" width="240" height="240" aria-label="曳尔沐"></canvas><img id="bubble" alt="对局解说"></main>
+<script>
+const stage = document.querySelector("main");
+const pet = document.querySelector("#pet");
+const bubble = document.querySelector("#bubble");
+const ctx = pet.getContext("2d");
+let revision = -1;
+let playback, sheet, origin, lastFrame = -1;
+const gazeFrames = {left:6,right:7,up:8,down:9};
+let gaze = null;
+async function readGaze() {
+  if (playback?.pose === "idle" && playback.acting) {
+    try {
+      const response = await fetch("/gaze", {signal:AbortSignal.timeout(850)});
+      gaze = response.ok ? await response.json() : null;
+    } catch { gaze = null; }
+  } else gaze = null;
+  setTimeout(readGaze, 110);
+}
+readGaze();
+function frameAt(cue, seconds) {
+  if (!cue.acting) {
+    const tick = Math.floor(seconds * cue.fps);
+    return tick < cue.count ? tick : cue.loopStart + (tick - cue.count) % (cue.count - cue.loopStart);
+  }
+  const score = cue.acting;
+  let t = Math.floor(seconds * 100 + 1e-7), beats = score.entry;
+  if (cue.pose === "idle" && cue.idleIntro === false) t += beats.at(-1)[0];
+  if (t >= beats.at(-1)[0]) {
+    if (score.hold !== undefined) return score.hold - 1;
+    t = (t - beats.at(-1)[0]) % score.loop.at(-1)[0];
+    beats = score.loop;
+  }
+  const cel = beats.find(([end]) => t < end)[1];
+  return cue.pose === "idle" && (cel === 1 || cel === 6) && gaze in gazeFrames ? gazeFrames[gaze] : cel - 1;
+}
+function draw(now) {
+  if (playback) {
+    const tile = playback.tile, cols = sheet.naturalWidth / tile;
+    const i = frameAt(playback, playback.paused ? playback.age : Math.max(0, (now - origin) / 1000));
+    if (i !== lastFrame) {
+      ctx.clearRect(0, 0, tile, tile);
+      ctx.drawImage(sheet, i % cols * tile, Math.floor(i / cols) * tile, tile, tile, 0, 0, tile, tile);
+      lastFrame = i;
+    }
+  }
+}
+function animate(now) {
+  draw(now);
+  requestAnimationFrame(animate);
+}
+requestAnimationFrame(animate);
+async function update() {
+  try {
+    const response = await fetch("/state?after=" + revision, {cache: "no-store"});
+    if (response.status !== 204) {
+      if (!response.ok) throw Error(response.status);
+      const cue = await response.json();
+      const started = performance.now() - cue.age * 1000;
+      let nextSheet = sheet;
+      if (!playback || playback.pose !== cue.pose) {
+        nextSheet = new Image();
+        nextSheet.src = cue.acting ? "/cels/" + cue.acting.art : "/motion/" + cue.pose;
+      }
+      const nextBubble = new Image();
+      nextBubble.src = cue.bubble;
+      await Promise.all([nextSheet.decode(), nextBubble.decode()]);
+      bubble.src = nextBubble.src;
+      origin = started;
+      if (sheet !== nextSheet) lastFrame = -1;
+      sheet = nextSheet;
+      playback = cue;
+      pet.dataset.pose = cue.pose;
+      draw(performance.now());
+      stage.hidden = false;
+      revision = cue.rev;
+    }
+  } catch {
+    stage.hidden = true;
+    revision = -1;
+  } finally {
+    setTimeout(update, 180);
+  }
+}
+update();
+</script></html>
