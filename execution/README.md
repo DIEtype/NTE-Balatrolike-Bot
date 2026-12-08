@@ -21,7 +21,7 @@ $AnomalyRoot = Read-Host 'Anomaly 安装根目录'
 .\install.ps1 -AnomalyRoot $AnomalyRoot
 ```
 
-插件安装到`Anomaly/plugins`。桌面运行时和训练记录位于Anomaly安装根目录下的`Research/NTE-Balatrolike-Bot`。
+插件安装到`Anomaly/plugins`。桌面运行时和训练记录通常位于Anomaly安装根目录下的`Research/NTE-Balatrolike-Bot`。插件源安装无法识别该根目录或无法写入时，两个插件共用`%LOCALAPPDATA%/NTE-Balatrolike-Bot`。
 
 ## 分发
 

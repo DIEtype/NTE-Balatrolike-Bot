@@ -56,6 +56,53 @@ def same_observation(a, b):
     return all(a.get(k) == b.get(k) for k in ("host", "ticket", "revision", "run_id", "component_ref"))
 
 
+class ObservationChanged(ValueError):
+    """A newer observation invalidated a decision before it could be sent."""
+
+
+def observation_scope(identity):
+    component = identity.get("component_ref") or ()
+    if (not identity.get("host") or len(component) != 2
+            or not all(type(part) is int for part in component)):
+        return None
+    return identity["host"], identity.get("run_id"), tuple(component)
+
+
+def wait_for_changed_state(before, refresh, stop, *, allow_same_revision=False):
+    """Wait for two matching reads in the original run before making a new decision."""
+    first = before["identity"]
+    scope, minimum = observation_scope(first), first.get("revision")
+    if scope is None or type(minimum) is not int or first.get("phase") == 7:
+        return None
+    stable = None
+    for delay in (.2, .35, .5, .75, 1, 1.25, 1.5):
+        if stop.wait(delay):
+            return None
+        view = refresh()
+        current, level = view["identity"], view["level"]
+        current_scope = observation_scope(current)
+        revision, phase = current.get("revision"), current.get("phase")
+        if current_scope is not None and current_scope != scope:
+            return None
+        if (type(revision) is int and revision < minimum) or phase == 7:
+            return None
+        if (current_scope is None or type(revision) is not int or (revision == minimum and not allow_same_revision)
+                or phase not in (1, 2, 3, 4, 5) or current.get("read_status") not in ("ok", "empty_hand")):
+            stable = None
+            continue
+        stamp = revision, phase, level.get("act"), level.get("floor"), level.get("blind_type")
+        if stamp == stable:
+            return view
+        stable = stamp
+    return None
+
+
+def can_reconcile_receipt(receipt):
+    # These statuses acknowledge disposition. A pending or missing receipt
+    # can still produce an action, so a newer board alone is not enough.
+    return receipt.get("status") in ("confirmed", "pack_done", "ui_click_completed")
+
+
 def wait_for_reward(view, refresh, stop, report):
     """The cleared state can arrive before its Continue button is drawn."""
     origin = view
@@ -69,7 +116,7 @@ def wait_for_reward(view, refresh, stop, report):
                 or any(first.get(k) != current.get(k) for k in ("host", "component_ref", "run_id"))
                 or type(current.get("revision")) is not int or current["revision"] < previous["revision"]
                 or any(origin["level"].get(k) != view["level"].get(k) for k in ("act", "floor", "blind_type"))):
-            raise ValueError("等待奖励页时局面已切换，请重新读取")
+            raise ObservationChanged("等待奖励页时局面已切换，请重新读取")
         report(view)
         phase = current.get("phase")
         if phase == previous.get("phase") == 8 and (view["level"].get("last_result") or {}).get("passed") is True:
@@ -79,7 +126,7 @@ def wait_for_reward(view, refresh, stop, report):
         if phase == 3 and "open_shop" in view["capabilities"]:
             return view
         if phase not in (3, 4):
-            raise ValueError("等待继续按钮时已离开奖励页和商店")
+            raise ObservationChanged("等待继续按钮时已离开奖励页和商店")
     return view
 
 
@@ -673,7 +720,7 @@ def dispatch(channel, view, action, *, use_skip_widget, stop, ticket, tables):
             raise ValueError("宿主没有局面")
         latest = policy_view(json.loads(path.read_bytes()), tables, False)["identity"]
         if not same_observation(latest, expected_identity) or latest["host"] != channel.name:
-            raise ValueError("局面已更新，请重新决策")
+            raise ObservationChanged("局面已更新，请重新决策")
         if stop.is_set():
             raise InterruptedError("已停止")
     check()
@@ -1010,6 +1057,23 @@ def run_steps(channel, *, tables, use_draw_order, use_skip_widget, continuous, s
     def read_view():
         return add_score_history(live_view(channel, stop, fresh_artifact(channel, stop), tables,
                                            use_draw_order, harvest=harvest))
+
+    def replan(decision, reason, *, before_dispatch=False):
+        nonlocal view, stale_retries
+        if (stale_retries >= 5 or decision.get("reserved_ticket")
+                or (decision.get("action") or {}).get("op") == "sell_joker"
+                or (not continuous and not before_dispatch)):
+            return False
+        latest = wait_for_changed_state(view, read_view, stop, allow_same_revision=before_dispatch)
+        if latest is None:
+            return False
+        record("resynchronized", reason=reason, previous_revision=view["identity"]["revision"],
+               observation=latest["identity"])
+        stale_retries += 1
+        view = latest
+        notify("盘面已重新同步，按最新盘面继续决策。")
+        return True
+
     while not stop.is_set():
         if view is None:
             view = read_view()
@@ -1048,7 +1112,12 @@ def run_steps(channel, *, tables, use_draw_order, use_skip_widget, continuous, s
             def report(current):
                 record("reward_wait", identity=current["identity"], reward_ui=current.get("reward_ui"),
                        shop_ready=current["shop"].get("ready"))
-            view = wait_for_reward(view, read_view, stop, report)
+            try:
+                view = wait_for_reward(view, read_view, stop, report)
+            except ObservationChanged as error:
+                if continuous and replan(decision, str(error), before_dispatch=True):
+                    continue
+                raise
             if view["identity"]["phase"] == 4:
                 if view["shop"].get("ready") is not True:
                     notify("已转到商店，货架尚未就绪。")
@@ -1085,28 +1154,30 @@ def run_steps(channel, *, tables, use_draw_order, use_skip_widget, continuous, s
         if action["op"] == "sell_joker" and not decision.get("reserved_ticket"):
             reserve_replacement(reservation_path, ticket, view, decision)
         latest = read_view()
-        if latest["identity"]["revision"] != action["expected_revision"]:
-            if stale_retries < 5 and action["op"] != "sell_joker" and not decision.get("reserved_ticket"):
-                stale_retries += 1
-                notify("局面在派发前已更新，重新读取并决策。")
-                view = None
+        if (latest["identity"]["revision"] != action["expected_revision"]
+                or observation_scope(latest["identity"]) != observation_scope(view["identity"])):
+            if replan(decision, "局面在派发前已更新", before_dispatch=True):
                 continue
             notify("局面持续更新，本轮停止。")
+            return
+        if stop.is_set():
             return
         record("dispatch_started", ticket=ticket, op=action["op"])
         try:
             receipt = dispatch(channel, view, action, use_skip_widget=use_skip_widget,
                                stop=stop, ticket=ticket, tables=tables)
+        except ObservationChanged as error:
+            record("outcome", ticket=ticket, result={"status": "not_submitted", "reason": str(error)})
+            if replan(decision, str(error), before_dispatch=True):
+                continue
+            raise
         except Exception as error:
             record("dispatch_error", ticket=ticket, detail=str(error))
             raise
         record("receipt", ticket=ticket, receipt=receipt)
         if receipt.get("status") == "revision_mismatch":
             record("outcome", ticket=ticket, result={"status": "not_submitted", "reason": "revision_mismatch"})
-            if stale_retries < 5 and action["op"] != "sell_joker" and not decision.get("reserved_ticket"):
-                stale_retries += 1
-                notify("宿主在调用前拒绝了旧修订，重新读取并决策。")
-                view = None
+            if replan(decision, "宿主在调用前拒绝了旧修订", before_dispatch=True):
                 continue
             notify("局面连续更新，或当前动作涉及预留交易，本轮停止。")
             return
@@ -1178,6 +1249,9 @@ def run_steps(channel, *, tables, use_draw_order, use_skip_widget, continuous, s
             add_score_history(post)
         if decision.get("reserved_ticket") and action["op"] != "sell_joker" and outcome["status"] == "observed":
             reservation_path.unlink(missing_ok=True)
+        if (outcome["status"] != "observed" and can_reconcile_receipt(receipt)
+                and replan(decision, "收到回执，但盘面与预期不同")):
+            continue
         notify(f"{description} · " + ("已核对后态" if outcome["status"] == "observed" else "后态未证实，停止连续执行"))
         if not continuous or outcome["status"] != "observed":
             return

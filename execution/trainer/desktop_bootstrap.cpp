@@ -63,17 +63,17 @@ fs::path prepare(const fs::path& home, std::wstring_view version) {
 
 int wmain(int argc, wchar_t** argv) {
     try {
-        if (argc != 4) return 2;
+        if (argc != 4 && argc != 5) return 2;
         const fs::path home = argv[1];
+        const fs::path root = argc == 5 ? fs::path(argv[4]) : fs::path{};
         const std::wstring_view version = argv[2], host = argv[3];
-        if (!home.is_absolute() || version.empty() || version[0] == L'.' ||
+        if (!home.is_absolute() || (!root.empty() && !root.is_absolute()) || version.empty() || version[0] == L'.' ||
             version.find_first_not_of(L"0123456789.") != version.npos || host.empty() ||
             host.find_first_not_of(L"0123456789-") != host.npos) return 2;
         const auto desktop = prepare(home, version);
         if (!SetEnvironmentVariableW(L"BALATRO_TRAINING_HOME", home.c_str()))
             throw std::runtime_error("cannot set trainer data directory");
-        if (!GetEnvironmentVariableW(L"ANOMALY_ROOT", nullptr, 0) &&
-            !SetEnvironmentVariableW(L"ANOMALY_ROOT", home.parent_path().parent_path().c_str()))
+        if (!root.empty() && !SetEnvironmentVariableW(L"ANOMALY_ROOT", root.c_str()))
             throw std::runtime_error("cannot set Anomaly root");
         const auto script = desktop / L"app/execution/trainer/trainer_gui.py";
         run(desktop / L"python/pythonw.exe", L" -B -E -X utf8 " + quote(script) +

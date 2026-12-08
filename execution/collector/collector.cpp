@@ -2597,12 +2597,13 @@ struct Collector {
 };
 
 AnomalyStatusV1 ANOMALY_CALL load(const AnomalyHostApiV1* api, void** context) {
+    const AnomalyCoreServiceV1* core{};
     try {
         auto state = std::make_unique<Collector>();
         anomaly::sdk::Host host(api);
         state->host = api;
         state->ipc = host.Query<AnomalyIpcServiceV1>(ANOMALY_IPC_SERVICE_V1_ID).get();
-        state->core = host.Query<AnomalyCoreServiceV1>(ANOMALY_CORE_SERVICE_V1_ID).get();
+        state->core = core = host.Query<AnomalyCoreServiceV1>(ANOMALY_CORE_SERVICE_V1_ID).get();
         state->signature = host.Query<AnomalySignatureServiceV1>(ANOMALY_SIGNATURE_SERVICE_V1_ID).get();
         state->names = host.Query<AnomalyUe5NamesServiceV1>(ANOMALY_UE5_NAMES_SERVICE_V1_ID).get();
         state->objects = host.Query<AnomalyUe5ObjectsServiceV1>(ANOMALY_UE5_OBJECTS_SERVICE_V1_ID).get();
@@ -2612,10 +2613,12 @@ AnomalyStatusV1 ANOMALY_CALL load(const AnomalyHostApiV1* api, void** context) {
         if (state->core == nullptr || state->signature == nullptr || state->names == nullptr) {
             return {ANOMALY_STATUS_V1_PERMISSION_DENIED};
         }
-        state->home = training::training_home();
+        const auto root = training::anomaly_root(training::package_directory(core), training::module_directory());
+        state->home = training::training_home(root);
         *context = state.release();
         return anomaly::sdk::Ok();
-    } catch (...) {
+    } catch (const std::exception& error) {
+        training::log_startup_error(core, error.what());
         return {ANOMALY_STATUS_V1_FAILED};
     }
 }
@@ -2626,9 +2629,9 @@ AnomalyStatusV1 ANOMALY_CALL start(void* context) {
         state.session = host_directory(state.home);
         state.directory = state.session / L"hand";
         if (state.session.empty() || state.directory.empty()) return {ANOMALY_STATUS_V1_FAILED};
-        std::error_code error;
-        fs::create_directories(state.directory, error);
-    } catch (...) {
+        fs::create_directories(state.directory);
+    } catch (const std::exception& error) {
+        training::log_startup_error(state.core, error.what());
         return {ANOMALY_STATUS_V1_FAILED};
     }
     return anomaly::sdk::Ok();
@@ -2658,7 +2661,7 @@ ANOMALY_SDK_EXPORT AnomalyStatusV1 ANOMALY_CALL AnomalyPluginEntryV1(AnomalyPlug
     }
     *descriptor = {sizeof(*descriptor), ANOMALY_PLUGIN_API_V1_MAJOR, ANOMALY_PLUGIN_API_V1_MINOR,
                    StringView("research.nte-balatrolike-collector"), StringView("Balatro Hand Collector"),
-                   StringView("Research"), StringView("1.0.10"),
+                   StringView("Research"), StringView("1.0.11"),
                    load, start, stop, unload, update, nullptr, nullptr};
     return anomaly::sdk::Ok();
 }

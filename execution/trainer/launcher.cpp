@@ -9,19 +9,22 @@
 
 using anomaly::sdk::StringView;
 namespace {
-constexpr char kVersion[]="1.2.9";
+constexpr char kVersion[]="1.2.10";
 struct Panel {
     Activity activity;
     fs::path home;
+    fs::path root;
     fs::path bundled_desktop;
     const AnomalyWindowServiceV1* windows{};
     AnomalyGenerationHandleV1 window{};
     std::string message;
 };
 AnomalyStatusV1 ANOMALY_CALL load(const AnomalyHostApiV1* api,void** ctx) {
+    const AnomalyCoreServiceV1* core{};
     try {
         auto p=std::make_unique<Panel>();
         anomaly::sdk::Host host(api);
+        core=host.Query<AnomalyCoreServiceV1>(ANOMALY_CORE_SERVICE_V1_ID).get();
         p->windows=host.Query<AnomalyWindowServiceV1>(ANOMALY_WINDOW_SERVICE_V1_ID).get();
         p->activity.host=api;
 #if defined(WITH_ENGINE) && WITH_ENGINE
@@ -30,14 +33,25 @@ AnomalyStatusV1 ANOMALY_CALL load(const AnomalyHostApiV1* api,void** ctx) {
             return training::read_hand_property(api, handle, hand);
         };
 #endif
-        p->home=training::training_home();
+        const auto module=training::module_directory();
+        const auto package=training::package_directory(core);
+        p->root=training::anomaly_root(package,module);
+        p->home=training::training_home(p->root);
         p->activity.dir=training::host_channel(p->home/L"sessions/hosts");
-        const auto desktop=training::module_directory()/L"assets/desktop";
-        if (fs::is_regular_file(desktop/L"bootstrap.exe") && fs::is_regular_file(desktop/L"desktop.zip"))
-            p->bundled_desktop=desktop;
+        for (const auto& directory : {module,package}) {
+            if (directory.empty()) continue;
+            const auto desktop=directory/L"assets/desktop";
+            if (fs::is_regular_file(desktop/L"bootstrap.exe") && fs::is_regular_file(desktop/L"desktop.zip")) {
+                p->bundled_desktop=desktop;
+                break;
+            }
+        }
         *ctx=p.release();
         return anomaly::sdk::Ok();
-    } catch (...) {return {ANOMALY_STATUS_V1_FAILED};}
+    } catch (const std::exception& error) {
+        training::log_startup_error(core,error.what());
+        return {ANOMALY_STATUS_V1_FAILED};
+    }
 }
 AnomalyStatusV1 ANOMALY_CALL start(void* ctx) {
     auto& p=*static_cast<Panel*>(ctx);
@@ -72,10 +86,12 @@ void launch(Panel& p) {
     fs::create_directories(p.activity.dir);
     const auto host=p.activity.dir.filename().wstring();
     std::wstring cmd=L"\""+exe.wstring()+L"\"";
-    if (bundled)
+    if (bundled) {
         cmd+=L" \""+p.home.wstring()+L"\" "+std::wstring(kVersion,kVersion+sizeof(kVersion)-1)+L" "+host;
-    else
+        if (!p.root.empty()) cmd+=L" \""+p.root.wstring()+L"\"";
+    } else {
         cmd+=L" -B -X utf8 \""+script.wstring()+L"\" --execution-only --host "+host;
+    }
     STARTUPINFOW si{sizeof(si)}; PROCESS_INFORMATION pi{};
     if (!CreateProcessW(exe.c_str(),cmd.data(),nullptr,nullptr,FALSE,CREATE_NO_WINDOW,nullptr,p.home.c_str(),&si,&pi)) {
         p.message="无法启动训练器，Windows 错误 "+std::to_string(GetLastError());return;

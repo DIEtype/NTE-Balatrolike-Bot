@@ -24,9 +24,11 @@ https://raw.githubusercontent.com/DIEtype/NTE-Balatrolike-Bot/main/pluginmaster.
 2. 进入**已安装**，先启用手牌采集，再启用策略训练。
 3. 在**黑羽策略训练**面板点击**打开训练器**。第一次打开时，程序会准备桌面组件。
 
-也可以退出游戏后解压Windows运行包，双击`一键安装.cmd`。两种安装方式都从Anomaly面板打开训练器。 [Windows运行包](https://github.com/DIEtype/NTE-Balatrolike-Bot/releases/latest)
+旧版出现`plugin activation failed`时，先在Anomaly的**更新**列表刷新并更新这两个插件，再重新启动游戏。如果还会报错，可以附上Anomaly版本和Runtime日志的插件错误行。 [Anomaly故障排查](https://github.com/AnomalyNTE/Anomaly/blob/main/docs/user-guide/troubleshooting.md)
 
-在训练器里可以只看建议、执行一步，或让助手连续打。桌宠会用气泡显示策略建议和执行结果。
+也可以退出游戏后解压Windows运行包，双击`一键安装.cmd`，选择Anomaly Runtime的解压根目录。两种安装方式都从Anomaly面板打开训练器。 [Windows运行包](https://github.com/DIEtype/NTE-Balatrolike-Bot/releases/latest)
+
+在训练器里可以只看建议、执行一步，或让助手连续打。连续执行时可以人工出手，助手会等同一局的盘面稳定后重新规划。遇到仍未回执的动作会暂停。桌宠会用气泡显示策略建议和执行结果。
 
 ## 源码与来源
 

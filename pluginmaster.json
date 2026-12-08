@@ -2,7 +2,7 @@
   {
     "Name": "黑羽策略训练",
     "InternalName": "research.nte-balatrolike-trainer",
-    "Version": "1.2.9",
+    "Version": "1.2.10",
     "Author": "Research",
     "Punchline": "打开黑羽策略助手与桌宠，查看建议并执行动作。配合 Balatro 手牌采集读取牌局。",
     "Description": "打开黑羽策略训练面板即可启动桌面助手和桌宠。请一同安装并启用 Balatro 手牌采集。",
@@ -12,12 +12,12 @@
     "ApiMajor": 1,
     "RepoUrl": "https://github.com/DIEtype/NTE-Balatrolike-Bot",
     "AcceptsFeedback": true,
-    "DownloadLinkInstall": "https://github.com/DIEtype/NTE-Balatrolike-Bot/releases/download/anomaly-v1.2.9/research.nte-balatrolike-trainer-1.2.9.zip"
+    "DownloadLinkInstall": "https://github.com/DIEtype/NTE-Balatrolike-Bot/releases/download/anomaly-v1.2.10/research.nte-balatrolike-trainer-1.2.10.zip"
   },
   {
     "Name": "Balatro 手牌采集",
     "InternalName": "research.nte-balatrolike-collector",
-    "Version": "1.0.10",
+    "Version": "1.0.11",
     "Author": "Research",
     "Punchline": "为黑羽策略助手读取当前手牌、策略栏和关卡，并返回执行回执。",
     "Description": "与黑羽策略训练配套。先启用手牌采集，再打开训练器。",
@@ -27,6 +27,6 @@
     "ApiMajor": 1,
     "RepoUrl": "https://github.com/DIEtype/NTE-Balatrolike-Bot",
     "AcceptsFeedback": true,
-    "DownloadLinkInstall": "https://github.com/DIEtype/NTE-Balatrolike-Bot/releases/download/anomaly-v1.2.9/research.nte-balatrolike-collector-1.0.10.zip"
+    "DownloadLinkInstall": "https://github.com/DIEtype/NTE-Balatrolike-Bot/releases/download/anomaly-v1.2.10/research.nte-balatrolike-collector-1.0.11.zip"
   }
 ]

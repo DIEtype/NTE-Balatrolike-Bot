@@ -9,18 +9,33 @@ if (!$AnomalyRoot) { throw '请提供 Anomaly 安装根目录' }
 $AnomalyRoot = [IO.Path]::GetFullPath($AnomalyRoot)
 $validator = Join-Path $AnomalyRoot 'Tools\anomaly-plugin.exe'
 $plugins = Join-Path $AnomalyRoot 'Anomaly\plugins'
-if (!(Test-Path $validator) -or !(Test-Path $plugins -PathType Container)) {
+if (!(Test-Path (Join-Path $AnomalyRoot 'Anomaly\Anomaly.Core.dll') -PathType Leaf) -or !(Test-Path $plugins -PathType Container)) {
     throw "找不到 Anomaly 安装目录：$AnomalyRoot"
 }
-$names = @('NTEBalatroLikeTrainer', 'NTEBalatroLikeCollector')
+$validate = Test-Path -LiteralPath $validator -PathType Leaf
+$ids = [ordered]@{
+    NTEBalatroLikeTrainer = 'research.nte-balatrolike-trainer'
+    NTEBalatroLikeCollector = 'research.nte-balatrolike-collector'
+}
+$names = $ids.Keys
 foreach ($name in $names) {
     $package = Join-Path $PSScriptRoot "dist\$name"
-    & $validator validate $package
-    if ($LASTEXITCODE) { throw "请先构建 $name 或解压发行版" }
+    $incoming = Get-Content (Join-Path $package 'manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+    if ($incoming.id -ne $ids[$name] -or $incoming.entry -ne 'plugin.dll' -or
+        !(Test-Path (Join-Path $package 'plugin.dll') -PathType Leaf)) {
+        throw "请先构建 $name 或完整解压 Windows 运行包"
+    }
+    if ($validate) {
+        & $validator validate $package
+        if ($LASTEXITCODE) { throw "请先构建 $name 或完整解压 Windows 运行包" }
+    }
+    $catalogManifest = Join-Path $plugins "$($incoming.id)\manifest.json"
+    if (Test-Path -LiteralPath $catalogManifest -PathType Leaf) {
+        throw "已通过 Anomaly 插件源安装 $($incoming.name)。请在 Anomaly 更新，或卸载该插件后再用 Windows 运行包。"
+    }
     $targetManifest = Join-Path $plugins "$name\manifest.json"
     if (Test-Path $targetManifest) {
         $installed = Get-Content $targetManifest -Raw -Encoding UTF8 | ConvertFrom-Json
-        $incoming = Get-Content (Join-Path $package 'manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
         if ($installed.id -ne $incoming.id) { throw "插件目录已被其他插件使用：$name" }
     }
 }
@@ -57,7 +72,9 @@ foreach ($name in $names) {
     foreach ($file in @('plugin.dll', 'manifest.json')) {
         Copy-Item -LiteralPath (Join-Path $package $file) -Destination $target -Force
     }
-    & $validator validate $target
-    if ($LASTEXITCODE) { throw "安装后的插件校验失败：$target" }
+    if ($validate) {
+        & $validator validate $target
+        if ($LASTEXITCODE) { throw "安装后的插件校验失败：$target" }
+    }
 }
 Write-Output $app

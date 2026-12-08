@@ -52,7 +52,11 @@ def describe(row):
         return "本轮停止 · " + str(row.get("reason", status))
     if status == "outcome":
         ok = row["result"]["status"] == "observed"
+        if row.get("checking_intervention"):
+            return "动作后态未证实，正在重新核对盘面"
         return ("动作已核实" if ok else "后态未证实，执行已停") + f" · 当前总分 {row.get('total_score')}"
+    if status == "resynchronized":
+        return f"盘面已重新同步至修订{row['identity']['revision']}，重新规划并继续"
     if status == "resumed":
         return f"已恢复{row['replayed_decisions']}步策略记录"
     if status == "stopped":

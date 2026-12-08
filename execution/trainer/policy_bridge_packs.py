@@ -124,7 +124,7 @@ def check_current(channel, view, tables, stop):
     artifact = json.loads(path.read_bytes())
     current = host.policy_view(artifact, tables, False)
     if channel.name != current["identity"]["host"] or not host.same_observation(view["identity"], current["identity"]):
-        raise Unavailable("决策后局面已变化")
+        raise host.ObservationChanged("决策后局面已变化")
     return artifact
 
 
@@ -141,7 +141,7 @@ def dispatch(channel, view, action, tables, stop, ticket, *, land_profile=None):
                 or state.get("pack_confirm_by_id_version") != 2 or view["pack"].get("pending") is not True
                 or not host._valid_pack_ids([view["pack"]])
                 or action["forfeit_phantom"] != state.get("PendingPackID") or view["pack"]["id"] != action["forfeit_phantom"]):
-            raise Unavailable("当前灵感包已变化")
+            raise host.ObservationChanged("当前灵感包已变化")
         return host.collector_receipt(channel,view,ticket,"pack_confirm_by_id",[action["forfeit_phantom"]],stop)
     if op in ("pack_skip", "pack_take") and view["pack"].get("open") is not True:
         raise Unavailable("等待当前卡包的选牌页打开")
@@ -153,7 +153,7 @@ def dispatch(channel, view, action, tables, stop, ticket, *, land_profile=None):
                 or not host._valid_pack_ids([fresh["pack"]])
                 or ident.get("revision") != fresh["identity"].get("revision")
                 or not host.same_pending_pack(view, fresh, state.get("PendingPackCards"), None)):
-            raise Unavailable("卡包或候选已变化，未提交跳过")
+            raise host.ObservationChanged("卡包或候选已变化，未提交跳过")
         pack_id = fresh["pack"]["id"]
         receipt = host.collector_receipt(channel, fresh, ticket, "pack_confirm_by_id", [pack_id], stop)
         return dict(receipt, route="pack_skip_by_id", expected_pack=pack_id)
@@ -165,7 +165,7 @@ def dispatch(channel, view, action, tables, stop, ticket, *, land_profile=None):
         if (latest["pack"].get("selection_route") != "phantom_page" or latest["pack"].get("confirm_enabled") is not False
                 or not host.same_pending_pack(view, latest, raw["state"].get("PendingPackCards"), None)
                 or latest["pack"].get("phantom_buildings") != view["pack"]["phantom_buildings"]):
-            raise Unavailable("灵感包或候选状态已变化")
+            raise host.ObservationChanged("灵感包或候选状态已变化")
         check_current(channel, view, tables, stop)
         receipt = host_request(channel, stop, "pack_done", (catalog["frame"], latest["pack"]["skip_button"]), ticket)
         return dict(receipt, route="phantom_skip", expected_pack=view["pack"]["id"])
@@ -178,7 +178,8 @@ def dispatch(channel, view, action, tables, stop, ticket, *, land_profile=None):
             card, building = action["arguments"]
             receipt = host.collector_receipt(channel,view,ticket,"citypaver_traffic",[card,building],stop)
             if receipt["status"] in ("traffic_unavailable","revision_mismatch","traffic_queue_rejected"):
-                return dict(receipt,op=op,status="not_sent",reason="CityPaver未接收本帧的定向客流 · "+receipt["status"],
+                return dict(receipt,op=op,status="not_sent",reason_code=receipt["status"],
+                            reason="CityPaver未接收本帧的定向客流 · "+receipt["status"],
                             source_instance=card,target_instance=building,route="citypaver_target_traffic")
             if receipt["status"] != "traffic_provider_missing":
                 return dict(receipt, op=op, source_instance=card, target_instance=building,
@@ -197,7 +198,7 @@ def dispatch(channel, view, action, tables, stop, ticket, *, land_profile=None):
         cat = host._controls(channel,stop)
         bind_pack(fresh, raw, cat, tables)
         if op not in fresh["capabilities"]:
-            raise Unavailable("当前卡包界面已变化")
+            raise host.ObservationChanged("当前卡包界面已变化")
         check_current(channel,view,tables,stop)
         if op == "select_theme":
             child, = action["arguments"]
@@ -205,20 +206,20 @@ def dispatch(channel, view, action, tables, stop, ticket, *, land_profile=None):
             if choices or view["pack"].get("theme_choices"):
                 if (not choices or choices != view["pack"].get("theme_choices") or child not in choices
                         or fresh["pack"]["id"] != view["pack"]["id"] or fresh["pack"]["config"] != view["pack"]["config"]):
-                    raise Unavailable("主题箱或候选实例已变化")
+                    raise host.ObservationChanged("主题箱或候选实例已变化")
                 return host.collector_receipt(channel, fresh, ticket, "select_theme",
                                               [fresh["pack"]["id"], choices[child]], stop)
             from hand_inspect import host_request
             buttons = fresh["pack"].get("theme_buttons",{})
             if child not in buttons or buttons != view["pack"]["theme_buttons"]:
-                raise Unavailable("候选主题或按钮已变化")
+                raise host.ObservationChanged("候选主题或按钮已变化")
             return host_request(channel,stop,"choose_card",(cat["frame"],buttons[child]),ticket)
         if (not fresh["pack"].get("bridge_cards") or fresh["pack"].get("open") is not True
                 or fresh["pack"]["candidates"] != view["pack"]["candidates"]):
-            raise Unavailable("卡包候选实例已变化")
+            raise host.ObservationChanged("卡包候选实例已变化")
         target = fresh["pack"]["candidates"][int(action["arguments"][0])]["id"]
         if not host.same_pending_pack(view,fresh,raw["state"].get("PendingPackCards"),target):
-            raise Unavailable("卡包状态与选择不一致")
+            raise host.ObservationChanged("卡包状态与选择不一致")
         if len(fresh["pack"]["candidates"]) == 2 and fresh["pack"]["picks_left"] == 1:
             cards = fresh["pack"]["candidates"]
             controls = host.pack_controls(cat)

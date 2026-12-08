@@ -2,14 +2,14 @@
 $ErrorActionPreference = 'Stop'
 
 function Test-AnomalyRoot([string]$Path) {
-    $Path -and (Test-Path (Join-Path $Path 'Tools\anomaly-plugin.exe')) -and
+    $Path -and (Test-Path (Join-Path $Path 'Anomaly\Anomaly.Core.dll') -PathType Leaf) -and
         (Test-Path (Join-Path $Path 'Anomaly\plugins') -PathType Container)
 }
 
 if (!(Test-AnomalyRoot $AnomalyRoot)) {
     Add-Type -AssemblyName System.Windows.Forms
     $picker = New-Object System.Windows.Forms.FolderBrowserDialog
-    $picker.Description = '选择包含 Anomaly 和 Tools 的安装根目录'
+    $picker.Description = '选择解压 Anomaly Runtime 的文件夹'
     $picker.ShowNewFolderButton = $false
     try {
         if ($picker.ShowDialog() -ne [System.Windows.Forms.DialogResult]::OK) { exit 0 }

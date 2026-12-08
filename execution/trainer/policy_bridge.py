@@ -52,6 +52,10 @@ class Runner:
         self.last_phase = None
         self._load()
 
+    def reset(self):
+        self.scope = self.revision = self.last_phase = None
+        self._load()
+
     def _load(self):
         spec = importlib.util.spec_from_file_location(self.path.stem,self.path)
         if not spec or not spec.loader:
@@ -373,6 +377,14 @@ def recovered_pack_skip(events, command, decision, channel, tables, current):
 def restore_live_policy(path,runner,channel,tables,current,*,reconciled=None):
     """Replay decisions into policy memory, without dispatching any old command."""
     events=[json.loads(line) for line in path.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
+    checkpoint = next((i for i in reversed(range(len(events))) if events[i].get("status") == "resynchronized"), None)
+    if checkpoint is not None:
+        anchor, identity = events[checkpoint]["identity"], current["identity"]
+        scope = host.observation_scope(anchor)
+        if (scope is None or scope != host.observation_scope(identity)
+                or type(identity.get("revision")) is not int or anchor["revision"] > identity["revision"]):
+            raise Unavailable("已离开上次重新同步的对局")
+        events = events[checkpoint + 1:]
     decisions={r["observation"]:r for r in events if r.get("observation") and r.get("policy")}
     confirmed={r["ticket"] for r in events if r.get("status")=="outcome" and r["result"]["status"]=="observed"}
     sent=[r for r in events if r.get("status")=="dispatch_started"]
@@ -389,10 +401,14 @@ def restore_live_policy(path,runner,channel,tables,current,*,reconciled=None):
         elif (r.get("status") == "dispatch_failed" and r.get("reason") == "镜头或手牌在提交前发生变化"
               and r.get("action",{}).get("op") == "target_effect"):
             before_input[r["ticket"]] = r["action"]["arguments"]
+    if not sent and checkpoint is not None:
+        return 0
     if not sent:
         raise Unavailable("此前有未核验指令或没有可恢复的实机决策")
-    sent = [r for r in sent if not (r["action"]["op"] in ("target_effect","buy_high_value_plot") and
-                                    before_input.get(r["ticket"]) == r["action"]["arguments"])]
+    rejected = {r["ticket"] for r in events if r.get("status") == "receipt" and was_not_sent(r["receipt"])}
+    sent = [r for r in sent if r["ticket"] not in rejected
+            and not (r["action"]["op"] in ("target_effect","buy_high_value_plot") and
+                     before_input.get(r["ticket"]) == r["action"]["arguments"])]
     unresolved = [r for r in sent if r["ticket"] not in confirmed]
     if unresolved:
         recovered = None
@@ -434,6 +450,11 @@ def restore_live_policy(path,runner,channel,tables,current,*,reconciled=None):
     return len(sequence)
 
 
+def was_not_sent(receipt):
+    return receipt.get("status") == "revision_mismatch" or (
+        receipt.get("status") == "not_sent" and receipt.get("reason_code") in ("observation_changed", "revision_mismatch"))
+
+
 def live(args,file):
     requested_stop = None
     if getattr(args, "panel_control", False) is True:
@@ -445,11 +466,35 @@ def live(args,file):
         Thread(target=watch_panel, daemon=True).start()
     channel = active_channel(args.channel)
     runner,tables,stop = Runner(args.policy,args.simulator),Tables(args.tables),Event()
+    halt = requested_stop if requested_stop is not None else stop
+    continuous = args.submit and args.steps == 0
     def read():
         a = host.fresh_artifact(channel,stop)
         v = host.live_view(channel,stop,a,tables,False,harvest=True,bind_pending=bind_pack)
         return a,v
     a,v = read()
+    recoveries = 0
+
+    def refresh():
+        nonlocal a
+        a, latest = read()
+        return latest
+
+    def replan(reason, ticket=None, *, allow_same_revision=False):
+        nonlocal v, recoveries
+        if not continuous or recoveries >= 5:
+            return False
+        latest = host.wait_for_changed_state(v, refresh, halt, allow_same_revision=allow_same_revision)
+        if latest is None:
+            return False
+        runner.reset()
+        recoveries += 1
+        identity = {k: latest["identity"][k] for k in ("host", "run_id", "component_ref", "revision")}
+        emit(dict(status="resynchronized", ticket=ticket, reason=reason,
+                  previous_revision=v["identity"]["revision"], identity=identity), file)
+        v = latest
+        return True
+
     if isinstance(getattr(args,"resume_from",None),Path):
         reconciled = []
         replayed_decisions = restore_live_policy(args.resume_from, runner, channel, tables, v, reconciled=reconciled)
@@ -462,11 +507,15 @@ def live(args,file):
             return 0
         if (args.submit and v["identity"]["phase"] in (3,8) and "open_shop" not in v["capabilities"]
                 and (v["level"].get("last_result") or {}).get("passed") is True):
-            def refresh():
-                nonlocal a
-                a,latest = read()
-                return latest
-            v = host.wait_for_reward(v,refresh,stop,lambda current: None)
+            try:
+                v = host.wait_for_reward(v,refresh,halt,lambda current: None)
+            except host.ObservationChanged as exc:
+                if replan(str(exc), allow_same_revision=True):
+                    continue
+                raise
+            except InterruptedError:
+                emit(dict(status="stopped"),file)
+                return 0
         if getattr(args, "panel_control", False) is True and runner.reader.codes:
             emit(dict(status="considering", phase=v["identity"]["phase"], observation=v["identity"]["ticket"],
                       revision=v["identity"]["revision"]))
@@ -494,10 +543,21 @@ def live(args,file):
         emit(dict(status="dispatch_started",ticket=ticket,action=action),file)
         try:
             receipt = dispatch(channel,v,action,tables,stop,ticket,land_profile=getattr(args,"land_profile",None))
+        except host.ObservationChanged as exc:
+            receipt = dict(status="not_sent", reason_code="observation_changed", reason=str(exc))
         except (OSError, ValueError, TimeoutError, subprocess.TimeoutExpired) as exc:
             emit(dict(status="dispatch_failed",ticket=ticket,action=action,reason=str(exc)),file)
             return 1
         emit(dict(status="receipt",ticket=ticket,receipt=receipt),file)
+        if was_not_sent(receipt):
+            reason = receipt.get("reason", "宿主拒绝了旧盘面修订")
+            if replan(reason, ticket, allow_same_revision=True):
+                continue
+            if halt.is_set():
+                emit(dict(status="stopped"),file)
+                return 0
+            emit(dict(status="blocked",ticket=ticket,reason="动作未发送 · "+reason),file)
+            return 1
         if receipt.get("status")=="not_sent":
             emit(dict(status="blocked",ticket=ticket,reason="动作未发送 · "+receipt["reason"]),file)
             return 1
@@ -509,12 +569,22 @@ def live(args,file):
             result = outcome(v,post,action)
             if result["status"]=="observed":
                 break
-        emit(dict(status="outcome",ticket=ticket,result=result,act=post["level"]["act"],floor=post["level"]["floor"],
+        checking = (continuous and result["status"] != "observed" and host.can_reconcile_receipt(receipt))
+        emit(dict(status="outcome",ticket=ticket,result=result,checking_intervention=checking,
+                  act=post["level"]["act"],floor=post["level"]["floor"],
                   phase=post["identity"]["phase"],blind_score=post["board"]["blind_score"],
                   passed=(post["level"].get("last_result") or {}).get("passed"),
                   total_score=a["state"].get("TotalScore")),file)
         if result["status"]!="observed":
+            if checking and replan("收到回执，但盘面与预期不同", ticket):
+                continue
+            if halt.is_set():
+                emit(dict(status="stopped"),file)
+                return 0
+            if checking:
+                emit(dict(status="blocked",ticket=ticket,reason="未核实动作后态，原对局盘面尚不可恢复"),file)
             return 1
+        recoveries = 0
         v = post
     return 0
 

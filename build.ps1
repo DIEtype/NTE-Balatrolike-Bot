@@ -47,7 +47,7 @@ foreach ($plugin in $plugins) {
 $bootstrap = Join-Path $PSScriptRoot 'execution\trainer\desktop_bootstrap.cpp'
 Push-Location (Join-Path $dist 'obj\trainer')
 try {
-    & cl.exe /nologo /EHsc /O2 /MT /std:c++20 /utf-8 $bootstrap /link user32.lib "/OUT:$dist\desktop-bootstrap.exe"
+    & cl.exe /nologo /EHsc /O2 /MT /std:c++20 /utf-8 "/I$sdk" $bootstrap /link user32.lib "/OUT:$dist\desktop-bootstrap.exe"
     if ($LASTEXITCODE) { throw '桌面启动器编译失败' }
 } finally {
     Pop-Location
