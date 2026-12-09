@@ -2,12 +2,13 @@
 
 import json
 from pathlib import Path
+import shutil
 import sys
-from tempfile import TemporaryDirectory
 from threading import Event
 from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
+from uuid import uuid4
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "trainer"))
 
@@ -90,12 +91,18 @@ class RecoveryTests(unittest.TestCase):
     def test_resume_starts_from_last_confirmed_synchronization(self):
         events = [dict(status="dispatch_started", ticket="old", action={"op": "discard"}),
                   dict(status="resynchronized", identity=view(2)["identity"])]
-        with TemporaryDirectory() as temporary:
-            log = Path(temporary) / "history.jsonl"
+        # A plain directory under the test tree behaves the same on every
+        # sandbox; TemporaryDirectory's restrictive ACL does not.
+        temporary = Path(__file__).resolve().parent / ("tmp-" + uuid4().hex[:8])
+        temporary.mkdir()
+        try:
+            log = temporary / "history.jsonl"
             log.write_text("\n".join(map(json.dumps, events)), encoding="utf8")
             self.assertEqual(bridge.restore_live_policy(log, Mock(), Path("100-200"), Mock(), view(3)), 0)
             with self.assertRaises(bridge.Unavailable):
                 bridge.restore_live_policy(log, Mock(), Path("100-200"), Mock(), view(3, run="different"))
+        finally:
+            shutil.rmtree(temporary, ignore_errors=True)
 
 
 if __name__ == "__main__":

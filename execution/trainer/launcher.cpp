@@ -9,7 +9,7 @@
 
 using anomaly::sdk::StringView;
 namespace {
-constexpr char kVersion[]="1.2.10";
+constexpr char kVersion[]="1.2.11";
 struct Panel {
     Activity activity;
     fs::path home;

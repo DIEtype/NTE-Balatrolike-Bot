@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2, "id": "research.nte-balatrolike-trainer", "name": "黑羽策略训练",
-  "author": "Research", "version": "1.2.10", "entry": "plugin.dll",
+  "author": "Research", "version": "1.2.11", "entry": "plugin.dll",
   "description": "打开黑羽策略助手与桌宠，查看建议并执行动作。配合 Balatro 手牌采集读取牌局。",
   "license": "AGPL-3.0-only",
   "api": {"major": 1, "minMinor": 0, "maxMinor": 0}, "games": ["nte"], "builds": ["nte-*"],

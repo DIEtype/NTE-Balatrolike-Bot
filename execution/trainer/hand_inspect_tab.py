@@ -123,7 +123,7 @@ class HandInspectTab(ttk.Frame):
                 self.show_cards(s["hand"],s["selected"])
             elif catalog:
                 self.show_slots(catalog["slots"])
-                self.summary.set(f"Anomaly 控件目录 · {catalog['hand']} 个手牌槽 · 组件实例 ID 待取得")
+                self.summary.set(f"Anomaly 控件目录 · {catalog['hand']} 个手牌槽 · 组件实例 ID 未取得（原因见下方）")
             else:self.summary.set("本次未取得手牌或控件目录")
             if not issue:self.frame,self.catalog=s,catalog
             roles=[]

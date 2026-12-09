@@ -20,13 +20,61 @@ from constrained_policy import PROFILE, permitted_actions
 from policy_bridge_packs import bind_pack, dispatch, outcome
 from policy_bridge_state import Unavailable, player_state, restore_legacy_plot_context, translate
 from policy_thoughts import DecisionReader
-from runtime_paths import ROOT, SESSIONS
+from runtime_paths import ROOT, SESSIONS, citypaver_installed, visual_helper_ready
 from scene_view import Tables
 from strategy_contract import action_request
 
 HERE = Path(__file__).resolve().parent
 SHARED = ROOT / "simulation/simulator"
 
+# citypaver_installed() reads the manifest, but a disabled or stale plugin still
+# answers "provider_missing" once. Remember that for the rest of this process so
+# a traffic action can never be proposed twice when no route exists.
+_traffic_provider_missing = False
+
+
+def traffic_route_ready():
+    return citypaver_installed() and not _traffic_provider_missing
+
+
+def optional_routes(view):
+    """Which optional execution routes this host can really carry out.
+
+    The screenshot helper is never required for ordinary play. Its capability
+    is advertised only when the directory resolves, so the policy's legal
+    action set cannot contain an action that would end the whole round.
+    Replayed frames keep the action space they were recorded with.
+    """
+    if view.get("live_optional_routes") is not True:
+        return True, True
+    return visual_helper_ready(), traffic_route_ready()
+
+
+def add_optional_capabilities(view):
+    """Add targeted effects, which the collector now submits directly.
+
+    A targeted empower card is a first-class game request, so no screenshot
+    route is required. The screenshot helper only remains necessary for land
+    calibration.
+    """
+    visual, _ = optional_routes(view)
+    phase = view["identity"]["phase"]
+    capabilities = view["capabilities"]
+    if (phase == 2 and view.get("can_target_effect", True)
+            and view["board"].get("geometry_known") is True and "target_effect" not in capabilities):
+        capabilities.append("target_effect")
+    if phase == 4 and view.get("can_buy_high_value_plot", True) and visual \
+            and "buy_high_value_plot" not in capabilities:
+        capabilities.append("buy_high_value_plot")
+
+
+def pack_gap(view):
+    """Name what the current pack frame is missing instead of only waiting."""
+    pack = view["pack"]
+    candidates = pack.get("candidates")
+    return (f"包ID {pack.get('id') or '未取得'} · 开包按钮 "
+            f"{'已定位' if 'open_pack_ui' in view['capabilities'] else '未定位'} · "
+            f"可见候选 {len(candidates) if isinstance(candidates, list) else '未取得'}")
 
 
 def emit(row, file=None):
@@ -99,11 +147,7 @@ class Runner:
             # unusable frame aborts the whole run (exit code 1), so downgrade it
             # to "cannot settle on this frame" and let the policy choose again.
             view["board"]["can_continue_settlement"] = False
-        if phase==2 and view.get("can_target_effect",True) and view["board"].get("geometry_known") is True and "target_effect" not in view["capabilities"]:
-            view["capabilities"].append("target_effect")
-        if (phase == 4 and view.get("can_buy_high_value_plot", True)
-                and "buy_high_value_plot" not in view["capabilities"]):
-            view["capabilities"].append("buy_high_value_plot")
+        add_optional_capabilities(view)
         if (self.constrained_draw and phase == 4 and view["pack"].get("pending") is True
                 and artifact["state"].get("bPendingPhantomPack") is True):
             pack = view["pack"]
@@ -115,7 +159,7 @@ class Runner:
                 and not view["pack"].get("theme_choices") and not view.get("replaying_closed_pack_choice")):
             if "open_pack_ui" in view["capabilities"]:
                 return {"status":"ready","source":"interface","action":action_request(view,"open_pack_ui")}
-            raise Unavailable("等待本包可见候选或开包按钮")
+            raise Unavailable("等待本包可见候选或开包按钮 · " + pack_gap(view))
         if phase==4 and view["shop"]["ready"] is not True:
             raise Unavailable("商店货架尚未就绪")
         state = player_state(artifact,view)
@@ -456,6 +500,7 @@ def was_not_sent(receipt):
 
 
 def live(args,file):
+    global _traffic_provider_missing
     requested_stop = None
     if getattr(args, "panel_control", False) is True:
         requested_stop = Event()
@@ -471,6 +516,11 @@ def live(args,file):
     def read():
         a = host.fresh_artifact(channel,stop)
         v = host.live_view(channel,stop,a,tables,False,harvest=True,bind_pending=bind_pack)
+        # Only live execution narrows the optional routes. Replays keep their
+        # recorded capability set so historical frames stay comparable.
+        v["live_optional_routes"] = True
+        v["visual_helper"] = visual_helper_ready()
+        v["citypaver_traffic"] = traffic_route_ready()
         return a,v
     a,v = read()
     recoveries = 0
@@ -545,9 +595,19 @@ def live(args,file):
             receipt = dispatch(channel,v,action,tables,stop,ticket,land_profile=getattr(args,"land_profile",None))
         except host.ObservationChanged as exc:
             receipt = dict(status="not_sent", reason_code="observation_changed", reason=str(exc))
+        except FileNotFoundError as exc:
+            # A missing optional tool must not read as a failed action.
+            emit(dict(status="blocked",ticket=ticket,action=action,
+                      reason="动作未发送 · 缺少运行所需文件："+str(exc)),file)
+            return 1
         except (OSError, ValueError, TimeoutError, subprocess.TimeoutExpired) as exc:
             emit(dict(status="dispatch_failed",ticket=ticket,action=action,reason=str(exc)),file)
             return 1
+        if (receipt.get("status") == "traffic_provider_missing"
+                or receipt.get("reason_code") == "traffic_route_missing"):
+            # CityPaver is enabled in the manifest path but did not answer, or
+            # both traffic routes are missing. Do not propose it again.
+            _traffic_provider_missing = True
         emit(dict(status="receipt",ticket=ticket,receipt=receipt),file)
         if was_not_sent(receipt):
             reason = receipt.get("reason", "宿主拒绝了旧盘面修订")

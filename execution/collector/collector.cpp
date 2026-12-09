@@ -2263,6 +2263,52 @@ struct Collector {
                 std::memcpy(buffer.data() + 16, &x, sizeof(x));
                 std::memcpy(buffer.data() + 20, &y, sizeof(y));
             };
+        } else if (op == "can_use_empower") {
+            // can_use_empower <card guid> <building guid> — the engine's own
+            // verdict before a targeted empower card is submitted.
+            if (arguments.size() != 2) { fail("missing_arguments"); return true; }
+            unsigned char card[16]{};
+            unsigned char building[16]{};
+            if (!parse_guid(arguments[0], card) || !parse_guid(arguments[1], building)) {
+                fail("invalid_instance_id");
+                return true;
+            }
+            std::vector<unsigned char> buffer;
+            std::string why;
+            const auto fill = [card, building](std::vector<unsigned char>& target) {
+                std::memcpy(target.data(), card, 16);
+                std::memcpy(target.data() + 16, building, 16);
+            };
+            if (!call_no_args(candidate_index, candidate_serial, "CanUseEmpowerCardOnBuilding",
+                              buffer, why, fill, 33)) {
+                fail(why.empty() ? "invoke_failed" : why.c_str());
+                return true;
+            }
+            const bool allowed = buffer.size() > 32 && buffer[32] != 0;
+            trace(std::string("can_use_empower=") + (allowed ? "1" : "0"));
+            publish_action(allowed ? "empower_allowed" : "empower_rejected");
+            action = {};
+            return true;
+        } else if (op == "use_empower") {
+            // use_empower <card guid> <building guid> — one targeted empower
+            // card (traffic, renovate, demolish) against an explicit building.
+            // The request id is the action ticket, so the receipt is unique.
+            if (arguments.size() != 2) { fail("missing_arguments"); return true; }
+            unsigned char request_id[16]{};
+            unsigned char card[16]{};
+            unsigned char building[16]{};
+            if (!parse_guid(ticket, request_id) || !parse_guid(arguments[0], card) ||
+                !parse_guid(arguments[1], building)) {
+                fail("invalid_instance_id");
+                return true;
+            }
+            function = "RequestUseEmpowerCardWithRequestID";
+            fill = [request_id, card, building](std::vector<unsigned char>& buffer) {
+                std::memcpy(buffer.data(), request_id, 16);
+                std::memcpy(buffer.data() + 16, card, 16);
+                std::memcpy(buffer.data() + 32, building, 16);
+                buffer[48] = 0;
+            };
         } else if (op == "can_rotate_building") {
             // can_rotate_building <instance guid> — the engine's own verdict.
             // Rotating needs legal free space around the building, so this is
@@ -2529,7 +2575,7 @@ struct Collector {
 
         std::vector<unsigned char> buffer;
         std::string why;
-        const std::size_t expected_size = op == "move_joker" ? 72 : op == "pack_confirm_by_id" ? 48 : op == "sell_joker" ? 36 : 0;
+        const std::size_t expected_size = op == "move_joker" ? 72 : op == "pack_confirm_by_id" ? 48 : op == "sell_joker" ? 36 : op == "use_empower" ? 49 : 0;
         if (!call_no_args(candidate_index, candidate_serial, function, buffer, why, fill, expected_size)) {
             fail(why.empty() ? "invoke_failed" : why.c_str());
             return true;
@@ -2661,7 +2707,7 @@ ANOMALY_SDK_EXPORT AnomalyStatusV1 ANOMALY_CALL AnomalyPluginEntryV1(AnomalyPlug
     }
     *descriptor = {sizeof(*descriptor), ANOMALY_PLUGIN_API_V1_MAJOR, ANOMALY_PLUGIN_API_V1_MINOR,
                    StringView("research.nte-balatrolike-collector"), StringView("Balatro Hand Collector"),
-                   StringView("Research"), StringView("1.0.11"),
+                   StringView("Research"), StringView("1.0.12"),
                    load, start, stop, unload, update, nullptr, nullptr};
     return anomaly::sdk::Ok();
 }

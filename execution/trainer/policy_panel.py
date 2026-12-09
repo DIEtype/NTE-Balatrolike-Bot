@@ -84,6 +84,7 @@ def run_policy(root, policy, channel, mode, logfile, resume, stop, notify, *, pe
                     return
         watcher = Thread(target=watch_stop, daemon=True)
         watcher.start()
+        last = None
         try:
             for line in proc.stdout:
                 try:
@@ -93,6 +94,7 @@ def run_policy(root, policy, channel, mode, logfile, resume, stop, notify, *, pe
                     continue
                 if not isinstance(row, dict):
                     continue
+                last = row.get("status")
                 if row.get("status") == "dispatch_started":
                     notify(("policy_dispatched",))
                 if pet_events and row.get("status") in ("considering", "ready", "dispatch_started", "outcome",
@@ -102,7 +104,9 @@ def run_policy(root, policy, channel, mode, logfile, resume, stop, notify, *, pe
                 if message:
                     notify(message)
             code = proc.wait()
-            if code:
+            # A blocked decision is a normal stop ("本轮停止 · ..."), not a crash.
+            # Only an unexplained exit code earns the extra line.
+            if code and last not in ("blocked", "stopped"):
                 notify(f"策略进程已结束（退出码{code}），记录见 {logfile.name}")
         finally:
             complete.set()

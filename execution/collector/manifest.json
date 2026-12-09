@@ -3,7 +3,7 @@
   "id": "research.nte-balatrolike-collector",
   "name": "Balatro 手牌采集",
   "author": "Research",
-  "version": "1.0.11",
+  "version": "1.0.12",
   "description": "为黑羽策略助手读取当前手牌、策略栏和关卡，并返回执行回执。",
   "license": "AGPL-3.0-only",
   "entry": "plugin.dll",

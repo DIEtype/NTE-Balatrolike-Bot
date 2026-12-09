@@ -9,7 +9,7 @@ Anomaly负责加载插件、提供宿主服务和管理生命周期。本项目�
 | [策略转译](trainer/policy_bridge.py) | 读取观测，调用v108，校验合法动作，观察请求的后态 |
 | [桌面程序](trainer/trainer_gui.py) | 显示当前策略、局面、执行状态与桌宠 |
 
-定向客流可使用CityPaver 0.3.36及以上版本的服务。插件清单声明了该依赖，其他功能按宿主提供的服务运行。 [采集插件清单](collector/manifest.json) · [CityPaver来源与许可](../THIRD_PARTY.md#citypaver)
+定向客流、翻新和拆除由采集插件直接调用游戏的 `RequestUseEmpowerCardWithRequestID`，提交前用 `CanUseEmpowerCardOnBuilding` 预检，不再依赖 CityPaver。CityPaver 0.3.36 及以上仅在旧版采集插件时作为回退，且不随本项目分发。其他功能按宿主提供的服务运行。 [采集插件清单](collector/manifest.json) · [CityPaver来源与许可](../THIRD_PARTY.md#citypaver)
 
 ## 构建
 

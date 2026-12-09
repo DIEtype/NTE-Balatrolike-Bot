@@ -476,8 +476,19 @@ def pack_controls(catalog):
     scoped = [c for c in active if c.get("owner") == "ShopChooseCard" and c.get("key")
               and c.get("window", "").startswith("BPUI_BalatroLikeShopMain_C_")]
     openers = [c for c in scoped if c["name"] == "Button_OpenPack"]
+    if not openers:
+        # A newer Anomaly build may rename the owner or the container window.
+        # A unique Button_OpenPack in the activity is still the opener.
+        openers = [c for c in active if c["name"] == "Button_OpenPack" and c.get("key")]
     confirms = [c for c in scoped if c["name"] == "Button_Confirm"]
-    return dict(choices=choices, items=[c for c in scoped if c["name"].startswith(prefix)],
+    if not confirms:
+        confirms = [c for c in active if c["name"] == "Button_Confirm" and c.get("key")]
+    items = [c for c in scoped if c["name"].startswith(prefix)]
+    if not items:
+        loose = [c for c in active if c["name"].startswith(prefix) and c.get("key")]
+        if len({c["window"] for c in loose}) == 1:
+            items = loose
+    return dict(choices=choices, items=items,
                 opener=len(openers) == 1,
                 confirm=len(confirms) == 1, confirm_button=confirms[0] if len(confirms) == 1 else None)
 

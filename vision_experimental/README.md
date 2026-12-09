@@ -9,4 +9,4 @@ python -m pip install -r requirements.txt -r vision_experimental/requirements.tx
 python -B -X utf8 vision_experimental/probe.py path-to-your-image.png
 ```
 
-可加`--hand-region LEFT TOP RIGHT BOTTOM`检查画面中指定范围的牌槽轮廓。如需单独调试OCR或商店识别，可配置`NTE_BOT_VISION_INPUTS`指向自备的`chapter_labels.json`、`shop_hud.json`、`shop-reference.json`和`icons.json`所在目录。完整摆牌助手可通过`CITYPAVER_BOARD_HELPER`接给执行插件。旧截图匹配的额外模板可放进`NTE_BOT_LOCAL_INPUTS`指定目录下的`vision`子目录。
+可加`--hand-region LEFT TOP RIGHT BOTTOM`检查画面中指定范围的牌槽轮廓。如需单独调试OCR或商店识别，可配置`NTE_BOT_VISION_INPUTS`指向自备的`chapter_labels.json`、`shop_hud.json`、`shop-reference.json`和`icons.json`所在目录。完整摆牌助手（nte-board-bot）是可选的截图识别组件，不随本仓库分发；用`CITYPAVER_BOARD_HELPER`指向它的目录后，可用于商店标定和画面牌名。定向特效已由采集插件 1.0.12 直接提交，不再依赖画面手势。旧截图匹配的额外模板可放进`NTE_BOT_LOCAL_INPUTS`指定目录下的`vision`子目录。

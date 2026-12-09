@@ -1,8 +1,10 @@
 """Bind pack actions to the currently visible pack in the existing trainer."""
 import json
+from uuid import uuid4
 
 import n10_run as host
 import scene_view
+from runtime_paths import visual_helper_ready
 from strategy_contract import decision_input
 from policy_bridge_state import Unavailable
 
@@ -173,26 +175,35 @@ def dispatch(channel, view, action, tables, stop, ticket, *, land_profile=None):
         from policy_bridge_land import submit
         return submit(channel, view, action, ticket, land_profile)
     if op=="target_effect":
-        from policy_bridge_target import submit
-        if raw["state"].get("citypaver_traffic_version")==1 and action["effect_type"].startswith("Traffic"):
-            card, building = action["arguments"]
-            receipt = host.collector_receipt(channel,view,ticket,"citypaver_traffic",[card,building],stop)
-            if receipt["status"] in ("traffic_unavailable","revision_mismatch","traffic_queue_rejected"):
-                return dict(receipt,op=op,status="not_sent",reason_code=receipt["status"],
-                            reason="CityPaver未接收本帧的定向客流 · "+receipt["status"],
-                            source_instance=card,target_instance=building,route="citypaver_target_traffic")
-            if receipt["status"] != "traffic_provider_missing":
-                return dict(receipt, op=op, source_instance=card, target_instance=building,
-                            route="citypaver_target_traffic")
-            # A missing plugin endpoint cannot have handled the request.
-            check_current(channel, view, tables, stop)
-            eligible = [r["id"] for r in view["board"]["buildings"] if (r.get("base_capacity") or 0)>0]
-            if eligible == [building]:
-                from uuid import uuid4
-                played = host.collector_receipt(channel,view,uuid4().hex,"play",[card],stop)
-                return dict(played, ticket=ticket, op=op, source_instance=card, target_instance=building,
-                            route="single_traffic_target")
-        return submit(channel,view,action,ticket)
+        # Targeted empower cards are a first-class game request. Ask the engine
+        # whether this card can target this building, then submit it directly;
+        # CityPaver and screenshot gestures are fallbacks for older collectors.
+        card, building = action["arguments"]
+        try:
+            probe = host.collector_receipt(channel, view, uuid4().hex, "can_use_empower",
+                                           [card, building], stop)
+        except (OSError, ValueError, TimeoutError) as error:
+            probe = {"status": "empower_probe_failed", "reason": str(error)}
+        status = probe.get("status")
+        if status == "unsupported_op":
+            return target_effect_fallback(channel, view, action, tables, stop, ticket)
+        if status != "empower_allowed":
+            return dict(probe, op=op, status="not_sent", reason_code=status or "empower_probe_failed",
+                        reason="宿主未确认这张特效卡能指向该建筑 · " + str(status),
+                        source_instance=card, target_instance=building, route="empower_preflight")
+        try:
+            receipt = host.collector_receipt(channel, view, ticket, "use_empower",
+                                             [card, building], stop)
+        except (OSError, ValueError, TimeoutError) as error:
+            return dict(status="not_sent", op=op, reason_code="empower_submit_failed",
+                        reason=str(error), source_instance=card, target_instance=building,
+                        route="empower_request")
+        if receipt.get("status") not in ("confirmed", "submitted", "sent"):
+            return dict(receipt, op=op, status="not_sent", reason_code=receipt.get("status"),
+                        reason="定向特效提交失败 · " + str(receipt.get("status")),
+                        source_instance=card, target_instance=building, route="empower_request")
+        return dict(receipt, op=op, source_instance=card, target_instance=building,
+                    route="empower_request")
     if op == "select_theme" or op == "pack_take" and view["pack"].get("bridge_cards"):
         fresh = host.policy_view(raw,tables,False)
         cat = host._controls(channel,stop)
@@ -239,19 +250,47 @@ def dispatch(channel, view, action, tables, stop, ticket, *, land_profile=None):
     return host.dispatch(channel,view,action,use_skip_widget=True,stop=stop,ticket=ticket,tables=tables)
 
 
+def target_effect_fallback(channel, view, action, tables, stop, ticket):
+    """A collector before 1.0.12 has no use_empower; keep the old routes."""
+    from policy_bridge_target import submit
+    card, building = action["arguments"]
+    if view.get("citypaver_traffic") is True and action["effect_type"].startswith("Traffic"):
+        receipt = host.collector_receipt(channel,view,ticket,"citypaver_traffic",[card,building],stop)
+        if receipt["status"] in ("traffic_unavailable","revision_mismatch","traffic_queue_rejected"):
+            return dict(receipt,op="target_effect",status="not_sent",reason_code=receipt["status"],
+                        reason="CityPaver未接收本帧的定向客流 · "+receipt["status"],
+                        source_instance=card,target_instance=building,route="citypaver_target_traffic")
+        if receipt["status"] != "traffic_provider_missing":
+            return dict(receipt, op="target_effect", source_instance=card, target_instance=building,
+                        route="citypaver_target_traffic")
+        if not visual_helper_ready():
+            return dict(receipt, op="target_effect", status="not_sent", reason_code="traffic_route_missing",
+                        reason="CityPaver 未响应，且没有摆牌助手；已跳过这次定向客流",
+                        source_instance=card, target_instance=building, route="traffic_unavailable")
+        check_current(channel, view, tables, stop)
+        eligible = [r["id"] for r in view["board"]["buildings"] if (r.get("base_capacity") or 0)>0]
+        if eligible == [building]:
+            played = host.collector_receipt(channel,view,uuid4().hex,"play",[card],stop)
+            return dict(played, ticket=ticket, op="target_effect", source_instance=card,
+                        target_instance=building, route="single_traffic_target")
+    return submit(channel,view,action,ticket)
+
+
 def outcome(before, after, action):
     if action["op"] == "buy_high_value_plot":
         from policy_bridge_land import purchase_outcome
         return purchase_outcome(before, after, action)
     if action["op"]=="target_effect":
         uid,target=action["arguments"]
-        result=host.action_outcome(before,after,dict(op="play",arguments=[uid]))
-        old,new=[next((r for r in v["board"].get("buildings") or [] if r["id"]==target),{})
-                 for v in (before,after)]
+        pre,post=before["board"],after["board"]
+        result=dict(status="unverified",source_instance=uid,target_instance=target)
+        old,new=[next((r for r in v.get("buildings") or [] if r["id"]==target),{})
+                 for v in (pre,post)]
         typ=action["effect_type"]
         def upgraded(row):
             c=row.get("Building") or {}
             return [c.get(k,row.get(k)) for k in ("UpgradeLevel","BlindUpgradeLevel")]
+        matched=False
         if typ.startswith("Traffic"):
             x,y=old.get("OwnFlow"),new.get("OwnFlow")
             matched=type(x) in (int,float) and type(y) in (int,float) and y>x
@@ -260,9 +299,15 @@ def outcome(before, after, action):
             matched=any(type(x) is int and type(y) is int and y>x for x,y in zip(upgraded(old),upgraded(new)))
         else:
             matched=typ=="Demolish" and bool(old) and not new
-        if not matched or after["board"].get("observed",{}).get("buildings") is not True:
-            result["status"]="unverified"
-        result.update(source_instance=uid,target_instance=target)
+        hand_before,hand_after=pre.get("hand"),post.get("hand")
+        # A targeted card leaves the hand; it does not consume a play or a
+        # discard, so those counters must not move.
+        if (pre.get("observed",{}).get("hand") is True and post.get("observed",{}).get("hand") is True
+                and isinstance(hand_before,list) and isinstance(hand_after,list)
+                and pre.get("plays")==post.get("plays") and pre.get("discards")==post.get("discards")
+                and {c["id"] for c in hand_before}-{c["id"] for c in hand_after}=={uid}):
+            if matched and post.get("observed",{}).get("buildings") is True:
+                result["status"]="observed"
         return result
     result = host.action_outcome(before,after,action)
     op = action["op"]

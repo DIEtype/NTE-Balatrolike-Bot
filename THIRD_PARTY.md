@@ -6,7 +6,7 @@ Anomaly提供《异环》的插件平台、SDK和管理工具。本项目制作�
 
 ## CityPaver
 
-感谢`@b1ank`提供CityPaver源码，为策略到实机动作的衔接提供了关键参考。仓库留存的接口头文件来自CityPaver 0.3.35。配套采集插件可选用CityPaver 0.3.36及以上版本的定向客流服务。 [车流服务接口](execution/vendor/city-paver/traffic_service.hpp) · [AGPL-3.0许可](execution/vendor/city-paver/LICENSE)
+感谢`@b1ank`提供CityPaver源码，为策略到实机动作的衔接提供了关键参考。仓库留存的接口头文件来自CityPaver 0.3.35。采集插件1.0.12起直接调用游戏的`RequestUseEmpowerCardWithRequestID`完成定向特效（客流、翻新、拆除），不再依赖CityPaver；旧版采集插件仍可选用CityPaver 0.3.36及以上的定向客流服务。CityPaver本体不随本项目分发。 [车流服务接口](execution/vendor/city-paver/traffic_service.hpp) · [AGPL-3.0许可](execution/vendor/city-paver/LICENSE)
 
 ## 桌宠素材
 

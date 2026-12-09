@@ -7,13 +7,22 @@ from PIL import Image
 
 from game_knowledge import identity
 from result_screen import visible_client
-from runtime_paths import VISUAL_HELPER
+from runtime_paths import VISUAL_HELPER, visual_helper_ready
+
+
+def available():
+    """True when the optional board helper is installed at the resolved path."""
+    return visual_helper_ready(VISUAL_HELPER)
+
 
 @lru_cache(maxsize=1)
 def readers():
     helper = VISUAL_HELPER
     if not (helper / "chapter_read.py").is_file():
-        raise FileNotFoundError("截图识别需要摆牌助手，请用 CITYPAVER_BOARD_HELPER 指定 nte-board-bot 目录")
+        raise FileNotFoundError(
+            "截图识别需要可选的摆牌助手（nte-board-bot），当前目录没有 chapter_read.py："
+            f"{helper}。请用 CITYPAVER_BOARD_HELPER 指向该目录后重启训练器。"
+            "未安装时策略会跳过需要画面识别的动作，其余流程不受影响。")
     if str(helper) not in sys.path:
         sys.path.insert(0,str(helper))
     import chapter_read

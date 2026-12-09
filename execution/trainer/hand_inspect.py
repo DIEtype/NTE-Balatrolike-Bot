@@ -56,28 +56,120 @@ def validate(frame, host, ticket, started, now, *, source="owned_activity", ids_
     return frame
 
 
-def snapshot(channel, stop, *, source="owned_activity", timeout=2.5, ids_only=False):
-    folder=channel/"hand-inspect"/"inbox"
-    folder.mkdir(parents=True,exist_ok=True)
-    ticket=uuid4().hex
-    ask=folder/(ticket+".ask")
-    tmp=ask.with_suffix(".tmp")
-    reply=ask.with_suffix(".json")
-    started=time.time_ns()//1000000
+def _component_from_cache(channel):
+    """Read the component index/serial the collector remembers for this session."""
     try:
-        query = str(started + int(timeout * 1000))
-        tmp.write_text(query + (" hand_ids" if ids_only else ""), encoding="ascii")
-        tmp.replace(ask)
-        deadline=time.monotonic()+timeout
-        while time.monotonic()<deadline:
-            if stop.is_set():raise InterruptedError("已停止核对")
-            if reply.is_file():
-                return validate(json.loads(reply.read_bytes()),channel.name,ticket,started,
-                                time.time_ns()//1000000,source=source,ids_only=ids_only)
-            stop.wait(.04)
-        raise TimeoutError("当前宿主没有返回组件快照。读取每张实例 ID 需要游戏侧的手牌快照接口响应。")
+        parts = (channel / "hand" / "component.txt").read_text(encoding="ascii").split()
+        index, serial = int(parts[0]), int(parts[1])
+    except (OSError, ValueError, IndexError):
+        return None
+    if not (0 < index < 2**32 and 0 < serial < 2**32):
+        return None
+    return index, serial
+
+
+def _component_from_cli(channel, stop):
+    """Enumerate the component with Anomaly Tools when that optional pack exists."""
+    tool = Path(ANOMALY_ROOT) / "Tools/anomaly-cli.exe"
+    if not tool.is_file():
+        return None
+    pid, created = channel.name.split("-", 1)
+    if not pid.isdecimal() or not created.isdecimal():
+        raise ValueError("游戏宿主标识无效")
+    name = "HTBalatroLikeComponent"
+    cursor, matches = 0, []
+    deadline = time.monotonic() + 20
+    while True:
+        if stop.is_set():
+            raise InterruptedError("已停止核对")
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise TimeoutError("候选组件目录查询超时")
+        try:
+            raw = subprocess.run(
+                [str(tool), "--pid", pid, "ue", "objects", name, "192", str(cursor)],
+                capture_output=True, check=True, timeout=min(8, remaining),
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        except FileNotFoundError:
+            return None
+        except (OSError, subprocess.SubprocessError):
+            # The CLI exists but this invocation failed; the collector can still
+            # locate the component without it.
+            return _component_from_warm(channel, stop)
+        page = json.loads(raw.stdout)
+        if page.get("ok") is not True or not isinstance(page.get("objects"), list):
+            raise ValueError("宿主没有返回对象目录")
+        for obj in page["objects"]:
+            if obj.get("class") == name and obj.get("name") and not obj["name"].startswith("Default__"):
+                matches.append((obj.get("index"), obj.get("serial")))
+        if page.get("complete") is True:
+            break
+        nxt = page.get("nextCursor")
+        if type(nxt) is not int or nxt <= cursor:
+            raise ValueError("候选组件目录分页不完整")
+        cursor = nxt
+    if len(matches) != 1:
+        raise ValueError(f"当前有 {len(matches)} 个候选组件，无法唯一定位")
+    index, serial = matches[0]
+    if type(index) is not int or not 0 <= index < 2**32 or type(serial) is not int or not 0 < serial < 2**32:
+        raise ValueError("候选组件缺少有效的目录序号")
+    return index, serial
+
+
+def _warm_component(channel, stop, *, forget=False, timeout=15.0):
+    """Make the collector locate its component once and publish component.txt.
+
+    The collector claims an action before it reads the revision, so a request
+    with a deliberately stale revision still performs its one-time object scan
+    without invoking anything in the game. A stale cached component is removed
+    first: the collector only rescans when its own component.txt is absent.
+    """
+    folder = channel / "hand"
+    if not folder.is_dir():
+        return False
+    if forget:
+        (folder / "component.txt").unlink(missing_ok=True)
+    ticket = uuid4().hex
+    request = folder / f"action.request.{ticket}"
+    receipt = folder / f"{ticket}.action.json"
+    try:
+        request.write_text(f"{ticket} dump_ui 0\n", encoding="ascii")
+    except OSError:
+        return False
+    try:
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            if stop.is_set():
+                raise InterruptedError("已停止核对")
+            if receipt.is_file():
+                return True
+            stop.wait(.15)
+        return False
     finally:
-        for p in (tmp,ask,reply):p.unlink(missing_ok=True)
+        request.unlink(missing_ok=True)
+        receipt.unlink(missing_ok=True)
+
+
+def _component_from_warm(channel, stop, *, forget=False):
+    if not _warm_component(channel, stop, forget=forget):
+        return None
+    return _component_from_cache(channel)
+
+
+def candidate_reference(channel, stop, *, stale=None):
+    """Resolve the one live component without requiring Anomaly Tools."""
+    cached = _component_from_cache(channel)
+    if cached and cached != stale:
+        return cached
+    found = _component_from_cli(channel, stop)
+    if found and found != stale:
+        return found
+    cached = _component_from_warm(channel, stop, forget=stale is not None)
+    if cached and cached != stale:
+        return cached
+    raise ValueError(
+        "手牌采集插件还没有记录当前牌局组件。请确认 Balatro 手牌采集已启用并进入过牌局；"
+        "如果仍未取得，可把 Anomaly 的 tools 包解压到 Runtime 根目录后重试。")
 
 
 def host_request(channel, stop, op, selector=None, ticket=None, *, fixture_candidate=False):
@@ -101,62 +193,82 @@ def host_request(channel, stop, op, selector=None, ticket=None, *, fixture_candi
     return receipt
 
 
-def candidate_reference(channel, stop):
-    pid, created = channel.name.split("-", 1)
-    if not pid.isdecimal() or not created.isdecimal():
-        raise ValueError("游戏宿主标识无效")
-    name = "HTBalatroLikeComponent"
-    cursor, matches = 0, []
-    deadline = time.monotonic() + 20
-    while True:
-        if stop.is_set():
-            raise InterruptedError("已停止核对")
-        remaining = deadline - time.monotonic()
-        if remaining <= 0:
-            raise TimeoutError("候选组件目录查询超时")
-        raw = subprocess.run(
-            [str(ANOMALY_ROOT / "Tools/anomaly-cli.exe"), "--pid", pid, "ue", "objects", name, "192", str(cursor)],
-            capture_output=True, check=True, timeout=min(8, remaining),
-            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-        page = json.loads(raw.stdout)
-        if page.get("ok") is not True or not isinstance(page.get("objects"), list):
-            raise ValueError("宿主没有返回对象目录")
-        for obj in page["objects"]:
-            if obj.get("class") == name and obj.get("name") and not obj["name"].startswith("Default__"):
-                matches.append((obj.get("index"), obj.get("serial")))
-        if page.get("complete") is True:
-            break
-        nxt = page.get("nextCursor")
-        if type(nxt) is not int or nxt <= cursor:
-            raise ValueError("候选组件目录分页不完整")
-        cursor = nxt
-    if len(matches) != 1:
-        raise ValueError(f"当前有 {len(matches)} 个候选组件，无法唯一定位")
-    index, serial = matches[0]
-    if type(index) is not int or not 0 <= index < 2**32 or type(serial) is not int or not 0 < serial < 2**32:
-        raise ValueError("候选组件缺少有效的目录序号")
-    return index, serial
+def _candidate_reply(channel, stop, candidate, *, required=False):
+    try:
+        reply = host_request(channel, stop, "candidate_hand", selector=candidate)
+    except TimeoutError:
+        if required:
+            raise
+        return None
+    if reply.get("status") in {"candidate_changed", "stale_object_serial", "object_identity_changed",
+                               "object_index_out_of_range", "collector_timeout"}:
+        return None
+    return validate_candidate_reply(reply, channel, candidate)
 
 
 def read_candidate_ids(channel, stop, *, candidate=None):
     if stop.is_set():
         raise InterruptedError("已停止核对")
     if candidate is not None:
-        try:
-            reply = host_request(channel, stop, "candidate_hand", selector=candidate)
-        except TimeoutError:
-            pass
-        else:
-            if reply.get("status") not in {"candidate_changed", "stale_object_serial", "object_identity_changed",
-                                           "object_index_out_of_range", "collector_timeout"}:
-                return validate_candidate_reply(reply, channel, candidate)
+        reply = _candidate_reply(channel, stop, candidate)
+        if reply is not None:
+            return reply
     # A successful action pins the component only for its own follow-up observation.
     # Rediscover it when that read fails, without repeating the action.
     candidate = candidate_reference(channel, stop)
-    if stop.is_set():
-        raise InterruptedError("已停止核对")
-    reply = host_request(channel, stop, "candidate_hand", selector=candidate)
-    return validate_candidate_reply(reply, channel, candidate)
+    reply = _candidate_reply(channel, stop, candidate)
+    if reply is not None:
+        return reply
+    candidate = candidate_reference(channel, stop, stale=candidate)
+    reply = _candidate_reply(channel, stop, candidate, required=True)
+    if reply is None:
+        raise ValueError("候选组件已变化，请在牌局中重新读取")
+    return reply
+
+
+def _hand_frame(artifact, channel, ticket, source):
+    """Shape one collector artifact like the frame this tab has always shown."""
+    state = artifact.get("state") or {}
+    rows = artifact.get("hand")
+    if not isinstance(rows, list):
+        raise ValueError("手牌产物缺少手牌数组")
+    hand, selected = [], []
+    for row in rows:
+        if (not isinstance(row, dict) or not isinstance(row.get("id"), str)
+                or not isinstance(row.get("card"), str)):
+            raise ValueError("手牌产物包含无效的实例或牌种")
+        hand.append({"id": row["id"], "card": row["card"]})
+        if row.get("bIsSelected") is True:
+            selected.append(row["id"])
+    return dict(schema=1, source=source, ticket=ticket, host=channel.name,
+                at_ms=time.time_ns() // 1000000, status="ok",
+                session=str(state.get("SessionID") or channel.name),
+                revision=state.get("revision"), phase=state.get("CurrentPhase"),
+                ante=state.get("CurrentAct") if type(state.get("CurrentAct")) is int else 0,
+                floor=state.get("CurrentFloor"), plays=state.get("PlaysLeft"),
+                discards=state.get("DiscardsLeft"), score=state.get("TotalScore"),
+                hand=hand, selected=selected)
+
+
+def snapshot(channel, stop, *, source="owned_activity"):
+    """Read the current hand through the same collector that serves live play.
+
+    The old hand-inspect inbox had no writer in either plugin, so every read
+    timed out even though both plugins were running. The collector already
+    publishes the ordered instance IDs; reuse that artifact.
+    """
+    reply = read_candidate_ids(channel, stop)
+    ticket = reply.get("ticket")
+    path = channel / "hand" / (str(ticket) + ".json")
+    try:
+        artifact = json.loads(path.read_bytes())
+    except (OSError, ValueError) as error:
+        raise ValueError("手牌产物不可读 · " + str(error))
+    if (not isinstance(artifact, dict) or artifact.get("source") != "research.balatro-hand"
+            or artifact.get("ticket") != ticket or artifact.get("host") != channel.name):
+        raise ValueError("手牌产物与本次票号或宿主不符")
+    frame = _hand_frame(artifact, channel, ticket, source)
+    return validate(frame, channel.name, ticket, 0, time.time_ns() // 1000000, source=source)
 
 
 def merge_reflection(reply, channel, candidate):
@@ -280,27 +392,8 @@ def validate_candidate_reply(reply, channel, candidate):
 
 
 def read_verified_ids(channel, stop):
-    try:
-        return snapshot(channel, stop, ids_only=True)
-    except TimeoutError:
-        if stop.is_set():raise InterruptedError("已停止核对")
-    probe = host_request(channel, stop, "player_probe")
-    if probe.get("status") == "local_controller_ready" and "owner_match" in probe:
-        match = probe["owner_match"]
-        if type(match) is bool and probe.get("owner_getters_called") is True and probe.get("owner_reason") == "compared":
-            description = "指向同一个对象" if match else "指向不同对象"
-            raise ValueError(f"组件归属已核对：两个 getter {description}。本次回执不含手牌。")
-        if probe.get("owner_reason") == "typed_objects_unavailable":
-            raise ValueError("已取得本地控制器。当前宿主没有向黑羽提供带类型的读取端，两个归属 getter 均未执行。")
-        raise ValueError("组件归属未取得 · " + str(probe.get("owner_reason", "unknown")))
-    messages = {
-        "local_controller_ready":"已在游戏线程取得本地控制器。组件归属和手牌实例 ID 尚无回执。",
-        "local_controller_unavailable":"已进入游戏线程，玩家服务暂未返回本地控制器。",
-        "player_handles_unavailable":"已进入游戏线程，宿主没有提供本地控制器读取接口。",
-        "outside_game_thread":"本次回调没有进入游戏线程。",
-        "game_thread_check_unavailable":"宿主未提供游戏线程核对接口。",
-    }
-    raise ValueError(messages.get(probe["status"], "本地玩家核对返回 " + str(probe["status"])))
+    """Instance IDs already verified against the live component by the collector."""
+    return read_candidate_ids(channel, stop)
 
 
 def scan(channel, stop):

@@ -8,3 +8,5 @@ __pycache__/
 /.local-*
 *.db
 *.sqlite
+/execution/tests/tmp-*/
+/execution/tests/work/

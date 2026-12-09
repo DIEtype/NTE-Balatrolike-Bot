@@ -28,6 +28,8 @@ ACTIONS = {
 _MANUAL = {
     "select_theme": ("guid", "guid"),
     "citypaver_traffic": ("guid", "guid"),
+    "can_use_empower": ("guid", "guid"),
+    "use_empower": ("guid", "guid"),
     "can_rotate_building": ("guid",),
     "toggle": ("index",), "click_text": ("words",), "click_nth": ("word", "index"),
     "pack_confirm": ("indices",), "pack_confirm_by_id": ("pack_ids",),
