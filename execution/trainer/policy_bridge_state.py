@@ -40,9 +40,12 @@ def player_state(artifact, view):
     from build_corpus import project
     raw = artifact["state"]
     board, level, shop, pack = (view[k] for k in ("board", "level", "shop", "pack"))
-    phase = {1:"route", 5:"route", 2:"play", 3:"reward", 4:"shop"}.get(view["identity"]["phase"])
-    if not phase:
-        raise Unavailable("当前阶段不需要策略决策")
+    phase_code = view["identity"]["phase"]
+    phase = {1:"route", 5:"route", 2:"play", 3:"reward", 4:"shop"}.get(phase_code)
+    if phase is None:
+        if phase_code is None:
+            raise Unavailable("未读到局面阶段。请进入黑羽难度10牌局后重试。")
+        raise Unavailable(f"当前阶段不需要策略决策（阶段 {phase_code}）")
     if phase == "shop" and pack.get("pending"):
         phase = "pack"
 

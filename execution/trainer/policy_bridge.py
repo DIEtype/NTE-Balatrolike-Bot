@@ -509,32 +509,47 @@ def live(args,file):
             os.read(sys.stdin.fileno(), 16)
             requested_stop.set()
         Thread(target=watch_panel, daemon=True).start()
+    if requested_stop is not None:
+        emit(dict(status="reading", stage="host"), file)
     channel = active_channel(args.channel)
     runner,tables,stop = Runner(args.policy,args.simulator),Tables(args.tables),Event()
     halt = requested_stop if requested_stop is not None else stop
     continuous = args.submit and args.steps == 0
-    def read():
-        a = host.fresh_artifact(channel,stop)
-        v = host.live_view(channel,stop,a,tables,False,harvest=True,bind_pending=bind_pack)
+    def read(cancel):
+        a = host.fresh_artifact(channel,cancel)
+        v = host.live_view(channel,cancel,a,tables,False,harvest=True,bind_pending=bind_pack)
         # Only live execution narrows the optional routes. Replays keep their
         # recorded capability set so historical frames stay comparable.
         v["live_optional_routes"] = True
         v["visual_helper"] = visual_helper_ready()
         v["citypaver_traffic"] = traffic_route_ready()
         return a,v
-    a,v = read()
+    if requested_stop is not None:
+        emit(dict(status="reading", stage="board"), file)
+    try:
+        a,v = read(halt)
+    except InterruptedError:
+        if not halt.is_set():
+            raise
+        emit(dict(status="stopped"), file)
+        return 0
     recoveries = 0
 
     def refresh():
         nonlocal a
-        a, latest = read()
+        a, latest = read(halt)
         return latest
 
     def replan(reason, ticket=None, *, allow_same_revision=False):
         nonlocal v, recoveries
         if not continuous or recoveries >= 5:
             return False
-        latest = host.wait_for_changed_state(v, refresh, halt, allow_same_revision=allow_same_revision)
+        try:
+            latest = host.wait_for_changed_state(v, refresh, halt, allow_same_revision=allow_same_revision)
+        except InterruptedError:
+            if halt.is_set():
+                return False
+            raise
         if latest is None:
             return False
         runner.reset()
@@ -625,7 +640,9 @@ def live(args,file):
             return 1
         for delay in (.25,.6,1.2,2,2,2):
             stop.wait(delay)
-            a,post = read()
+            # Once an action has been submitted, finish checking its outcome
+            # before stopping. Never leave it eligible for a duplicate request.
+            a,post = read(stop)
             result = outcome(v,post,action)
             if result["status"]=="observed":
                 break

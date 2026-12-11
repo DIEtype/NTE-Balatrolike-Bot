@@ -232,6 +232,10 @@ class TrainerPet(ttk.Frame):
     def observe(self, row):
         self.clear_timer("thinking")
         source = {k:row[k] for k in ("status","observation","revision","ticket") if k in row}
+        if row["status"] == "reading":
+            if row.get("stage") == "board":
+                self.later("thinking", 850, lambda: self.offer(SEARCH, source))
+            return
         if row["status"] in ("ready","blocked","error","dispatch_failed","stopped"):
             self.clear_timer("shelf_line")
         if row["status"] == "considering":

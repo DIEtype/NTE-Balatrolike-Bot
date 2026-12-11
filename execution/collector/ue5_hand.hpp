@@ -423,6 +423,11 @@ inline std::string GuidPayload(const unsigned char* bytes) {
         hand.reason = reason;
         return hand;
     }
+    if (walker.NameAt(component + walker.layout().object_name).starts_with("Default__")) {
+        hand.state = "candidate_changed";
+        hand.reason = "candidate_changed";
+        return hand;
+    }
     std::uintptr_t component_class{};
     if (!walker.memory().Get(component + walker.layout().object_class, component_class) || component_class == 0) {
         hand.state = "parse_failed";

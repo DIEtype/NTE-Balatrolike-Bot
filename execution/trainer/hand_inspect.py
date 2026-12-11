@@ -92,10 +92,6 @@ def _component_from_cli(channel, stop):
                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         except FileNotFoundError:
             return None
-        except (OSError, subprocess.SubprocessError):
-            # The CLI exists but this invocation failed; the collector can still
-            # locate the component without it.
-            return _component_from_warm(channel, stop)
         page = json.loads(raw.stdout)
         if page.get("ok") is not True or not isinstance(page.get("objects"), list):
             raise ValueError("宿主没有返回对象目录")
@@ -117,13 +113,9 @@ def _component_from_cli(channel, stop):
 
 
 def _warm_component(channel, stop, *, forget=False, timeout=15.0):
-    """Make the collector locate its component once and publish component.txt.
-
-    The collector claims an action before it reads the revision, so a request
-    with a deliberately stale revision still performs its one-time object scan
-    without invoking anything in the game. A stale cached component is removed
-    first: the collector only rescans when its own component.txt is absent.
-    """
+    """Ask the collector to locate and cache the current component."""
+    if stop.is_set():
+        raise InterruptedError("已停止核对")
     folder = channel / "hand"
     if not folder.is_dir():
         return False
@@ -131,12 +123,13 @@ def _warm_component(channel, stop, *, forget=False, timeout=15.0):
         (folder / "component.txt").unlink(missing_ok=True)
     ticket = uuid4().hex
     request = folder / f"action.request.{ticket}"
+    temporary = folder / f".component-{ticket}.tmp"
     receipt = folder / f"{ticket}.action.json"
     try:
-        request.write_text(f"{ticket} dump_ui 0\n", encoding="ascii")
-    except OSError:
-        return False
-    try:
+        # Older collectors discover before checking the revision and reject
+        # this negative revision without executing an action.
+        temporary.write_text(f"{ticket} find_component -1\n", encoding="ascii")
+        temporary.rename(request)
         deadline = time.monotonic() + timeout
         while time.monotonic() < deadline:
             if stop.is_set():
@@ -145,9 +138,15 @@ def _warm_component(channel, stop, *, forget=False, timeout=15.0):
                 return True
             stop.wait(.15)
         return False
+    except InterruptedError:
+        raise
+    except OSError:
+        return False
     finally:
+        temporary.unlink(missing_ok=True)
         request.unlink(missing_ok=True)
         receipt.unlink(missing_ok=True)
+        (folder / f"{ticket}.action.status").unlink(missing_ok=True)
 
 
 def _component_from_warm(channel, stop, *, forget=False):
@@ -161,15 +160,25 @@ def candidate_reference(channel, stop, *, stale=None):
     cached = _component_from_cache(channel)
     if cached and cached != stale:
         return cached
-    found = _component_from_cli(channel, stop)
+    cli_issue = None
+    try:
+        found = _component_from_cli(channel, stop)
+    except InterruptedError:
+        raise
+    except (OSError, ValueError, subprocess.SubprocessError) as error:
+        cli_issue = str(error)
+        found = None
     if found and found != stale:
         return found
     cached = _component_from_warm(channel, stop, forget=stale is not None)
     if cached and cached != stale:
         return cached
-    raise ValueError(
+    message = (
         "手牌采集插件还没有记录当前牌局组件。请确认 Balatro 手牌采集已启用并进入过牌局；"
         "如果仍未取得，可把 Anomaly 的 tools 包解压到 Runtime 根目录后重试。")
+    if cli_issue:
+        message += " 组件目录查询：" + cli_issue
+    raise ValueError(message)
 
 
 def host_request(channel, stop, op, selector=None, ticket=None, *, fixture_candidate=False):

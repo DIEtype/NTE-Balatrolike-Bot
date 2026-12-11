@@ -45,6 +45,10 @@ def command(root, policy, channel, mode, logfile, resume):
 
 def describe(row):
     status = row.get("status")
+    if status == "reading":
+        if row.get("stage") == "host":
+            return "正在连接当前游戏"
+        return "正在读取当前牌局 · 首次读取可能需要几秒"
     if status == "ready":
         move = row.get("policy_action") or (row.get("action") or {}).get("op")
         return f"第{row.get('act')}章 · 第{row.get('floor')}关 · {move}"
@@ -97,7 +101,7 @@ def run_policy(root, policy, channel, mode, logfile, resume, stop, notify, *, pe
                 last = row.get("status")
                 if row.get("status") == "dispatch_started":
                     notify(("policy_dispatched",))
-                if pet_events and row.get("status") in ("considering", "ready", "dispatch_started", "outcome",
+                if pet_events and row.get("status") in ("reading", "considering", "ready", "dispatch_started", "outcome",
                                                          "error", "blocked", "dispatch_failed", "stopped"):
                     notify(("pet_event", {k:v for k,v in row.items() if k != "decision_context"}))
                 message = describe(row)

@@ -78,6 +78,38 @@ class HandSnapshotTests(unittest.TestCase):
         with patch.object(hand_inspect, "ANOMALY_ROOT", self.base):
             self.assertIsNone(hand_inspect._component_from_cli(self.channel, Event()))
 
+    def test_empty_cache_without_tools_dispatches_read_only_discovery(self):
+        folder = self.channel / "hand"
+
+        class FakeCollector(Event):
+            def wait(stop, timeout=None):
+                request, = folder.glob("action.request.*")
+                ticket = request.name.rsplit(".", 1)[-1]
+                self.assertEqual(request.read_text(encoding="ascii"), f"{ticket} find_component -1\n")
+                self.assertFalse(list(folder.glob("*.tmp")))
+                (folder / "component.txt").write_text("4 8", encoding="ascii")
+                (folder / f"{ticket}.action.json").write_text("{}", encoding="ascii")
+                return False
+
+        with patch.object(hand_inspect, "ANOMALY_ROOT", self.base):
+            self.assertEqual(hand_inspect.candidate_reference(self.channel, FakeCollector()), (4, 8))
+        self.assertEqual({p.name for p in folder.iterdir()}, {"component.txt"})
+
+    def test_bad_cli_reply_still_tries_collector(self):
+        with patch.object(hand_inspect, "_component_from_cli", side_effect=ValueError("bad directory")), \
+             patch.object(hand_inspect, "_component_from_warm", return_value=(4, 8)):
+            self.assertEqual(hand_inspect.candidate_reference(self.channel, Event()), (4, 8))
+
+    def test_cancel_discovery_removes_the_unclaimed_request(self):
+        class StopDuringWait(Event):
+            def wait(self, timeout=None):
+                self.set()
+                return True
+
+        with self.assertRaises(InterruptedError):
+            hand_inspect._warm_component(self.channel, StopDuringWait())
+        self.assertFalse(list((self.channel / "hand").iterdir()))
+
 
 if __name__ == "__main__":
     unittest.main()

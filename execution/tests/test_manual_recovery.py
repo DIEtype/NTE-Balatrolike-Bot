@@ -38,6 +38,28 @@ def decision(runner, artifact, observation):
 
 
 class RecoveryTests(unittest.TestCase):
+    def test_panel_reports_read_progress_and_can_cancel_without_dispatching(self):
+        args = SimpleNamespace(channel=Path("100-200"), policy=Path("policy.py"), simulator=None,
+                               tables=None, steps=0, submit=True, panel_control=True)
+        panel_stop, verify_stop = Event(), Event()
+
+        def cancel_read(channel, cancel):
+            self.assertIs(cancel, panel_stop)
+            self.assertEqual([call.args[0].get("stage") for call in log.call_args_list],
+                             ["host", "board"])
+            panel_stop.set()
+            raise InterruptedError("已停止核对")
+
+        with (patch.object(bridge, "active_channel", return_value=args.channel),
+              patch.object(bridge, "Runner"), patch.object(bridge, "Tables"),
+              patch.object(bridge, "Thread"), patch.object(bridge, "Event", side_effect=[panel_stop, verify_stop]),
+              patch.object(bridge, "emit") as log, patch.object(bridge, "dispatch") as dispatch,
+              patch.object(host, "fresh_artifact", side_effect=cancel_read)):
+            self.assertEqual(bridge.live(args, None), 0)
+        self.assertEqual([call.args[0]["status"] for call in log.call_args_list],
+                         ["reading", "reading", "stopped"])
+        dispatch.assert_not_called()
+
     def run_bridge(self, snapshots, replies, outcomes=(), *, steps=0):
         args = SimpleNamespace(channel=Path("100-200"), policy=Path("policy.py"), simulator=None,
                                tables=None, steps=steps, submit=True)

@@ -1573,9 +1573,14 @@ struct Collector {
             hand_collector::NameValue name{};
             if (!walker.memory().Get(klass + layout.object_name, name)) continue;
             if (walker.NameBase(name) != "HTBalatroLikeComponent") continue;
+            const auto object_name = walker.NameAt(object + layout.object_name);
+            if (serial == 0 || object_name.empty() || object_name.starts_with("Default__")) continue;
+            if (found != 0) {
+                trace("component scan found multiple instances");
+                return false;
+            }
             found = index;
             found_serial = serial;
-            break;
         }
         if (found == 0) {
             trace("component scan found nothing");
@@ -1603,6 +1608,7 @@ struct Collector {
                            static_cast<std::uint32_t>(serial), object, why)) {
             return false;
         }
+        if (walker.NameAt(object + walker.layout().object_name).starts_with("Default__")) return false;
         std::uintptr_t component_class{};
         if (!walker.memory().Get(object + walker.layout().object_class, component_class) || component_class == 0)
             return false;
@@ -1642,7 +1648,8 @@ struct Collector {
             if (index) text << ',';
             text << json_quoted(action.arguments[index]);
         }
-        text << ']' << ",\"after_revision\":" << current_revision()
+        const bool discovery = action.op == "find_component";
+        text << ']' << ",\"after_revision\":" << (discovery ? -1 : current_revision())
              << ",\"at_ms\":" << utc_ms()
              << ",\"host\":" << json_quoted(session.filename().string()) << "}\n";
         std::string token = status;
@@ -1652,7 +1659,7 @@ struct Collector {
             token = "internal_json_error";
         }
         if (!publish(directory / (action.ticket + ".action.json"), document)) return;
-        publish(directory / (action.ticket + ".action.status"), token);
+        if (!discovery) publish(directory / (action.ticket + ".action.status"), token);
     }
 
     void poll_action() {
@@ -1865,6 +1872,14 @@ struct Collector {
             publish_action(status);
             action = {};
         };
+
+        if (op == "find_component" && expected == -1 && arguments.empty()) {
+            candidate_index = 0;
+            candidate_serial = 0;
+            publish_action(scan_for_component() ? "component_ready" : "component_unavailable");
+            action = {};
+            return true;
+        }
 
         const auto revision = current_revision();
         if (revision < 0) { fail("revision_unavailable"); return true; }
@@ -2600,11 +2615,13 @@ struct Collector {
             hand.state = "not_called";
             hand.reason = registry_reason;
         } else {
-            candidate_index = index;
-            candidate_serial = serial;
-            remember_component(index, serial);
             hand = hand_collector::ReadHand(walker(), registry, index, serial);
-            if (hand.state == "success" || hand.state == "empty") write_schema(index, serial);
+            if (hand.state == "success" || hand.state == "empty") {
+                candidate_index = index;
+                candidate_serial = serial;
+                remember_component(index, serial);
+                write_schema(index, serial);
+            }
         }
         const auto state = (hand.state == "success" || hand.state == "empty")
             ? snapshot_json(index, serial) : std::string{};
@@ -2707,7 +2724,7 @@ ANOMALY_SDK_EXPORT AnomalyStatusV1 ANOMALY_CALL AnomalyPluginEntryV1(AnomalyPlug
     }
     *descriptor = {sizeof(*descriptor), ANOMALY_PLUGIN_API_V1_MAJOR, ANOMALY_PLUGIN_API_V1_MINOR,
                    StringView("research.nte-balatrolike-collector"), StringView("Balatro Hand Collector"),
-                   StringView("Research"), StringView("1.0.12"),
+                   StringView("Research"), StringView("1.0.13"),
                    load, start, stop, unload, update, nullptr, nullptr};
     return anomaly::sdk::Ok();
 }
